@@ -38,8 +38,16 @@ if __name__ == "__main__":
         sys.exit(0)
 
     OUT.mkdir(parents=True, exist_ok=True)
+    failed = []
     for c in cases:
-        ex = check(extract(c))
-        (OUT / f"{c.case_id}.json").write_text(ex.model_dump_json(indent=1))
         print("\n" + "=" * 100 + f"\n{c.case_id}  ({c.tutor_model})\nTUTOR: {c.burst.text}\n" + "-" * 100)
+        try:
+            ex = check(extract(c))
+        except Exception as e:  # one bad extraction must not kill the run; record it and move on
+            failed.append(c.case_id)
+            (OUT / f"{c.case_id}.error.txt").write_text(f"{type(e).__name__}: {e}")
+            print(f"EXTRACTION FAILED: {type(e).__name__}: {str(e)[:300]}")
+            continue
+        (OUT / f"{c.case_id}.json").write_text(ex.model_dump_json(indent=1))
         print(summarize(ex))
+    print("\n" + "=" * 100 + f"\n{len(cases) - len(failed)}/{len(cases)} cases extracted; failed: {failed or 'none'}")

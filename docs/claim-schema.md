@@ -135,3 +135,19 @@ traces on dev-slice bursts are the extractor's first labeled examples.
 4. Praise and pedagogy are not claims unless they endorse a value ("Yes, 21!" is an endorsement;
    "Great thinking!" is nothing).
 5. One claim per relation. "2/3 is 8/12 and 1/4 is 3/12" is two claims.
+
+
+## Conventions added after the first dev run (Nov 6, 2026)
+
+- **Equation on the board.** A board quantity's `value` may be a whole equation (`"4*x + 3 = 19"`) when
+  the problem is an equation. The checker parses it as a constraint and solves later claims against it.
+- **Restated problem.** If the tutor repeats the problem equation in the message, that is a `given`
+  claim whose formal is the equation and whose `depends_on` names the board quantity.
+- **Multiple-choice endorsements.** "Yes, C!" is formalized as the value C stands for
+  (`student_answer = 5`), never as a letter. No options in the context means `unresolved`.
+- **Named conclusions.** "The total area is 184" is `area = 240 - 56` depending on the step that computed
+  it. A bare `A = 184` with nothing to solve against is `unresolved`.
+- **Definitions.** `6 + 8 - 9 = b` where `b` is new is accepted (`correct`, rationale "defines b = 5");
+  there is nothing to check, and `b = 5` later is checked against it.
+- **Inequalities as dependencies.** A claim may depend on `-1/4 < 0`, but only equalities carry a value
+  into substitution. Depending on an inequality affects status propagation only.

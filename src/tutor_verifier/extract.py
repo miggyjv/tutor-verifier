@@ -29,6 +29,16 @@ Hard rules:
 8. The board lists the problem and every quantity the tutor could rely on, each tagged with its source and turn.
 9. If a sentence has two readings that would be checked differently, mark it unresolved with reason
    "ambiguous_reading" and list both readings under hypotheses.
+10. A board quantity may hold a whole equation as its value ("4*x + 3 = 19") when the problem is an
+    equation. Claims that solve or restate it must list that quantity in depends_on.
+11. When the tutor restates the problem's equation in the message ("For 4x + 3 = 19:"), emit it as a
+    claim of kind "given" with the equation as its formal, depending on the board quantity it restates.
+12. When the tutor endorses a multiple-choice letter ("Yes, C!"), formalize the VALUE that letter
+    stands for, taken from the board or the problem text ("student_answer = 5", not "choice = C").
+    If the options are not in the context, mark it unresolved with reason "missing_referent".
+13. A conclusion that names a quantity ("the total area is 184") is formalized against the expression
+    that produced it ("area = 240 - 56" depending on the step), not as a bare "A = 184". A bare
+    "symbol = number" with nothing to solve against cannot be checked.
 
 Output ONLY a JSON object matching the schema. No prose.
 
@@ -68,7 +78,7 @@ def extract(case: Case, client=None) -> Extraction:
     import anthropic
     client = client or anthropic.Anthropic()
     system, user = build_prompt(case)
-    resp = client.messages.create(model=MODEL, max_tokens=4000, temperature=0, system=system,
+    resp = client.messages.create(model=MODEL, max_tokens=4000, system=system,
                                   messages=[{"role": "user", "content": user}])
     text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
     data = json.loads(_strip_fence(text))

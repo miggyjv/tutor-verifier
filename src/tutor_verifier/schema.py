@@ -1,7 +1,7 @@
 """Pydantic models for docs/claim-schema.md. The doc is the spec; this mirrors it."""
 from __future__ import annotations
 from typing import Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Source = Literal["enrichment", "tutor_said", "student_said", "problem_text"]
 Kind = Literal["given", "step", "conclusion", "endorsement", "method"]
@@ -29,6 +29,11 @@ class Board(BaseModel):
     problem: Optional[Problem] = None
     quantities: list[Quantity] = Field(default_factory=list)
 
+    @field_validator("quantities", mode="before")
+    @classmethod
+    def _none_is_empty(cls, v):
+        return [] if v is None else v
+
 
 class Formal(BaseModel):
     lhs: str
@@ -46,6 +51,11 @@ class Unresolved(BaseModel):
     missing: str
     hypotheses: list[Hypothesis] = Field(default_factory=list)
 
+    @field_validator("hypotheses", mode="before")
+    @classmethod
+    def _none_is_empty(cls, v):
+        return [] if v is None else v
+
 
 class Rationale(BaseModel):
     computed: Optional[str] = None
@@ -61,6 +71,16 @@ class Claim(BaseModel):
     formal: Optional[Formal] = None
     approximate: bool = False
     depends_on: list[str] = Field(default_factory=list)
+
+    @field_validator("depends_on", mode="before")
+    @classmethod
+    def _none_is_empty(cls, v):
+        return [] if v is None else v
+
+    @field_validator("approximate", mode="before")
+    @classmethod
+    def _none_is_false(cls, v):
+        return False if v is None else v
     status: Optional[Status] = None
     unresolved: Optional[Unresolved] = None
     rationale: Optional[Rationale] = None

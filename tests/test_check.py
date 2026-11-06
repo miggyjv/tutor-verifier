@@ -90,3 +90,76 @@ def test_method_not_checked():
 def test_unparseable():
     e = check(ex([Claim(id="c1", span="", kind="step", formal=F("7 ** ", "21"))]))
     assert e.claims[0].status == "unresolved" and e.claims[0].unresolved.reason == "unparseable"
+
+
+def test_inequality_dependency_is_not_substituted():
+    # Regression: dev run marked "-1/4 < 0" incorrect because the dep "-1/4 < 0" was substituted as -1/4 -> 0.
+    e = check(ex([
+        Claim(id="c1", span="", kind="step", formal=F("-1/4", "0", "<")),
+        Claim(id="c2", span="", kind="step", formal=F("-1/4", "0", "<"), depends_on=["c1"]),
+    ]))
+    assert [c.status for c in e.claims] == ["correct", "correct"]
+
+
+def test_equation_valued_board_quantity():
+    q = Quantity(id="q1", name="equation", value="4*x + 3 = 19", source="enrichment")
+    e = check(ex([
+        Claim(id="c1", span="4 is correct", kind="endorsement", formal=F("x", "4"), depends_on=["q1"]),
+        Claim(id="c2", span="4x = 16", kind="step", formal=F("4*x", "16"), depends_on=["q1"]),
+        Claim(id="c3", span="x = 4", kind="step", formal=F("x", "4"), depends_on=["c2"]),
+        Claim(id="c4", span="4x = 15", kind="step", formal=F("4*x", "15"), depends_on=["q1"]),
+    ], [q]))
+    assert [c.status for c in e.claims] == ["correct", "correct", "correct", "incorrect"]
+
+
+def test_definition_then_use():
+    e = check(ex([
+        Claim(id="c1", span="6 + 8 - 9 equals the box", kind="step", formal=F("6 + 8 - 9", "b")),
+        Claim(id="c2", span="the box is 5", kind="step", formal=F("b", "5"), depends_on=["c1"]),
+        Claim(id="c3", span="the box is 6", kind="step", formal=F("b", "6"), depends_on=["c1"]),
+    ]))
+    assert [c.status for c in e.claims] == ["correct", "correct", "incorrect"]
+    assert "defines b = 5" in e.claims[0].rationale.pivot
+
+
+def test_bare_symbol_equals_number_stays_unresolved_and_names_missing_dependency():
+    q = Quantity(id="q1", name="equation", value="4*x + 3 = 19", source="enrichment")
+    e = check(ex([Claim(id="c1", span="x = 4", kind="step", formal=F("x", "4"))], [q]))
+    assert e.claims[0].status == "unresolved"
+    assert "q1" in e.claims[0].unresolved.missing
+    e = check(ex([Claim(id="c1", span="A is 184", kind="conclusion", formal=F("A", "184"))]))
+    assert e.claims[0].status == "unresolved"
+
+
+def test_renamed_single_symbol_dependency_is_aliased():
+    q = Quantity(id="q3", name="eaten_cupcakes", value="9", source="problem_text")
+    e = check(ex([
+        Claim(id="c4", span="the nine that got eaten", kind="step", formal=F("eaten", "9"), depends_on=["q3"]),
+        Claim(id="c5", span="", kind="step", formal=F("eaten", "10"), depends_on=["q3"]),
+    ], [q]))
+    assert [c.status for c in e.claims] == ["correct", "incorrect"]
+    assert "read as eaten_cupcakes" in e.claims[0].rationale.pivot
+    # No shared word between the names: not an alias, stays unresolved (dev run false positive "moves = 5").
+    q2 = Quantity(id="q9", name="final_result", value="726000", source="tutor_said")
+    e = check(ex([Claim(id="c1", span="move it 5 times", kind="given", formal=F("moves", "5"), depends_on=["q9"])], [q2]))
+    assert e.claims[0].status != "incorrect"
+
+
+def test_endorsement_of_unknown_student_value_is_unresolved_not_definition():
+    e = check(ex([Claim(id="c1", span="that matches C", kind="endorsement", formal=F("student_answer", "6 + 8 - 9"))]))
+    assert e.claims[0].status == "unresolved"
+
+
+def test_symbol_bound_to_board_quantity_by_exact_name():
+    q = Quantity(id="q2", name="student_answer", value="5", source="student_said")
+    e = check(ex([Claim(id="c1", span="Yes!", kind="endorsement", formal=F("student_answer", "6 + 8 - 9"))], [q]))
+    assert e.claims[0].status == "correct" and "by name" in e.claims[0].rationale.pivot
+
+
+def test_definition_survives_dependency_substitution():
+    e = check(ex([
+        Claim(id="c1", span="240 minus 56 is 184", kind="step", formal=F("240 - 56", "184")),
+        Claim(id="c2", span="the area is 184", kind="conclusion", formal=F("area", "240 - 56"), depends_on=["c1"]),
+        Claim(id="c3", span="so 184 square meters", kind="conclusion", formal=F("area", "184"), depends_on=["c2"]),
+    ]))
+    assert [c.status for c in e.claims] == ["correct", "correct", "correct"]

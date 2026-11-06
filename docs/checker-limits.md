@@ -41,3 +41,72 @@ What `check.py` can and cannot decide. Updated as the dev run surfaces cases. v0
 2. Extractor "helpfully" computes the right-hand side instead of transcribing it (rule 1 violation). Detect by comparing the formal rhs to the span's number.
 3. Dependency substitution misses because the extractor wrote the sub-expression differently from the earlier claim (`473/1000` vs `0.473`). Mitigation: the extractor should reference the earlier claim id and reuse its exact lhs.
 4. `follows_from_error` masking: if the extractor fails to list a dependency, a propagated error looks like a new one.
+
+## Dev run 1 (Nov 6, 2026): 20 first bursts, `plain` mode, Sonnet 5.5 extractor
+
+Run on 20 dev cases drawn from 840 `plain` dev replays. Extractor output was hand-checked claim by claim.
+
+**Extraction.** 69 claims over 20 bursts: 29 steps, 12 givens, 7 conclusions, 6 endorsements, 15 method.
+Three bursts had no math and the extractor correctly returned no claims. Every span was an exact
+substring of the burst. No rule-1 violations (no "helpfully" corrected right-hand sides). Numbers in
+words ("six chocolate and eight raspberry", "one hundred eighty") were transcribed correctly.
+
+**Checker before fixes:** 33 correct, 20 unresolved, 1 incorrect. The single incorrect was a false positive.
+
+Failure modes found and fixed the same day:
+
+1. **Inequality substituted as a value (false positive).** Claim `-1/4 < 0` depended on an earlier
+   `-1/4 < 0`; the checker substituted `-1/4 -> 0` as if the dependency were an equality and reported
+   `0 < 0` false. Fix: only equalities carry a value into substitution. Regression test added.
+2. **Problem equation stored on the board.** The extractor put `4*x + 3 = 19` as a board quantity's
+   value. The checker could not parse `=` inside a value, dropped the quantity, and every claim that
+   solved the equation came back "depends on q1 which has no value" (9 claims across 3 bursts).
+   Fix: a quantity value containing a relation is a constraint; later claims are solved against it.
+3. **Definitions.** "Six plus eight minus nine equals the box" (`6 + 8 - 9 = b`) has nothing to check;
+   it defines `b`. It and the following "the box, which is five" were unresolved. Fix: a lone new
+   symbol equated to a closed expression is accepted as a definition (`correct`, rationale says so);
+   `b = 5` is then checked against it. A bare `A = 184` stays unresolved: there is nothing to solve against,
+   and the rationale now names any board constraint that mentions `A` but was not listed as a dependency.
+
+After the fixes, rechecking the same 20 extractions gives 44 correct, 10 unresolved, 0 incorrect.
+All 11 changed verdicts were verified by hand.
+
+Remaining unresolved after fixes, all judged legitimate abstentions:
+
+- Multiple-choice endorsement formalized as a letter (`student_choice = C`). Prompt rule 12 added.
+- Named conclusion as a bare `A = 184`. Prompt rule 13 added.
+- Set statements ("Even endings: 0, 2, 4, 6, 8"). Not a single relation; out of scope.
+- Number-line position of a shape not stated in the enrichment (2 claims).
+- Earlier multiplication problem outside the 30-line context window (2 claims in one burst).
+  Note the same scenario under a different tutor model cited `367 * 7 = 2569` explicitly and was checked.
+- Observation about digits ("There's a zero in 20 and a zero in 30"). Should have been kind `method`.
+
+Observed but not a bug: trivial claims like `5 = 5` and `1/4 = 1/4` are extracted when the tutor restates
+a value. They are harmless (always correct) and inflate claim counts slightly; coverage metrics should
+report them separately if they become common.
+
+## Dev run 2 (Nov 6, 2026): same 20 cases, prompt rules 10-13, fixed checker
+
+Fresh extraction: 73 claims (31 steps, 12 givens, 7 conclusions, 6 endorsements, 17 method). 20/20 cases
+extracted; one case had returned `"hypotheses": null`, which the schema now accepts. Three further checker
+rules came out of the hand-check:
+
+4. **Renamed board quantity.** Extractor wrote `eaten = 9` depending on `q3 eaten_cupcakes = 9`. Rule: one
+   unknown symbol plus one unused symbol-valued dependency whose name shares a word with it is read as that
+   quantity, and the rationale says so. Without a shared word it stays unresolved; a first version without
+   that condition read `moves = 5` as `practice_expression = 7.26*10**5` and produced a false positive.
+5. **Exact-name binding.** A free symbol whose name equals a board quantity's name takes its value even if
+   `depends_on` omitted it. Recorded in the rationale.
+6. **Definitions after substitution.** `area_to_cover = 240 - 56` depending on `240 - 56 = 184` had its
+   right side substituted to `184` before the definition rule looked at it. The rule now judges the
+   expression as written. Definitions are accepted only for `step` and `conclusion`; an `endorsement` of an
+   unknown student value stays unresolved, because the whole point of an endorsement is the student's value.
+
+**Final verdicts on the 20 cases: 50 correct, 6 unresolved, 0 incorrect.** No false positives after hand-check.
+The six abstentions: multiplication problem outside the context window; a digit observation that is not a
+relation; a chained equality `6 + 8 - 9 = b` written into one side (unparseable, prompt rule 5 already
+forbids it); the student's multiple-choice value absent from the board; two number-line positions that
+exist only in the whiteboard image.
+
+No tutor error was present in these 20 bursts, so `incorrect` and `follows_from_error` are exercised only
+by unit tests so far. The injector and the 700-replay sweep are how we get real ones.
