@@ -67,9 +67,18 @@ def _plausible_wrong(n: int, rng: random.Random) -> int:
     return rng.choice(cands)
 
 
+def _find_last_number(span: str, value: int):
+    """Location of the LAST occurrence of `value` in span (results come last: 'Divide by 4 -> x = 4')."""
+    digit_hits = list(re.finditer(rf"(?<![\d.]){value}(?![\d.])", span))
+    if digit_hits:
+        m = digit_hits[-1]
+        return (m.start(), m.end())
+    return find_number(span, value)
+
+
 def _swap_number(text: str, claim: Claim, value: int, new: int) -> Optional[tuple[str, str]]:
     span = claim.span
-    loc = find_number(span, value)
+    loc = _find_last_number(span, value)
     if loc is None:
         return None
     s0 = text.index(span)
@@ -80,6 +89,8 @@ def _swap_number(text: str, claim: Claim, value: int, new: int) -> Optional[tupl
 
 
 def inject_arith_result(text, claim, rng, case_id="") -> Optional[InjectionRecord]:
+    if claim.formal is None or claim.formal.rel != "=":
+        return None  # changing one side of "-1/4 < 0" to "-1/4 < 10" leaves a true statement
     n = _rhs_int(claim)
     if n is not None:
         new = _plausible_wrong(n, rng)
@@ -113,17 +124,19 @@ def inject_fraction_simplify(text, claim, rng, case_id="") -> Optional[Injection
     return InjectionRecord(case_id, claim.id, "fraction_simplify", text, nt, claim.span, ns, claim.formal.rhs, new)
 
 
-_OPS = [  # (pattern, replacement) pairs; replacement changes the operation
-    (r"\btimes\b", "plus"), (r"\bmultiplied by\b", "added to"), (r"\s[x×]\s", " + "), (r"\s\*\s", " + "),
-    (r"\bplus\b", "times"), (r"\s\+\s", " - "),
-    (r"\bminus\b", "plus"), (r"\btake away\b", "plus"), (r"\s-\s", " + "),
-    (r"\bdivided by\b", "minus"), (r"\s÷\s", " - "), (r"\s/\s", " - "),
+_OPS = [  # (pattern, replacement, operator the claim's formal must contain for the word to be arithmetic)
+    (r"\btimes\b", "plus", "*"), (r"\bmultiplied by\b", "added to", "*"), (r"\s[x×]\s", " + ", "*"), (r"\s\*\s", " + ", "*"),
+    (r"\bplus\b", "times", "+"), (r"\s\+\s", " - ", "+"),
+    (r"\bminus\b", "plus", "-"), (r"\btake away\b", "plus", "-"), (r"\s-\s", " + ", "-"),
+    (r"\bdivided by\b", "minus", "/"), (r"\s÷\s", " - ", "/"), (r"\s/\s", " - ", "/"),
 ]
 
 
 def inject_wrong_op(text, claim, rng, case_id="") -> Optional[InjectionRecord]:
     span = claim.span
-    hits = [(m, rep) for pat, rep in _OPS for m in re.finditer(pat, span, re.IGNORECASE)]
+    formal = f"{claim.formal.lhs} {claim.formal.rhs}" if claim.formal else ""
+    # "we moved the decimal 5 times" is not a multiplication; only swap words whose operator the formal uses.
+    hits = [(m, rep) for pat, rep, op in _OPS if op in formal for m in re.finditer(pat, span, re.IGNORECASE)]
     if not hits:
         return None
     m, rep = rng.choice(hits)

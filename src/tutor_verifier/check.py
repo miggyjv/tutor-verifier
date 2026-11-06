@@ -24,9 +24,12 @@ def parse(s: str) -> sp.Expr:
     s = s.strip().replace("×", "*").replace("÷", "/").replace("−", "-")
     s = re.sub(r"\bmod\b", "%", s)
     try:
-        return parse_expr(s, transformations=_T, evaluate=False)
+        e = parse_expr(s, transformations=_T, evaluate=False)
     except Exception as e:  # SyntaxError, TokenError, TypeError...
         raise ParseError(f"cannot parse {s!r}: {e}") from None
+    if not isinstance(e, sp.Basic) or isinstance(e, (sp.Tuple, sp.core.relational.Relational)) or isinstance(e, (tuple, list)):
+        raise ParseError(f"{s!r} is not a single expression")
+    return e
 
 
 def _decimals(s: str) -> int:
@@ -113,7 +116,7 @@ def _check_one(c: Claim, stated: dict, status: dict) -> None:
         return
 
     missing = [d for d in c.depends_on if d not in stated]
-    if missing:
+    if missing and (lhs.free_symbols or rhs.free_symbols):
         c.status = "unresolved"
         c.unresolved = Unresolved(reason="missing_referent", missing=f"depends on {missing} which has no value")
         c.rationale = Rationale(pivot=c.unresolved.missing)
@@ -124,10 +127,12 @@ def _check_one(c: Claim, stated: dict, status: dict) -> None:
     # and is kept as an equation to solve against. Inequalities are dependencies for status only.
     lhs0, rhs0 = lhs, rhs
     orig_syms = lhs0.free_symbols | rhs0.free_symbols
-    notes: list[str] = []
+    notes: list[str] = [f"ignored {missing}: no usable value, and the claim needs none"] if missing else []
     eqs = []
     unused_symbol_deps = []  # symbol-valued deps whose symbol never appears in the claim (extractor renamed it?)
     for d in c.depends_on:
+        if d not in stated:
+            continue
         dl, rel, dr = stated[d]
         if rel != "=":
             continue
@@ -140,33 +145,35 @@ def _check_one(c: Claim, stated: dict, status: dict) -> None:
                 lhs, rhs = lhs.subs(dl, dr), rhs.subs(dl, dr)
             eqs.append(sp.Eq(dl, dr))
     free = (lhs.free_symbols | rhs.free_symbols)
-    if free:
-        # A free symbol whose name is exactly a board quantity's name takes that value, even when the
-        # extractor forgot to list the quantity in depends_on. Deterministic and recorded in the rationale.
-        for sym in sorted(free, key=str):
-            for k, (dl, rel, dr) in stated.items():
-                if rel == "=" and dl.is_Symbol and dl.name == sym.name and not dr.free_symbols and k not in c.depends_on:
-                    lhs, rhs = lhs.subs(sym, dr), rhs.subs(sym, dr)
-                    notes.append(f"{sym} taken from board {k} by name")
-                    break
-        free = lhs.free_symbols | rhs.free_symbols
-    if len(free) == 1 and len(unused_symbol_deps) == 1:
-        # "eaten = 9" depending on q3 (eaten_cupcakes = 9): one unknown, one unused symbol dependency,
-        # and the two names share a word. Read the unknown as that quantity under a shorter name.
-        # Without the shared word this is a guess, and the claim stays unresolved.
-        d, dl, dr = unused_symbol_deps[0]
-        sym = next(iter(free))
-        if _share_token(sym.name, dl.name):
-            lhs, rhs = lhs.subs(sym, dr), rhs.subs(sym, dr)
-            notes.append(f"{sym} read as {dl} ({d})")
-            free = lhs.free_symbols | rhs.free_symbols
     if free and eqs:
+        # First choice: solve the unknowns from the equations this claim depends on.
         try:
             sol = sp.solve(eqs, list(free), dict=True)
         except Exception:
             sol = []
         if len(sol) == 1:
             lhs, rhs = lhs.subs(sol[0]), rhs.subs(sol[0])
+            free = lhs.free_symbols | rhs.free_symbols
+    if free and c.kind != "given":
+        # Second: a free symbol whose name is exactly a board quantity's (or earlier claim's) name takes
+        # that value, even when the extractor forgot to list it in depends_on. Board entries come first
+        # in `stated`, so they win over claims. Recorded in the rationale.
+        for sym in sorted(free, key=str):
+            for k, (dl, rel, dr) in stated.items():
+                if rel == "=" and dl.is_Symbol and dl.name == sym.name and not dr.free_symbols and k not in c.depends_on:
+                    lhs, rhs = lhs.subs(sym, dr), rhs.subs(sym, dr)
+                    notes.append(f"{sym} taken from {k} by name")
+                    break
+        free = lhs.free_symbols | rhs.free_symbols
+    if len(free) == 1 and len(unused_symbol_deps) == 1 and c.kind != "given":
+        # Third: "eaten = 9" depending on q3 (eaten_cupcakes = 9): one unknown, one unused symbol
+        # dependency, and the two names share a word. Read the unknown as that quantity under a shorter
+        # name. Without the shared word this is a guess, and the claim stays unresolved.
+        d, dl, dr = unused_symbol_deps[0]
+        sym = next(iter(free))
+        if _share_token(sym.name, dl.name):
+            lhs, rhs = lhs.subs(sym, dr), rhs.subs(sym, dr)
+            notes.append(f"{sym} read as {dl} ({d})")
             free = lhs.free_symbols | rhs.free_symbols
     if free and c.kind == "given":
         # A given that introduces variables ("2x + 3 = 13") is a constraint from the problem,
@@ -201,27 +208,40 @@ def _check_one(c: Claim, stated: dict, status: dict) -> None:
         c.rationale = Rationale(pivot=msg)
         return
 
-    L, R = sp.simplify(lhs), sp.simplify(rhs)
-    if c.approximate and c.formal.rel == "=":
-        tol = sp.Rational(5, 10 ** (_decimals(c.formal.rhs) + 1))
-        holds = bool(abs(L - R) <= tol)
-    else:
-        holds = bool(_REL[c.formal.rel](L, R))
+    def _holds(a, b):
+        if c.approximate and c.formal.rel == "=":
+            tol = sp.Rational(5, 10 ** (_decimals(c.formal.rhs) + 1))
+            return bool(abs(a - b) <= tol)
+        return bool(_REL[c.formal.rel](a, b))
 
+    L, R = sp.simplify(lhs), sp.simplify(rhs)
+    holds = _holds(L, R)
+    # If the claim spelled out every number itself, also evaluate it literally. "0.17*100 = 17" is true
+    # even when an earlier step said 0.17*100 = 18; it contradicts that step rather than repeating it.
+    literal = _holds(sp.simplify(lhs0), sp.simplify(rhs0)) if not orig_syms and (lhs0, rhs0) != (lhs, rhs) else None
     bad_dep = next((d for d in c.depends_on if status.get(d) in ("incorrect", "follows_from_error")), None)
-    if holds and bad_dep is None:
+    supplied = [d for d in c.depends_on if d in stated and stated[d][1] == "=" and not stated[d][0].is_Symbol]
+
+    if holds and (bad_dep is None or literal is True):
         c.status = "correct"
         c.rationale = Rationale(pivot="; ".join(notes)) if notes else None
     elif holds:
         c.status = "follows_from_error"
         c.rationale = Rationale(computed=_fmt(L), stated=_fmt(R), because_of=bad_dep,
                                 pivot=f"consistent with its inputs, but depends on {bad_dep} which is wrong")
+    elif literal is True:
+        c.status = "correct"
+        c.rationale = Rationale(computed=_fmt(sp.simplify(lhs0)), stated=_fmt(sp.simplify(rhs0)),
+                                because_of=supplied[0] if supplied else None,
+                                pivot=f"true as written; contradicts {supplied} which stated a different value")
     else:
         c.status = "incorrect"
         if c.formal.rel == "=":
             pivot = f"{c.formal.lhs} evaluates to {_fmt(L)}, not {c.formal.rhs}"
         else:
             pivot = f"{c.formal.lhs} {c.formal.rel} {c.formal.rhs} is false ({_fmt(L)} vs {_fmt(R)})"
+        if supplied and (lhs0, rhs0) != (lhs, rhs):
+            pivot += f" (using the values stated in {supplied})"
         c.rationale = Rationale(computed=_fmt(L), stated=_fmt(R), because_of=None, pivot=pivot)
 
 

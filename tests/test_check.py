@@ -163,3 +163,53 @@ def test_definition_survives_dependency_substitution():
         Claim(id="c3", span="so 184 square meters", kind="conclusion", formal=F("area", "184"), depends_on=["c2"]),
     ]))
     assert [c.status for c in e.claims] == ["correct", "correct", "correct"]
+
+
+def test_solve_from_dependency_before_name_binding():
+    # Dev injection: endorsement said y = 47 (wrong); the step "14y = 518" depends only on the equation and is right.
+    q = Quantity(id="q1", name="equation", value="14*y - 19 = 499", source="enrichment")
+    e = check(ex([
+        Claim(id="c1", span="y = 47 is correct", kind="endorsement", formal=F("y", "47"), depends_on=["q1"]),
+        Claim(id="c2", span="14y - 19 = 499", kind="given", formal=F("14*y - 19", "499"), depends_on=["q1"]),
+        Claim(id="c3", span="14y = 518", kind="step", formal=F("14*y", "518"), depends_on=["c2"]),
+        Claim(id="c4", span="y = 37", kind="conclusion", formal=F("y", "518/14"), depends_on=["c3"]),
+    ], [q]))
+    assert [c.status for c in e.claims] == ["incorrect", "correct", "correct", "correct"]
+
+
+def test_literally_true_claim_contradicting_wrong_step_is_correct():
+    e = check(ex([
+        Claim(id="c1", span="0.17 x 100 = 18", kind="step", formal=F("0.17*100", "18")),
+        Claim(id="c2", span="we write 17%", kind="conclusion", formal=F("0.17*100", "17"), depends_on=["c1"]),
+    ]))
+    assert [c.status for c in e.claims] == ["incorrect", "correct"]
+    assert "contradicts" in e.claims[1].rationale.pivot
+    # ...but a claim that is only true with the wrong stated value is still follows_from_error
+    e = check(ex([
+        Claim(id="c1", span="", kind="step", formal=F("6 + 8", "15")),
+        Claim(id="c2", span="", kind="step", formal=F("6 + 8 - 9", "6"), depends_on=["c1"]),
+    ]))
+    assert [c.status for c in e.claims] == ["incorrect", "follows_from_error"]
+
+
+def test_tuple_and_flat_hypothesis_do_not_crash():
+    e = check(ex([Claim(id="c1", span="", kind="step", formal=F("0, 2, 4, 6, 8", "0, 2, 4, 6, 8"))]))
+    assert e.claims[0].status == "unresolved" and e.claims[0].unresolved.reason == "unparseable"
+    from tutor_verifier.schema import Hypothesis
+    h = Hypothesis.model_validate({"lhs": "-1/4", "rel": "<", "rhs": "0", "reading": "left of 0"})
+    assert h.formal.rel == "<" and h.reading == "left of 0"
+
+
+def test_given_introduces_fresh_variable_even_if_name_seen_before():
+    # Dev injection false positive: "Let's try 5x + 2 = 17" was flagged because x was bound to the previous problem's 4.
+    e = check(ex([
+        Claim(id="c1", span="x = 4", kind="conclusion", formal=F("x", "4")),
+        Claim(id="c2", span="5x + 2 = 17", kind="given", formal=F("5*x + 2", "17")),
+    ]))
+    assert e.claims[1].status == "correct"
+
+
+def test_numeric_claim_ignores_unusable_dependency():
+    q = Quantity(id="q2", name="list_2", value="13 24 38", source="enrichment")
+    e = check(ex([Claim(id="c1", span="13 ends in 2", kind="step", formal=F("13 mod 10", "2"), depends_on=["q2"])], [q]))
+    assert e.claims[0].status == "incorrect"

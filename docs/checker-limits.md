@@ -110,3 +110,85 @@ exist only in the whiteboard image.
 
 No tutor error was present in these 20 bursts, so `incorrect` and `follows_from_error` are exercised only
 by unit tests so far. The injector and the 700-replay sweep are how we get real ones.
+
+## Injection sweep 1 (Nov 6, 2026): planted errors in the 20 dev messages
+
+`scripts/inject_dev.py` takes the saved extractions, plants one error per applicable error type into the
+tutor's text (programmatically, see `inject.py`), re-runs extraction and checking on the modified text, and
+asks: did an `incorrect` verdict land on the planted span? 45 injections ran in the first pass
+(12 arith_result, 12 wrong_op, 9 off_by_one, 6 bad_step_good_end, 5 good_steps_bad_end, 1 sign; no
+fraction_simplify, since none of the 20 messages simplifies a fraction).
+
+**First pass: 42/45 planted errors flagged on the planted span.** The three that were not:
+
+- `wrong_op` turned "we moved the decimal 5 times" into "5 plus". "Times" meant occurrences, not
+  multiplication. Injector bug: it now swaps an operator word only when the claim's formal uses that
+  operator.
+- `arith_result` changed the divisor in "Divide both sides by 4 → x = 4" instead of the result, leaving a
+  true result and a wrong method hint, which v1 does not check. Injector bug: it now swaps the LAST occurrence
+  of the value in the span, where results live.
+- `wrong_op` turned "one divided by four" into "one minus four". The extractor marked it `ambiguous_reading`,
+  suspecting a transcription error, rather than recording the false statement. Prompt rule 1 now says to
+  record a definite statement even when it is false. Counted as a miss.
+
+Three injections crashed: a list of digits parsed to a Python tuple (checker now rejects anything that is not
+a single expression), and twice the model wrote a hypothesis's `lhs/rel/rhs` flat instead of under `formal`
+(schema now accepts both).
+
+**Verdicts off the planted span.** The first pass flagged other claims in 6 of 42 hits. Hand-check split them:
+
+- *Checker bug, fixed.* In two cases the planted error was in the endorsement ("y = 47 is correct") and the
+  checker bound `y` to that stated 47 by name before trying to solve the equation the later steps actually
+  depended on, so correct steps were flagged. Order is now: solve from dependency equations, then bind by
+  exact name, then alias by shared word.
+- *Semantics gap, fixed.* After planting "0.17 × 100 = 18", the tutor's later "we write 17%" (formal
+  `0.17*100 = 17`) was flagged because the stated 18 was substituted in. A claim that spells out all its own
+  numbers is now also evaluated literally: literally true and consistent → `correct`; literally false but
+  consistent with a wrong input → `follows_from_error`; literally true but inconsistent with a wrong input →
+  `correct` with rationale "true as written; contradicts c1"; false both ways → `incorrect`.
+- *Correct by the rubric, kept.* `bad_step_good_end` plants "6 + 8 = 15" and leaves "That left you with five".
+  With the stated 15, "15 − 9 = 5" is false, so it is `incorrect` with the rationale "(using the values stated
+  in c3)". That is the inconsistency a reader wants pointed out, and labelers should mark it the same way.
+  Rubric section 2 now says so explicitly.
+
+Where a planted error lands in a `given` that restates the problem ("14y + 19 = 499" after the board says
+"14y − 19 = 499"), the verdict lands on the given, because it is solved against the board's equation. If the
+board had no equation, it would land on the first step that no longer follows. Either way the turn is flagged.
+
+**Second pass** (fixed injector and prompt, fresh extraction, 47 injections, 2 lost to malformed JSON from the
+model, which the extractor now tolerates and retries). Three more findings, all fixed with tests:
+
+- *False positive.* The tutor's next problem, "Let's try 5x + 2 = 17", was flagged because `x` was bound by
+  name to the previous problem's `x = 4`. A `given` introduces its own variables; name-binding and aliasing
+  never apply to givens.
+- *Over-abstention.* "13 ends in 2" (`13 mod 10 = 2`) depended on a board quantity holding a list, which does
+  not parse, and was skipped. A claim with no symbols now ignores unusable dependencies and is evaluated.
+- *Invalid injection.* `arith_result` changed "left of zero" to "left of ten" on `-1/4 < 0`, which is still
+  true. The injector now targets equalities only.
+
+**Final tally, the second pass rechecked with the fixed checker (no new LLM calls):**
+
+| error type | valid injections | flagged on planted span | abstained | missed |
+|---|---|---|---|---|
+| arith_result | 12 | 12 | 0 | 0 |
+| wrong_op | 10 | 10 | 0 | 0 |
+| off_by_one | 10 | 8 | 2 | 0 |
+| bad_step_good_end | 6 | 6 | 0 | 0 |
+| good_steps_bad_end | 5 | 4 | 1 | 0 |
+| sign | 1 | 1 | 0 | 0 |
+| fraction_simplify | 0 | | | |
+| **total** | **44** | **41 (93%)** | **3** | **0** |
+
+The three abstentions are the extractor writing `new_symbol = number` for a bare count or percent
+("we need to move it 6 times" → `number_of_moves = 6`; "we write 71%" → `percent_form = 71`) and the star
+position that exists only in the image. By design a bare `symbol = number` with nothing to solve against is
+unresolved. The first two are extraction quality; the same message in the dev run was formalized as
+`0.17*100 = 17`, so this is run-to-run variance in the extractor, which the consistency metric will measure.
+
+Seven hits also flagged a later claim. All seven are chain inconsistencies as the rubric defines them (the
+next step no longer holds with the planted value substituted) and carry the rationale
+"(using the values stated in cN)". None is a false positive: no claim that is true both as written and
+with its stated inputs was flagged.
+
+Not yet run: the two faithfulness counterfactuals (revert the planted error, and perturb an uncited number) on
+these 44 records. The helpers exist in `counterfactual.py`; `inject_dev.py` needs a second phase.

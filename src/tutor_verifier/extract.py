@@ -20,6 +20,8 @@ assertions into a fixed JSON schema. You do not judge whether the math is right.
 
 Hard rules:
 1. Never compute or correct. Record each claim exactly as the tutor stated it, even if obviously wrong.
+   If the words form a definite statement ("one minus four"), record that statement; do not assume a
+   transcription error and do not mark it ambiguous just because it is false.
 2. Never invent a value the context does not contain. Mark the claim unresolved and name what is missing.
 3. Every claim must quote an exact, contiguous substring of the tutor message as its span. No span, no claim.
 4. Questions are not claims unless they presuppose a value. Praise is not a claim unless it endorses a value.
@@ -74,14 +76,35 @@ def _strip_fence(s: str) -> str:
     return m.group(1) if m else s
 
 
-def extract(case: Case, client=None) -> Extraction:
+def _parse_json(text: str) -> dict:
+    """json.loads, falling back to the first balanced {...} object in the text (models add trailing prose)."""
+    text = _strip_fence(text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        start = text.find("{")
+        if start < 0:
+            raise
+        obj, _ = json.JSONDecoder().raw_decode(text[start:])
+        return obj
+
+
+def extract(case: Case, client=None, retries: int = 1) -> Extraction:
     import anthropic
     client = client or anthropic.Anthropic()
     system, user = build_prompt(case)
-    resp = client.messages.create(model=MODEL, max_tokens=4000, system=system,
-                                  messages=[{"role": "user", "content": user}])
-    text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
-    data = json.loads(_strip_fence(text))
+    last_err = None
+    for attempt in range(retries + 1):
+        resp = client.messages.create(model=MODEL, max_tokens=6000, system=system,
+                                      messages=[{"role": "user", "content": user}])
+        text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+        try:
+            data = _parse_json(text)
+            break
+        except (json.JSONDecodeError, ValueError) as e:
+            last_err = e
+    else:
+        raise ValueError(f"extractor returned unparseable JSON after {retries + 1} attempts: {last_err}")
     data["case_id"] = case.case_id
     ex = Extraction.model_validate(data)
     # Enforce rule 3 mechanically: drop claims whose span is not in the burst.

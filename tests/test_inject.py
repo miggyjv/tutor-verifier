@@ -81,3 +81,30 @@ def test_perturb_uncited_avoids_flagged_chain():
 
 def test_all_types_registered():
     assert set(ERROR_TYPES) == {"arith_result", "sign", "wrong_op", "off_by_one", "fraction_simplify", "bad_step_good_end", "good_steps_bad_end"}
+
+
+def test_wrong_op_skips_non_arithmetic_times():
+    import random
+    from tutor_verifier.schema import Claim, Formal
+    from tutor_verifier.inject import inject_wrong_op
+    c = Claim(id="c1", span="we moved the decimal 5 times, so 5 - 2 = 3", kind="step", formal=Formal(lhs="5 - 2", rel="=", rhs="3"))
+    r = inject_wrong_op(c.span, c, random.Random(0))
+    assert r is not None and "times" in r.modified_text  # the "-" got swapped, never "times"
+
+
+def test_arith_result_swaps_last_occurrence():
+    import random
+    from tutor_verifier.schema import Claim, Formal
+    from tutor_verifier.inject import inject_arith_result
+    c = Claim(id="c1", span="Divide both sides by 4 -> x = 4", kind="step", formal=Formal(lhs="x", rel="=", rhs="4"))
+    r = inject_arith_result(c.span, c, random.Random(0))
+    assert r.modified_text.startswith("Divide both sides by 4 -> x = ")
+    assert not r.modified_text.endswith("= 4")
+
+
+def test_arith_result_skips_inequalities():
+    import random
+    from tutor_verifier.schema import Claim, Formal
+    from tutor_verifier.inject import inject_arith_result
+    c = Claim(id="c1", span="left side of 0", kind="step", formal=Formal(lhs="-1/4", rel="<", rhs="0"))
+    assert inject_arith_result(c.span, c, random.Random(0)) is None

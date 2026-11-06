@@ -47,6 +47,14 @@ For each claim, the label is one of:
 
 A **turn-level** label is derived: a burst is "has error" if any claim is `incorrect`.
 
+
+**Inconsistent chains (added Nov 6 after the injection sweep).** Every claim is judged with its dependencies
+at the values the tutor STATED. So after a wrong step "6 + 8 = 15", the next line "15 − 9 = 5" is
+`incorrect` (15 − 9 is 6), even though 5 is the right final answer. The tutor's chain does not hold together,
+and that is what we report. A later claim that spells out its own numbers and is true as written
+("0.17 × 100 = 17" after a wrong "0.17 × 100 = 18") is `correct`, with a rationale noting that it
+contradicts the earlier step. Label these the same way.
+
 ## 3. Error taxonomy for injection
 
 Each injected case changes exactly one thing in a burst both labelers confirmed fully correct.

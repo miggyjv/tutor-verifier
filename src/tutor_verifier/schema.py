@@ -1,7 +1,7 @@
 """Pydantic models for docs/claim-schema.md. The doc is the spec; this mirrors it."""
 from __future__ import annotations
 from typing import Literal, Optional
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 Source = Literal["enrichment", "tutor_said", "student_said", "problem_text"]
 Kind = Literal["given", "step", "conclusion", "endorsement", "method"]
@@ -42,8 +42,16 @@ class Formal(BaseModel):
 
 
 class Hypothesis(BaseModel):
-    reading: str
-    formal: Formal
+    reading: str = ""
+    formal: Optional[Formal] = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _nest_flat_formal(cls, v):
+        # The LLM sometimes writes {"lhs":..,"rel":..,"rhs":..,"reading":..} instead of nesting under "formal".
+        if isinstance(v, dict) and "formal" not in v and {"lhs", "rel", "rhs"} <= set(v):
+            v = {"reading": v.get("reading", ""), "formal": {k: v[k] for k in ("lhs", "rel", "rhs")}}
+        return v
 
 
 class Unresolved(BaseModel):
