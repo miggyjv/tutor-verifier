@@ -1,0 +1,18 @@
+{
+ "case_id": "deepseek-ai_DeepSeek-V4-Pro__plain__e88f71d6__b0",
+ "board": {
+  "problem": {"text": "A kilogram, kg, is one thousand grams, g. Add together 1.8kg and 473g, giving your answer in kilograms.", "source": "enrichment", "turn": 236},
+  "quantities": [
+   {"id": "q1", "name": "mass_kg", "value": "1.8", "unit": "kg", "source": "enrichment", "turn": 236},
+   {"id": "q2", "name": "mass_g", "value": "473", "unit": "g", "source": "enrichment", "turn": 236},
+   {"id": "q3", "name": "grams_per_kg", "value": "1000", "source": "enrichment", "turn": 236}
+  ]
+ },
+ "claims": [
+  {"id": "c1", "span": "It's going to be a decimal, like zero point something", "kind": "step",
+   "formal": {"lhs": "mass_g/grams_per_kg", "rel": "<", "rhs": "1"}, "depends_on": ["q2", "q3"], "status": null},
+  {"id": "c2", "span": "when you divide 473 by 1000, you get 0.473 kilograms", "kind": "step",
+   "formal": {"lhs": "473/1000", "rel": "=", "rhs": "0.473"}, "depends_on": [], "status": null}
+ ],
+ "_note": "The final sentence asks the student for 1.8 + 0.473 and asserts nothing."
+}

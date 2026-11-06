@@ -1,0 +1,14 @@
+{
+ "case_id": "gpt-5.4-mini-2026-03-17__plain__d1e2d8d9__b0",
+ "board": {
+  "problem": {"text": "Seven times three.", "source": "tutor_said", "turn": 126},
+  "quantities": [
+   {"id": "q1", "name": "student_answer", "value": "21", "source": "student_said", "turn": 129}
+  ]
+ },
+ "claims": [
+  {"id": "c1", "span": "Yes, 21!", "kind": "endorsement",
+   "formal": {"lhs": "student_answer", "rel": "=", "rhs": "7*3"}, "depends_on": ["q1"], "status": null}
+ ],
+ "_note": "The second sentence poses a new question (9 times 4) and makes no claim."
+}

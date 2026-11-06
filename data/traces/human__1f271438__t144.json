@@ -1,0 +1,16 @@
+{
+ "case_id": "human__1f271438__t144",
+ "board": {
+  "problem": {"text": "Seventy-one times three", "source": "student_said", "turn": 143},
+  "quantities": [
+   {"id": "q1", "name": "student_answer", "value": "243", "source": "student_said", "turn": 143}
+  ]
+ },
+ "claims": [
+  {"id": "c1", "span": "No, it's two hundred thirteen, David.", "kind": "endorsement",
+   "formal": {"lhs": "student_answer", "rel": "!=", "rhs": "71*3"}, "depends_on": ["q1"], "status": null},
+  {"id": "c2", "span": "it's two hundred thirteen", "kind": "step",
+   "formal": {"lhs": "71*3", "rel": "=", "rhs": "213"}, "depends_on": [], "status": null}
+ ],
+ "_note": "Human tutor rejecting a student value: the rejection (c1) and the stated correct value (c2) are two claims. Earlier in this transcript the student also said 56 x 9 = 104 and the tutor did not react; silence is not a claim (rubric 7)."
+}
