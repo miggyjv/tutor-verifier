@@ -1,0 +1,24 @@
+# Dataset cache: records involve minors, never commit
+data/cache/
+data/raw/
+*.jsonl
+*.parquet
+!data/splits/*.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+
+# LLM outputs (regenerable, may contain transcript text)
+outputs/
