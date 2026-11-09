@@ -213,3 +213,185 @@ def test_numeric_claim_ignores_unusable_dependency():
     q = Quantity(id="q2", name="list_2", value="13 24 38", source="enrichment")
     e = check(ex([Claim(id="c1", span="13 ends in 2", kind="step", formal=F("13 mod 10", "2"), depends_on=["q2"])], [q]))
     assert e.claims[0].status == "incorrect"
+
+
+# --- student-solution mode: symbolic steps -------------------------------------------------------
+
+def test_algebraic_identity_with_free_variable_is_correct():
+    e = check(ex([Claim(id="c1", span="", kind="step", formal=F("(3*x+10)+(x+12)", "4*x+22"))]))
+    assert e.claims[0].status == "correct"
+    assert "every value" in e.claims[0].rationale.pivot
+
+
+def test_false_identity_with_constant_gap_is_incorrect():
+    e = check(ex([Claim(id="c1", span="", kind="step", formal=F("(3*x+10)+(x+12)", "4*x+20"))]))
+    assert e.claims[0].status == "incorrect"
+    assert "differ by 2" in e.claims[0].rationale.pivot
+
+
+def test_equation_chain_solved_from_given():
+    e = check(ex([
+        Claim(id="c1", span="", kind="given", formal=F("2*((3*x+10)+(x+12))", "76")),
+        Claim(id="c2", span="", kind="step", formal=F("(3*x+10)+(x+12)", "4*x+22")),
+        Claim(id="c3", span="", kind="step", formal=F("2*(4*x+22)", "76"), depends_on=["c1", "c2"]),
+        Claim(id="c4", span="", kind="step", formal=F("4*x+22", "38"), depends_on=["c3"]),
+        Claim(id="c5", span="", kind="step", formal=F("x", "4"), depends_on=["c4"]),
+        Claim(id="c6", span="", kind="step", formal=F("x", "5"), depends_on=["c4"]),
+    ]))
+    assert [c.status for c in e.claims] == ["correct"] * 5 + ["incorrect"]
+
+
+def test_two_unknowns_solved_from_two_dependency_equations():
+    e = check(ex([
+        Claim(id="c1", span="", kind="given", formal=F("8*f + 2*g", "932")),
+        Claim(id="c2", span="", kind="given", formal=F("14*f + 3*g", "1402")),
+        Claim(id="c3", span="", kind="step", formal=F("4*f", "8"), depends_on=["c1", "c2"]),
+        Claim(id="c4", span="", kind="step", formal=F("4*f", "9"), depends_on=["c1", "c2"]),
+    ]))
+    assert [c.status for c in e.claims] == ["correct", "correct", "correct", "incorrect"]
+
+
+def test_conclusion_solved_from_uncited_board_equations():
+    q = [Quantity(id="q1", name="eq1", value="8*f + 2*g = 932", source="problem_text"),
+         Quantity(id="q2", name="eq2", value="14*f + 3*g = 1402", source="problem_text")]
+    e = check(ex([Claim(id="c1", span="", kind="conclusion", formal=F("5*f + 5*g", "2300"))], q))
+    assert e.claims[0].status == "correct"
+    assert "solved from the problem's" in e.claims[0].rationale.pivot
+
+
+def test_uncited_earlier_claim_still_not_used():
+    e = check(ex([
+        Claim(id="c1", span="", kind="given", formal=F("4*x", "16")),
+        Claim(id="c2", span="", kind="step", formal=F("x + 1", "5")),  # does not cite c1
+    ]))
+    assert e.claims[1].status == "unresolved"
+    assert "does not depend on" in e.claims[1].rationale.pivot
+
+
+def test_calculus_forms_are_evaluated():
+    e = check(ex([
+        Claim(id="c1", span="", kind="step", formal=F("Derivative(x**2, x)", "2*x")),
+        Claim(id="c2", span="", kind="step", formal=F("Integral(2*x, (x, 0, 3))", "9")),
+        Claim(id="c3", span="", kind="step", formal=F("Limit((x - x*cos(x))/(x - sin(x)), x, 0)", "3")),
+        Claim(id="c4", span="", kind="step", formal=F("Derivative(x**3, x)", "3*x")),
+    ]))
+    assert [c.status for c in e.claims] == ["correct", "correct", "correct", "unresolved"]
+
+
+def test_wrong_derivative_with_constant_gap_is_incorrect():
+    e = check(ex([Claim(id="c1", span="", kind="step", formal=F("Derivative(x**2 + 3*x, x)", "2*x + 4"))]))
+    assert e.claims[0].status == "incorrect"
+
+
+def test_setup_equation_is_accepted_and_chain_resolves():
+    e = check(ex([
+        Claim(id="c1", span="", kind="step", formal=F("2*((3*x+10)+(x+12))", "76")),
+        Claim(id="c2", span="", kind="step", formal=F("4*x+22", "38"), depends_on=["c1"]),
+    ]))
+    assert [c.status for c in e.claims] == ["correct", "correct"]
+    assert "set-up equation" in e.claims[0].rationale.pivot
+
+
+def test_second_equation_in_same_unknown_is_not_a_setup():
+    e = check(ex([
+        Claim(id="c1", span="", kind="given", formal=F("4*x", "16")),
+        Claim(id="c2", span="", kind="step", formal=F("4*x", "20")),  # uncited, contradicts c1: stays unresolved
+    ]))
+    assert e.claims[1].status == "unresolved"
+
+
+def test_dependency_on_method_claim_is_not_missing():
+    e = check(ex([
+        Claim(id="c1", span="", kind="method", formal=None),
+        Claim(id="c2", span="", kind="step", formal=F("2*3", "6"), depends_on=["c1"]),
+    ]))
+    assert e.claims[1].status == "correct" and e.claims[1].rationale is None
+
+
+# --- student-solution mode: calculus with substitutions ----------------------------------------
+
+def test_substitution_definition_with_free_symbols():
+    e = check(ex([Claim(id="c1", span="", kind="step", formal=F("u", "sqrt(x)"))]))
+    assert e.claims[0].status == "correct" and "defines u = sqrt(x)" in e.claims[0].rationale.pivot
+
+
+def test_rearrangement_of_problem_equation_confirmed_numerically():
+    q = Quantity(id="q1", name="curve", value="sqrt(x) + sqrt(y) = sqrt(6)", source="problem_text")
+    e = check(ex([
+        Claim(id="c1", span="", kind="step", formal=F("sqrt(y)", "sqrt(6) - sqrt(x)"), depends_on=["q1"]),
+        Claim(id="c2", span="", kind="step", formal=F("sqrt(y)", "sqrt(6) + sqrt(x)"), depends_on=["q1"]),
+    ], [q]))
+    assert e.claims[0].status == "correct" and "sampled" in e.claims[0].rationale.pivot
+    assert e.claims[1].status == "unresolved"
+
+
+def test_integral_substitution_chain():
+    e = check(ex([
+        Claim(id="c1", span="", kind="step", formal=F("y", "(sqrt(6) - sqrt(x))**2")),
+        Claim(id="c2", span="", kind="step", formal=F("V", "pi*Integral(y**2, (x, 0, 6))")),
+        Claim(id="c3", span="", kind="step", formal=F("V", "pi*Integral((sqrt(6) - sqrt(x))**4, (x, 0, 6))"), depends_on=["c1", "c2"]),
+        Claim(id="c4", span="", kind="step", formal=F("V", "2*pi*Integral(u*(sqrt(6) - u)**4, (u, 0, sqrt(6)))"), depends_on=["c3"]),
+        Claim(id="c5", span="", kind="conclusion", formal=F("V", "72*pi/5"), depends_on=["c4"]),
+        Claim(id="c6", span="", kind="conclusion", formal=F("V", "73*pi/5"), depends_on=["c4"]),
+    ]))
+    assert [c.status for c in e.claims] == ["correct"] * 5 + ["incorrect"]
+
+
+def test_uncited_definitions_are_read_by_name():
+    e = check(ex([
+        Claim(id="c1", span="", kind="step", formal=F("y", "(sqrt(6) - sqrt(x))**2")),
+        Claim(id="c2", span="", kind="step", formal=F("V", "pi*Integral(y**2, (x, 0, 6))")),
+        Claim(id="c3", span="", kind="conclusion", formal=F("V", "72*pi/5")),
+    ]))
+    assert e.claims[2].status == "correct" and "taken from c2 by name" in e.claims[2].rationale.pivot
+
+
+def test_volume_substitution_step_from_real_extraction():
+    # Dependencies as the extractor produced them on U-MATH 0cdec09c: a definition, a structural rewrite
+    # of that definition, a variable change, and two trivial equalities. The u-integral equals the x-integral.
+    e = check(ex([
+        Claim(id="c2", span="", kind="step", formal=F("y", "(sqrt(6) - sqrt(x))**2")),
+        Claim(id="c5", span="", kind="step", formal=F("V", "pi*Integral(y**2, (x, 0, 6))"), depends_on=["c2"]),
+        Claim(id="c6", span="", kind="step", formal=F("pi*Integral(y**2, (x, 0, 6))", "pi*Integral((sqrt(6)-sqrt(x))**4, (x, 0, 6))"), depends_on=["c2"]),
+        Claim(id="c7", span="", kind="step", formal=F("u", "sqrt(x)")),
+        Claim(id="c8", span="", kind="step", formal=F("x", "u**2"), depends_on=["c7"]),
+        Claim(id="c9", span="", kind="step", formal=F("Derivative(u**2, u)", "2*u"), depends_on=["c8"]),
+        Claim(id="c10", span="", kind="step", formal=F("sqrt(0)", "0"), depends_on=["c7"]),
+        Claim(id="c11", span="", kind="step", formal=F("sqrt(6)", "sqrt(6)"), depends_on=["c7"]),
+        Claim(id="c12", span="", kind="step", formal=F("V", "pi*Integral(2*u*(sqrt(6)-u)**4, (u, 0, sqrt(6)))"),
+              depends_on=["c5", "c6", "c8", "c9", "c10", "c11"]),
+        Claim(id="c13", span="", kind="step", formal=F("V", "pi*Integral(2*u*(sqrt(6)-u)**3, (u, 0, sqrt(6)))"),
+              depends_on=["c5", "c6", "c8", "c9", "c10", "c11"]),
+    ]))
+    assert [c.status for c in e.claims] == ["correct"] * 9 + ["incorrect"], [(c.id, c.status, c.rationale and c.rationale.pivot) for c in e.claims]
+
+
+def test_taylor_series_steps_compared_up_to_order():
+    e = check(ex([
+        Claim(id="c1", span="", kind="step", formal=F("cos(x)", "1 - x**2/2 + x**4/24 + O(x**6)")),
+        Claim(id="c2", span="", kind="step", formal=F("x - x*cos(x)", "x*(x**2/2 - x**4/24 + O(x**6))"), depends_on=["c1"]),
+        Claim(id="c3", span="", kind="step", formal=F("sin(x)", "x - x**3/6 + x**5/100 + O(x**7)")),
+    ]))
+    assert [c.status for c in e.claims] == ["correct", "correct", "incorrect"]
+    assert "x**5/600" in e.claims[2].rationale.pivot
+
+
+def test_setup_equation_with_named_problem_quantities():
+    q = [Quantity(id="q1", name="length", value="3*x + 10", source="problem_text"),
+         Quantity(id="q2", name="width", value="x + 12", source="problem_text"),
+         Quantity(id="q3", name="perimeter", value="76", source="problem_text")]
+    e = check(ex([
+        Claim(id="c1", span="", kind="step", formal=F("2*((3*x+10)+(x+12))", "76"), depends_on=["q1", "q2", "q3"]),
+        Claim(id="c2", span="", kind="step", formal=F("8*x + 44", "76"), depends_on=["c1"]),
+        Claim(id="c3", span="", kind="step", formal=F("x", "4"), depends_on=["c2"]),
+    ], q))
+    assert [c.status for c in e.claims] == ["correct"] * 3, [(c.id, c.status, c.rationale and c.rationale.pivot) for c in e.claims]
+
+
+def test_checker_exception_becomes_unresolved(monkeypatch):
+    import tutor_verifier.check as m
+    def boom(*a, **k):
+        raise RuntimeError("kaboom")
+    monkeypatch.setattr(m, "_check_one", boom)
+    e = check(ex([Claim(id="c1", span="", kind="step", formal=F("1", "1"))]))
+    assert e.claims[0].status == "unresolved" and "kaboom" in e.claims[0].rationale.pivot

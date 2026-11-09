@@ -192,3 +192,59 @@ with its stated inputs was flagged.
 
 Not yet run: the two faithfulness counterfactuals (revert the planted error, and perturb an uncited number) on
 these 44 records. The helpers exist in `counterfactual.py`; `inject_dev.py` needs a second phase.
+
+## Student-solution mode (Nov 8–9, 2026)
+
+Written solutions (docs/dataset.md) are mostly symbolic: steps with a free variable, equation chains,
+substitutions, derivatives and integrals. The checker built for numeric tutor claims marked almost all of
+them unresolved ("unknown value for x"). Rules added, in the order the checker tries them:
+
+1. **Identity.** A claim with free symbols whose two sides simplify to the same thing is `correct`
+   ("holds for every value of ['x']"). Unevaluated `Derivative`, `Integral`, `Limit` forms are evaluated
+   first, so `Derivative(x**2, x) = 2*x` and `Integral(2*x, (x, 0, 3)) = 9` are identities.
+2. **Constant gap.** If the two sides differ by a nonzero constant (`(3x+10)+(x+12) = 4x+20`), the claim is
+   `incorrect` for every value of x: "differ by 2".
+3. **Taylor series.** A side containing `O(x**n)` is compared up to that order: the series of the
+   difference must have no terms below `x**n`. `sin(x) = x - x**3/6 + x**5/100 + O(x**7)` is `incorrect`,
+   "differ by x**5/600 below the stated order".
+4. **Numeric spot check.** When SymPy cannot simplify symbolically (typically `sqrt((a-b)**2)` vs `a-b`,
+   which needs a sign assumption), the difference is evaluated at six fixed pseudo-random points with every
+   symbol in (0.3, 2.5). All zero → `correct` with the note "holds at 6 sampled values; not proven
+   symbolically". This is a documented weakening: it assumes the student's domain is the positive reals near
+   1. A claim false only outside that range would pass.
+5. **Solving.** Unknowns are solved from the equations the claim cites, for every symbol those equations
+   mention (`4f = 8` after two equations in f and g). A parametric solution (x in terms of y) is used too,
+   which turns a rearrangement of the problem's equation into an identity.
+6. **Definitions with free symbols.** `u = sqrt(x)`, `t = a - u`, `V = pi*Integral(y**2, (x, 0, 6))`:
+   a lone new symbol on one side and a non-trivial expression on the other, the symbol constrained nowhere
+   else, is a definition ("defines u = sqrt(x); nothing to check") and later claims substitute it. A bare
+   `symbol = number` is still an assertion, not a definition.
+7. **Set-up equation.** A step with free symbols that is not an identity, cites only the problem, and
+   introduces a symbol nothing else constrains (`2((3x+10)+(x+12)) = 76`) is accepted as stated, with the
+   rationale saying so: "set-up equation accepted as stated (not checked against the problem text)".
+   Whether the equation models the problem correctly is not a SymPy question. A wrong set-up is not caught
+   by the checker; it is caught, if at all, by the final answer not matching the bank.
+8. **Problem equations without citation.** Equations the problem itself states (board quantities with
+   source `problem_text`) may be used to solve unknowns even when the step does not cite them. Whiteboard
+   descriptions (`enrichment`) and earlier claims still must be cited; a named problem quantity
+   (`length = 3*x + 10`) constrains only its own name, not x.
+9. **Definitions read by name.** An uncited free symbol that an earlier definition names (`V`, `y`) takes
+   that definition, iterated so a definition that mentions another defined symbol resolves too. Recorded:
+   "V taken from c5 by name".
+
+Mechanics fixed along the way: dependency substitutions and name bindings run to a fixpoint (a value may
+contain another dependency's symbol); structural rewrites are applied only for patterns that are a
+sum/product or contain a symbol, because substituting the numeric pattern `sqrt(0)` made SymPy rewrite
+every square root in the claim (one false positive in the pilot, now a regression test); a dependency on a
+`method` claim is not a missing value; any SymPy exception inside one claim becomes `unresolved`
+("checker error: ...") instead of sinking the case; the extractor's JSON parser repairs LaTeX backslashes
+the model forgot to double (`\frac` → `\\frac`; `\b`/`\f` before a letter are LaTeX, `\n`/`\t`/`\r` stay
+ambiguous and are left alone).
+
+Known limits in this mode:
+- The ratio of two truncated series (`(x**3*(1/2 - x**2/24 + O(x**4)))/(x**3*(1/6 - ...)) = ...`) makes
+  SymPy's series machinery raise; surfaced as unresolved.
+- Approximation steps that drop `+ \cdots` without an `O()` term are not identities and stay unresolved
+  unless the extractor marks them `approximate`.
+- Domain assumptions (rule 4) are not tracked.
+- Set-up equations (rule 7) are accepted, not checked.

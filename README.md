@@ -3,21 +3,29 @@
 Accountable math-correctness verifier for AI tutor turns. CS224V, Stanford, Fall 2026.
 Miguel Villanueva and Upamanyu Dass-Vattam. Mentor: Heyu.
 
-The verifier reads a tutoring conversation plus one tutor turn and returns, for every
-mathematical claim in that turn, a verdict with evidence: the quoted span, the formal
-claim, correct / incorrect / follows-from-earlier-error / unresolved, and a rationale.
-An LLM translates; SymPy decides. The LLM's arithmetic is never a verdict.
+The verifier reads a math problem plus one written solution (or a tutoring conversation plus
+one tutor turn) and returns, for every mathematical claim, a verdict with evidence: the quoted
+span, the formal claim, correct / incorrect / follows-from-earlier-error / unresolved, and a
+rationale. An LLM translates; SymPy decides. The LLM's arithmetic is never a verdict.
 
-Developed and evaluated on `allenai/tutormoments-preview`. The data involves minors:
-it stays in `data/cache/` (gitignored), is never redistributed, and no re-identification
-is attempted.
+**Main data (since Nov 8, 2026; see `docs/dataset.md`):** 200 text-only problems sampled from
+MATH (prealgebra, algebra) and U-MATH (differential, integral calculus), LLM-written student-style
+solutions in LaTeX, labels from final-answer match plus planted single-step errors. Committed under
+`data/problems/` and `data/solutions/`.
+
+**Appendix data:** `allenai/tutormoments-preview`. It involves minors: it stays in `data/cache/`
+(gitignored), is never redistributed, and no re-identification is attempted.
 
 ## Layout
 
+- `docs/dataset.md` the problem bank, solution generation, labels, and what gets reported
+- `docs/checker-limits.md` every checker rule that came out of a real case, with its limits
 - `docs/claim-schema.md` shared claim representation (verifier output = reasoning-trace format)
 - `docs/rubric.md` what counts as a claim, error taxonomy, when to mark unresolved; also the labeling guide
 - `src/tutor_verifier/` the verifier
-- `scripts/` data loading, exploration, splits
+- `scripts/` `build_problems.py` (sample the bank), `gen_solutions.py` (write + label solutions),
+  `verify_solutions.py` (run the verifier); older TutorMoments scripts (`run_dev.py`, `inject_dev.py`, ...)
+- `data/problems/`, `data/solutions/` the committed dataset (public bank problems + LLM text, no minors)
 - `data/splits/` committed ID lists: dev/test moments, the 700-replay sweep sample, 140 clean-pool
   candidates, 50 human hard-set turns
 - `data/labels/` hand labels (committed; contain claim text but no raw transcripts)
@@ -30,9 +38,13 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -e .
 cp .env.example .env   # add ANTHROPIC_API_KEY
+python scripts/build_problems.py     # sample the 200-problem bank (deterministic; already committed)
+python scripts/gen_solutions.py      # write + label solutions (Sonnet 5.5; skips problems already done)
+python scripts/verify_solutions.py   # extract + check every solution -> outputs/solutions/
+python -m pytest -q                  # checker, injection, data tests
+# TutorMoments appendix:
 python scripts/load_data.py          # download + cache the three subsets (~125 MB)
 python scripts/explore.py            # five benchmark cases, five human segments, dataset stats
-python -m pytest -q                  # checker, injection, data tests
 ```
 
 Data is read as raw JSONL through `huggingface_hub`; `datasets.load_dataset` rejects this

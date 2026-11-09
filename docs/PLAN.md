@@ -166,3 +166,10 @@ Full SHELDON hypothesis search for ambiguous claims. Pedagogical conformance (th
 - Yang et al. MMTutorBench. ACL 2026. arXiv:2510.23477.
 - Turpin et al. Language Models Don't Always Say What They Think. NeurIPS 2023.
 - Meurer et al. SymPy. PeerJ CS 2017.
+
+## 15. Nov 8 pivot: bank problems and generated solutions
+
+The main evaluation data is no longer TutorMoments (section 4) but 200 problems from MATH and U-MATH with
+LLM-written, final-answer-labeled solutions and planted single-step errors. Sections 1–3 (goal, claim,
+system design) stand; the input to stage 1 is a problem plus a written solution. Section 4's data and
+sections 5–6's samples become the appendix. Full description, reasons and the pilot: `docs/dataset.md`.

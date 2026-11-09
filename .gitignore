@@ -22,3 +22,7 @@ __pycache__/
 
 # LLM outputs (regenerable, may contain transcript text)
 outputs/
+
+# Problem bank and generated solutions: public question banks + LLM text, no transcripts. Committed.
+!data/problems/*.jsonl
+!data/solutions/*.jsonl

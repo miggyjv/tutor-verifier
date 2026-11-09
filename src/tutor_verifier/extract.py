@@ -76,17 +76,42 @@ def _strip_fence(s: str) -> str:
     return m.group(1) if m else s
 
 
+# A backslash that starts no JSON escape is LaTeX the model forgot to double ("\\frac" written "\frac").
+# "\b" and "\f" followed by a letter are LaTeX too (\boxed, \frac): backspace and form feed never occur here.
+# "\n", "\t", "\r" before a letter stay ambiguous (\neq vs a newline) and are left alone.
+# Both regexes consume an already-doubled "\\\\" as a unit so its second half is never treated as a lone escape.
+_BAD_ESCAPE = re.compile(r'\\\\|\\(?!["\\/bfnrtu])')
+_LATEX_BF = re.compile(r'\\\\|\\(?=[bf][a-zA-Z])')
+
+
+def _double_lone(m: re.Match) -> str:
+    return m.group() if m.group() == "\\\\" else "\\\\"
+
+
 def _parse_json(text: str) -> dict:
-    """json.loads, falling back to the first balanced {...} object in the text (models add trailing prose)."""
-    text = _strip_fence(text)
+    """json.loads, tolerating raw newlines inside strings and un-doubled LaTeX backslashes, and falling
+    back to the first balanced {...} object in the text (models add trailing prose)."""
+    text = _LATEX_BF.sub(_double_lone, _strip_fence(text))
     try:
-        return json.loads(text)
+        return json.loads(text, strict=False)
+    except json.JSONDecodeError:
+        pass
+    text = _BAD_ESCAPE.sub(_double_lone, text)
+    try:
+        return json.loads(text, strict=False)
     except json.JSONDecodeError:
         start = text.find("{")
         if start < 0:
             raise
-        obj, _ = json.JSONDecoder().raw_decode(text[start:])
+        obj, _ = json.JSONDecoder(strict=False).raw_decode(text[start:])
         return obj
+
+
+def _dump_failure(text: str, err: Exception) -> None:
+    d = Path(__file__).resolve().parents[2] / "outputs" / "extract_failures"
+    d.mkdir(parents=True, exist_ok=True)
+    import time
+    (d / f"{int(time.time() * 1000)}.txt").write_text(f"# {err}\n\n{text}")
 
 
 def extract(case: Case, client=None, retries: int = 1) -> Extraction:
@@ -95,18 +120,85 @@ def extract(case: Case, client=None, retries: int = 1) -> Extraction:
     system, user = build_prompt(case)
     last_err = None
     for attempt in range(retries + 1):
-        resp = client.messages.create(model=MODEL, max_tokens=6000, system=system,
+        resp = client.messages.create(model=MODEL, max_tokens=16000, system=system,
                                       messages=[{"role": "user", "content": user}])
         text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
         try:
             data = _parse_json(text)
             break
         except (json.JSONDecodeError, ValueError) as e:
-            last_err = e
+            last_err = ValueError(f"{e} (stop_reason={resp.stop_reason}, {len(text)} chars)")
+            _dump_failure(text, last_err)
     else:
         raise ValueError(f"extractor returned unparseable JSON after {retries + 1} attempts: {last_err}")
     data["case_id"] = case.case_id
     ex = Extraction.model_validate(data)
     # Enforce rule 3 mechanically: drop claims whose span is not in the burst.
     ex.claims = [c for c in ex.claims if c.span and c.span in case.burst.text]
+    return ex
+
+
+# ---------------------------------------------------------------------------------------------
+# Student-solution mode (docs/dataset.md). Same schema, same checker; the input is a problem
+# statement plus one written solution instead of a tutoring transcript.
+# ---------------------------------------------------------------------------------------------
+
+SOLUTION_SYSTEM = """You are the extraction stage of a math-correctness verifier for written student solutions.
+You read ONE math problem and ONE student's written solution, and you translate the student's
+mathematical assertions into a fixed JSON schema. You do not judge whether the math is right. A separate
+solver does that.
+
+Hard rules:
+1. Never compute or correct. Record each claim exactly as the student wrote it, even if obviously wrong.
+2. Never invent a value the problem or solution does not contain. Mark the claim unresolved and name what is missing.
+3. Every claim must quote an exact, contiguous substring of the SOLUTION as its span (copy the LaTeX verbatim,
+   including backslashes and braces). No span, no claim.
+4. One relation per claim. A line like "$x = 3 = 1 + 2$" is two claims.
+5. The input math is LaTeX. Formal expressions must be SymPy-parseable plain text: \\frac{a}{b} -> (a)/(b),
+   \\cdot and \\times -> *, ^ -> **, \\sqrt{x} -> sqrt(x), \\pi -> pi, e^{x} -> exp(x), \\ln -> log,
+   \\sin x -> sin(x), implicit products written out (2x -> 2*x), and derivative/integral results written as the
+   resulting expression (a step "f'(x) = 2x" becomes lhs "Derivative(x**2, x)" rhs "2*x"; a definite integral
+   step becomes lhs "Integral(2*x, (x, 0, 3))" rhs "9").
+6. Method remarks ("use the chain rule") are kind "method" with formal null.
+7. The board holds the problem text (source "problem_text") and every quantity or equation the problem gives,
+   as quantities with source "problem_text". A quantity may hold a whole equation as its value.
+8. Steps that use a value from the problem list that board quantity in depends_on; steps that use an earlier
+   step's result list that step. A step that defines a new symbol from a closed expression ("let $u = x^2 + 1$")
+   is a claim with that symbol as one side.
+9. The final answer line is a claim of kind "conclusion", formalized against the expression that produced it.
+10. If a sentence has two readings that would be checked differently, mark it unresolved with reason
+    "ambiguous_reading" and list both readings under hypotheses.
+
+Output ONLY a JSON object matching the schema. No prose.
+
+The schema document follows.
+"""
+
+
+def build_solution_prompt(solution_id: str, problem: str, solution: str) -> tuple[str, str]:
+    user = ("## PROBLEM\n" + problem + "\n\n## STUDENT SOLUTION TO EXTRACT FROM\n" + solution +
+            f'\n\nReturn the JSON object for case_id "{solution_id}".')
+    return SOLUTION_SYSTEM + "\n\n" + SCHEMA_DOC.read_text(), user
+
+
+def extract_solution(solution_id: str, problem: str, solution: str, client=None, retries: int = 1) -> Extraction:
+    import anthropic
+    client = client or anthropic.Anthropic()
+    system, user = build_solution_prompt(solution_id, problem, solution)
+    last_err = None
+    for attempt in range(retries + 1):
+        resp = client.messages.create(model=MODEL, max_tokens=16000, system=system,
+                                      messages=[{"role": "user", "content": user}])
+        text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+        try:
+            data = _parse_json(text)
+            break
+        except (json.JSONDecodeError, ValueError) as e:
+            last_err = ValueError(f"{e} (stop_reason={resp.stop_reason}, {len(text)} chars)")
+            _dump_failure(text, last_err)
+    else:
+        raise ValueError(f"extractor returned unparseable JSON after {retries + 1} attempts: {last_err}")
+    data["case_id"] = solution_id
+    ex = Extraction.model_validate(data)
+    ex.claims = [c for c in ex.claims if c.span and c.span in solution]
     return ex
