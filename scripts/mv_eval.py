@@ -71,19 +71,24 @@ def run(split: str, model: str, variant: str, votes: int, workers: int, limit: i
     items = S.load_items(split)[:limit]
     path = OUT / split / f"{slug(model)}__{variant}__v{votes}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
-    done = {json.loads(l)["id"] for l in path.read_text().splitlines()} if path.exists() else set()
+    done = set()
+    if path.exists():  # keep only rows where every reading got a reply; failed API calls are run again
+        kept = [l for l in path.read_text().splitlines() if "" not in json.loads(l)["replies"]]
+        path.write_text("".join(l + "\n" for l in kept))
+        done = {json.loads(l)["id"] for l in kept}
     todo = [x for x in items if x["id"] not in done]
     print(f"{path.name}: {len(done)} saved, {len(todo)} to run")
-    spent = 0.0
+    spent, failed = 0.0, 0
     with ThreadPoolExecutor(max_workers=workers) as pool, path.open("a") as f:
         futs = {pool.submit(verify, x["problem"], x["reference"], x["steps"], model, variant, votes): x for x in todo}
         for n, fut in enumerate(as_completed(futs), 1):
             x, r = futs[fut], fut.result()
             spent += r["cost_usd"]
             f.write(json.dumps({"id": x["id"], **r}) + "\n"); f.flush()
+            failed += bool(r["api_failures"])
             if n % 50 == 0:
                 print(f"  {n}/{len(todo)}  ${spent:.3f}")
-    print(f"done, ${spent:.3f} this run")
+    print(f"done, ${spent:.3f} this run" + (f"; {failed} solutions still have a failed reading: run the same command again" if failed else ""))
 
 
 def score_all(split: str):
@@ -101,7 +106,7 @@ def score_all(split: str):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["baseline", "run", "score"])
-    ap.add_argument("split", choices=["tune", "calibrate", "test", "processbench"])
+    ap.add_argument("split", choices=["tune", "calibrate", "test", "processbench", "sheet_variants"])
     ap.add_argument("--model", default="qwen/qwen3.5-9b")
     ap.add_argument("--variant", default="key", choices=VARIANTS)
     ap.add_argument("--votes", type=int, default=1)

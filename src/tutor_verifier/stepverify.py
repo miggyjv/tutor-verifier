@@ -109,10 +109,34 @@ def load_processbench() -> list[dict]:
     return items
 
 
+VARIANT_KINDS = ("verbatim", "natural", "number_changed", "omission", "invented_claim")
+
+
+def load_sheet_variants() -> list[dict]:
+    """Every extraction in the fidelity sheet that has a math label, as one item each (built by
+    scripts/mv_variants_build.py). The verifier sees the extracted step TEXT, as it would in the pipeline.
+    `gold_steps` are the extracted steps (1-based) that quote the labeled wrong step; empty when the extraction
+    dropped it. `touched_step` is the step a controlled variant altered (for omission, the step it removed)."""
+    data = json.loads((ROOT / "data" / "eval" / "extraction_variants.json").read_text())
+    items = []
+    for x in data:
+        for name in VARIANT_KINDS:
+            v = x["variants"][name]
+            items.append({"id": f"{x['source_id']}:{name}", "source_id": x["source_id"], "variant": name,
+                          "kind": x["kind"], "sheet_split": x["split"], "problem": x["problem"].strip(),
+                          "reference": x["reference"], "problem_key": problem_key(x["problem"]),
+                          "steps": [s["text"].strip() for s in v["steps"]], "gold_steps": v["gold_steps"],
+                          "first_error": v["gold_steps"][0] - 1 if v["gold_steps"] else None,
+                          "touched_step": v["touched_step"], "error_category": x["error_category"]})
+    return items
+
+
 def load_items(split: str) -> list[dict]:
     """Items for one split: every wrong solution on the split's problems, plus each distinct correct response."""
     if split == "processbench":
         return load_processbench()
+    if split == "sheet_variants":
+        return load_sheet_variants()
     raw = json.loads(RAW.read_text())
     keys = set(json.loads(SPLITS.read_text())[split])
     items, seen_correct = [], set()

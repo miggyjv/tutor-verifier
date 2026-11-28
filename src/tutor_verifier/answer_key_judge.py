@@ -14,7 +14,7 @@ Confidence is agreement between repeated readings, not the model's own stated ce
 stated certainty is close to random. See decide() for the rules and RULES for the cutoffs.
 """
 from __future__ import annotations
-import json, re
+import json, re, time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from .llm import complete
@@ -130,13 +130,23 @@ def decide(votes: list, check_step, rules: dict = RULES) -> dict:
 def verify(problem: str, answer_key: str, steps: list[str], model: str = DEFAULT_MODEL, variant: str = "key",
            votes: int = 5, rules: dict = RULES) -> dict:
     temperature = None if votes == 1 else 0.7
+    one = lambda _: read_once(problem, answer_key, steps, model, variant, temperature)
     with ThreadPoolExecutor(max_workers=votes) as pool:
-        runs = list(pool.map(lambda _: read_once(problem, answer_key, steps, model, variant, temperature), range(votes)))
+        runs = list(pool.map(one, range(votes)))
+    # a reading with no reply at all is a failed API call (rate limit, timeout), not a doubtful reading: redo it
+    for wait in (5, 20, 60):
+        failed = [i for i, r in enumerate(runs) if r[2] == ""]
+        if not failed:
+            break
+        time.sleep(wait)
+        for i in failed:
+            runs[i] = one(i)
     check = number_check_step(problem, answer_key, steps)
     out = decide([r[0] for r in runs], check, rules)
     out.update(votes=[r[0] for r in runs], number_check_step=check, model=model, variant=variant,
                evidence=evidence_lines({"problem": problem, "reference": answer_key, "steps": steps}),
                cost_usd=sum((r[1].get("cost_usd") or 0) for r in runs),
                latency_s=max((r[1].get("latency_s") or 0) for r in runs), replies=[r[2] for r in runs],
-               rambled=[bool(r[1].get("rambled")) for r in runs])
+               rambled=[bool(r[1].get("rambled")) for r in runs],
+               api_failures=[r[1].get("error") for r in runs if r[2] == ""])
     return out
