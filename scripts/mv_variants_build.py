@@ -1,6 +1,6 @@
 """Turn the fidelity annotation sheet into a test of the math verifier on EXTRACTED steps.
 
-  .venv/bin/python scripts/mv_variants_build.py        # writes data/eval/extraction_variants.json
+  .venv/bin/python scripts/mv_variants_build.py        # writes data/eval/extraction_variants.json.gz
 
 The sheet holds 400 student responses, each with five extractions: verbatim, natural (the 1.5B extractor's own),
 number_changed, omission and invented_claim. The sheet hides which row is which, so the four controlled ones
@@ -13,7 +13,7 @@ Two groups of responses get a math label:
 For a wrong solution the labeled step is located in each extraction through the steps' source quotes.
 """
 from __future__ import annotations
-import copy, hashlib, json, random, re, sys, unicodedata
+import copy, gzip, hashlib, json, random, re, sys, unicodedata
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
@@ -21,7 +21,7 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
-OUT = ROOT / "data" / "eval" / "extraction_variants.json"
+OUT = ROOT / "data" / "eval" / "extraction_variants.json.gz"  # compressed: GitHub times out on the 2 MB plain file
 SEED = 42
 NUMBER = re.compile(r"(?<![\w.])[-+]?\d+(?:\.\d+)?(?![\w.])")
 
@@ -164,7 +164,7 @@ def main():
                     "problem": problem, "student": student, "reference": rec["reference_solution"].strip(),
                     "error_category": rec.get("error_category") or "" if kind == "wrong" else "", "variants": variants})
         stats[f"kept: {kind}"] += 1
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    OUT.write_bytes(gzip.compress(json.dumps(out, ensure_ascii=False, indent=1).encode(), mtime=0))
     print(dict(stats))
     print("by split:", dict(Counter((x["kind"], x["split"]) for x in out)))
     for name in ("verbatim", "natural", "number_changed", "omission", "invented_claim"):

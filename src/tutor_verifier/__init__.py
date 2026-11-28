@@ -1,1 +1,1 @@
-"""Accountable math-correctness verifier for AI tutor turns."""
+"""Answer-key math step verifier for an evidence-aware math tutor."""

@@ -20,7 +20,7 @@ Problems that also appear in the fidelity annotation sheet are kept out of every
 sheet's test rows stay untouched for the end-to-end run (data/splits/fidelity_sheet_problems.json).
 """
 from __future__ import annotations
-import hashlib, json, random, re
+import gzip, hashlib, json, random, re
 from fractions import Fraction
 from pathlib import Path
 
@@ -117,7 +117,7 @@ def load_sheet_variants() -> list[dict]:
     scripts/mv_variants_build.py). The verifier sees the extracted step TEXT, as it would in the pipeline.
     `gold_steps` are the extracted steps (1-based) that quote the labeled wrong step; empty when the extraction
     dropped it. `touched_step` is the step a controlled variant altered (for omission, the step it removed)."""
-    data = json.loads((ROOT / "data" / "eval" / "extraction_variants.json").read_text())
+    data = json.loads(gzip.decompress((ROOT / "data" / "eval" / "extraction_variants.json.gz").read_bytes()))
     items = []
     for x in data:
         for name in VARIANT_KINDS:

@@ -1,79 +1,72 @@
-# tutor-verifier
+# tutor-verifier: answer-key math verifier
 
-Accountable math-correctness verifier for AI tutor turns. CS224V, Stanford, Fall 2026.
-Miguel Villanueva and Upamanyu Dass-Vattam. Mentor: Heyu.
+CS224V, Stanford, Fall 2026. Miguel Villanueva and Upamanyu Dass-Vattam. Mentor: Heyu.
 
-The verifier reads a math problem plus one written solution (or a tutoring conversation plus
-one tutor turn) and returns, for every mathematical claim, a verdict with evidence: the quoted
-span, the formal claim, correct / incorrect / follows-from-earlier-error / unresolved, and a
-rationale. An LLM translates; SymPy decides. The LLM's arithmetic is never a verdict.
+The math verifier is one stage of an evidence-aware math tutor:
+student solution → extracted steps → fidelity check → **math verifier** → controller (clarify, regenerate, or pass to the tutor).
 
-**Main data (since Nov 8, 2026; see `docs/dataset.md`):** 200 text-only problems sampled from
-MATH (prealgebra, algebra) and U-MATH (differential, integral calculus), LLM-written student-style
-solutions in LaTeX, labels from final-answer match plus planted single-step errors. Committed under
-`data/problems/` and `data/solutions/`.
+It gets a problem, the problem's answer key (a worked reference solution) and the student's numbered steps, and
+says whether a step is wrong and which one.
 
-**Appendix data:** `allenai/tutormoments-preview`. It involves minors: it stays in `data/cache/`
-(gitignored), is never redistributed, and no re-identification is attempted.
+## How it works
+
+1. A model (default `qwen/qwen3.8-27b` through OpenRouter) reads the problem, the answer key and the steps, and names
+   the first wrong step or none. A different valid method, rewording, or a step that only carries forward an earlier
+   mistake does not count as wrong.
+2. It reads the solution five times. Agreement between the five readings is the confidence signal.
+3. A check that uses no model looks for the first step whose result appears nowhere in the answer key or the problem.
+   When it lands on the same step as all five readings, the step is **confirmed**.
+
+## Output
+
+```python
+from tutor_verifier.answer_key_judge import verify
+r = verify(problem, answer_key, steps, model="qwen/qwen3.8-27b")
+```
+
+| field | meaning |
+|---|---|
+| `verdict` | `NO_ERROR` (at least 4 of 5 readings find nothing wrong), `HAS_ERROR` (at least 4 of 5 name a step), `NOT_SURE` otherwise |
+| `first_error_step` | 1-based step most readings named (also reported for `NOT_SURE`) |
+| `step_confirmed` | all five readings named that step and the no-model check agrees: safe to point at. Otherwise ask the student |
+| `votes`, `replies`, `number_check_step` | the evidence behind the verdict |
+| `cost_usd`, `latency_s`, `api_failures` | bookkeeping; failed API calls are retried, never counted as votes |
+
+## Results (27B, five readings)
+
+| test set | named step when confirmed | correct solutions wrongly flagged | correct solutions with a confirmed false step |
+|---|---|---|---|
+| StepVerify held-out (187 wrong, 175 correct) | 56 of 66 (85%) | 5 of 175 | 0 |
+| ProcessBench GSM8K (188 wrong, 183 correct) | 80 of 88 (91%) | 2 of 183 | 0 |
+
+The rules (4-of-5 cutoffs, confirmation) were fixed on the tune split before the test splits were run.
 
 ## Layout
 
-- `docs/dataset.md` the problem bank, solution generation, labels, and what gets reported
-- `docs/checker-limits.md` every checker rule that came out of a real case, with its limits
-- `docs/claim-schema.md` shared claim representation (verifier output = reasoning-trace format)
-- `docs/rubric.md` what counts as a claim, error taxonomy, when to mark unresolved; also the labeling guide
-- `src/tutor_verifier/` the verifier
-- `scripts/` `build_problems.py` (sample the bank), `gen_solutions.py` (write + label solutions),
-  `verify_solutions.py` (run the verifier); older TutorMoments scripts (`run_dev.py`, `inject_dev.py`, ...)
-- `data/problems/`, `data/solutions/` the committed dataset (public bank problems + LLM text, no minors)
-- `data/splits/` committed ID lists: dev/test moments, the 700-replay sweep sample, 140 clean-pool
-  candidates, 50 human hard-set turns
-- `data/labels/` hand labels (committed; contain claim text but no raw transcripts)
-- `outputs/` regenerable LLM outputs and labeling renders (gitignored: contains transcript text)
+- `src/tutor_verifier/answer_key_judge.py` the verifier: prompt, reply parsing, `decide()` rules, `verify()`
+- `src/tutor_verifier/stepverify.py` data loading and splits (StepVerify, ProcessBench, the fidelity sheet's extractions)
+- `src/tutor_verifier/llm.py` model calls (OpenRouter for ids with a slash, Anthropic otherwise)
+- `scripts/mv_eval.py` run the verifier on a split; `scripts/mv_report.py` score saved runs
+- `scripts/mv_variants_build.py` build the test set from the fidelity sheet's five extraction variants;
+  `scripts/mv_variants_report.py` score the verifier per variant
+- `data/splits/` problem lists: StepVerify tune / calibrate / test (none in the fidelity sheet), and the sheet's problems
+- `data/eval/extraction_variants.json.gz` the sheet's extractions with the labeled wrong step mapped onto them
 
 ## Setup
 
 ```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-cp .env.example .env   # add ANTHROPIC_API_KEY
-python scripts/build_problems.py     # sample the 200-problem bank (deterministic; already committed)
-python scripts/gen_solutions.py      # write + label solutions (Sonnet 5.5; skips problems already done)
-python scripts/verify_solutions.py   # extract + check every solution -> outputs/solutions/
-python -m pytest -q                  # checker, injection, data tests
-# TutorMoments appendix:
-python scripts/load_data.py          # download + cache the three subsets (~125 MB)
-python scripts/explore.py            # five benchmark cases, five human segments, dataset stats
+python3.11 -m venv .venv && source .venv/bin/activate && pip install -e .
+cp .env.example .env   # add OPENROUTER_API_KEY
+pytest
 ```
 
-Data is read as raw JSONL through `huggingface_hub`; `datasets.load_dataset` rejects this
-dataset's `Json` feature type.
-
-## Running the verifier
+Raw data goes in `data/raw/` (not committed): `stepverify.json` (eth-nlped/stepverify), `processbench_gsm8k.json`
+(Qwen/ProcessBench, gsm8k split), `gsm8k_test.json` (openai/gsm8k test); for the sheet test set also
+`fidelity_annotation_2000.xlsx` and `mathdial_test.jsonl`.
 
 ```bash
-python scripts/run_dev.py --n 1 --dry-run   # print the exact prompt for one dev case, no API call
-python scripts/run_dev.py --n 20            # extract + check 20 dev cases, write outputs/dev/*.json
+.venv/bin/python scripts/mv_eval.py run test --model qwen/qwen3.8-27b --variant key --votes 5 --workers 5
+.venv/bin/python scripts/mv_report.py test
 ```
 
-## Labeling kit
-
-```bash
-python scripts/render_for_labeling.py cleanpool   # outputs/labeling/cleanpool.md: pick ~60 fully-correct bursts
-python scripts/render_for_labeling.py human       # outputs/labeling/human.md: the 50 human hard-set turns
-```
-
-Read `docs/rubric.md` first. Labels go in `data/labels/*.jsonl` as
-`{case_id, claim_id, status, labeler, note}`.
-
-## Modules
-
-| File | Stage | LLM? |
-|---|---|---|
-| `data.py` | load, join, split tutor bursts, build cases | no |
-| `extract.py` | claims + board state from context and one burst | yes (Sonnet 5.5) |
-| `check.py` | SymPy verdicts and deterministic rationale | no |
-| `inject.py` | seven synthetic error types on a correct burst | no |
-| `counterfactual.py` | revert an injection; perturb an uncited number | no |
-| `numwords.py` | number words to digits and back | no |
+Keep `--workers` at 5 or below: more parallel calls cause rate-limit failures.
