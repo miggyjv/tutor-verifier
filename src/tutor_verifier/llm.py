@@ -39,9 +39,17 @@ def complete(model: str, system: str, user: str, max_tokens: int, client=None,
 def _anthropic(model, system, user, max_tokens, client, temperature=None):
     import anthropic
     client = client or anthropic.Anthropic(timeout=300, max_retries=2)
-    r = client.messages.create(model=model, max_tokens=max_tokens, system=system,
-                               messages=[{"role": "user", "content": user}])
+    params = {"model": model, "max_tokens": max_tokens, "system": system,
+              "messages": [{"role": "user", "content": user}]}
+    if temperature is not None:
+        params["temperature"] = temperature
+    try:
+        r = client.messages.create(**params)
+    except anthropic.APIError as exc:
+        raise RuntimeError(f"Anthropic request failed for {model}: {type(exc).__name__}") from exc
     text = "".join(b.text for b in r.content if getattr(b, "type", "") == "text").strip()
+    if not text:
+        raise RuntimeError(f"Anthropic gave no text from {model}")
     price = ANTHROPIC_PRICE.get(model)
     cost = (r.usage.input_tokens * price[0] + r.usage.output_tokens * price[1]) / 1e6 if price else None
     return text, {"provider": "Anthropic", "reasoning": "model default", "stop_reason": r.stop_reason,

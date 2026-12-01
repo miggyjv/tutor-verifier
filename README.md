@@ -1,72 +1,66 @@
-# tutor-verifier: answer-key math verifier
+# Evidence-aware math tutor
 
-CS224V, Stanford, Fall 2026. Miguel Villanueva and Upamanyu Dass-Vattam. Mentor: Heyu.
+Stanford CS224V, Fall 2026. Miguel Villanueva and Upamanyu Dass-Vattam. Mentor: Heyu.
 
-The math verifier is one stage of an evidence-aware math tutor:
-student solution → extracted steps → fidelity check → **math verifier** → controller (clarify, regenerate, or pass to the tutor).
+This project combines the fidelity work from our Colab notebooks with the answer-key math verifier. The controller validates the extraction against the student response, calls the math verifier, and returns a structured action and a short piece of feedback. A case contains a math problem, a worked reference solution and the student's original text.
 
-It gets a problem, the problem's answer key (a worked reference solution) and the student's numbered steps, and
-says whether a step is wrong and which one.
+## Run locally
 
-## How it works
+From the folder containing `pyproject.toml`, use Python 3.11 or newer.
 
-1. A model (default `qwen/qwen3.8-27b` through OpenRouter) reads the problem, the answer key and the steps, and names
-   the first wrong step or none. A different valid method, rewording, or a step that only carries forward an earlier
-   mistake does not count as wrong.
-2. It reads the solution five times. Agreement between the five readings is the confidence signal.
-3. A check that uses no model looks for the first step whose result appears nowhere in the answer key or the problem.
-   When it lands on the same step as all five readings, the step is **confirmed**.
-
-## Output
-
-```python
-from tutor_verifier.answer_key_judge import verify
-r = verify(problem, answer_key, steps, model="qwen/qwen3.8-27b")
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+python -m pytest
+tutor-verifier demo
 ```
 
-| field | meaning |
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. The demo uses a scripted math judge. It exercises the full controller route and catches an extraction that silently changes `8 - 2 = 5` to `8 - 2 = 6`. It needs no API key or trained model.
+
+## Add your Colab export and run a live turn
+
+1. Copy the entire exported `verifier_bundle/` from the ranking notebook into `artifacts/fidelity/`. See [Artifact setup](artifacts/README.md) for the exact Drive path and supported alternatives.
+2. Install its dependencies with `python -m pip install -r artifacts/fidelity/requirements.txt`. Use a separate virtual environment if you switch between bundles with different pinned libraries.
+3. Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY`. The example configuration uses OpenRouter for the parser and the math judge. Explicit model options and the environment variables override the defaults.
+
+```bash
+# Exercise the actual local fidelity model without a hosted call
+tutor-verifier artifacts --fidelity-bundle artifacts/fidelity --score-case examples/pencils_rewrite.json
+
+# Run the controller with hosted parsing and answer-key math verification
+tutor-verifier run examples/pencils.json --fidelity-bundle artifacts/fidelity
+
+# Exercise the learned fidelity gate on a supplied rewrite
+tutor-verifier run examples/pencils_rewrite.json --policy verified-edits --fidelity-bundle artifacts/fidelity
+```
+
+The default `guarded` policy copies all verified source spans into the math inputs. If you supply edited text with a bundle, the trace reports the fidelity decision. The `verified-edits` policy sends a full-coverage rewrite to a preliminary math check when the model approves it at the saved bundle threshold. It checks the original spans before issuing feedback. Use `--min-fidelity-score` to require a higher score in addition to the bundle verdict. `verbatim` bypasses parsing and sends the student's original lines directly to the math verifier.
+
+| Math outcome on source text | Controller action |
 |---|---|
-| `verdict` | `NO_ERROR` (at least 4 of 5 readings find nothing wrong), `HAS_ERROR` (at least 4 of 5 name a step), `NOT_SURE` otherwise |
-| `first_error_step` | 1-based step most readings named (also reported for `NOT_SURE`) |
-| `step_confirmed` | all five readings named that step and the no-model check agrees: safe to point at. Otherwise ask the student |
-| `votes`, `replies`, `number_check_step` | the evidence behind the verdict |
-| `cost_usd`, `latency_s`, `api_failures` | bookkeeping; failed API calls are retried, never counted as votes |
+| `NO_ERROR` | `CONFIRM` that the checks found no error |
+| `HAS_ERROR` with a confirmed, in-range step | `CORRECT` by quoting that student step and asking the student to recheck it |
+| Unconfirmed error or `NOT_SURE` | `CLARIFY` using an available source quote |
+| Missing key or unavailable math verification | `UNRESOLVED` |
 
-## Results (27B, five readings)
+The CLI prints the action, feedback, trace, 1-based step IDs and zero-based character offsets. Live turns send problem, student text and the worked key to the hosted model as required by the stage. The default math call takes five votes and an approved edit can trigger a second math call. Use `--votes 1` for a cheaper smoke test before running the five-reading benchmark configuration.
 
-| test set | named step when confirmed | correct solutions wrongly flagged | correct solutions with a confirmed false step |
-|---|---|---|---|
-| StepVerify held-out (187 wrong, 175 correct) | 56 of 66 (85%) | 5 of 175 | 0 |
-| ProcessBench GSM8K (188 wrong, 183 correct) | 80 of 88 (91%) | 2 of 183 | 0 |
+## Results and replay
 
-The rules (4-of-5 cutoffs, confirmation) were fixed on the tune split before the test splits were run.
-
-## Layout
-
-- `src/tutor_verifier/answer_key_judge.py` the verifier: prompt, reply parsing, `decide()` rules, `verify()`
-- `src/tutor_verifier/stepverify.py` data loading and splits (StepVerify, ProcessBench, the fidelity sheet's extractions)
-- `src/tutor_verifier/llm.py` model calls (OpenRouter for ids with a slash, Anthropic otherwise)
-- `scripts/mv_eval.py` run the verifier on a split; `scripts/mv_report.py` score saved runs
-- `scripts/mv_variants_build.py` build the test set from the fidelity sheet's five extraction variants;
-  `scripts/mv_variants_report.py` score the verifier per variant
-- `data/splits/` problem lists: StepVerify tune / calibrate / test (none in the fidelity sheet), and the sheet's problems
-- `data/eval/extraction_variants.json.gz` the sheet's extractions with the labeled wrong step mapped onto them
-
-## Setup
+- [Notebook results](results/README.md) explains what is included and where to place your additional outputs. Run `tutor-verifier artifacts --results results` to read the aggregate JSON.
+- [Math verifier and benchmark instructions](docs/math_verifier.md) preserves the original repo documentation. The math evaluator writes and resumes its hosted predictions under `outputs/math_verifier/`.
+- [Colab notebooks](notebooks/README.md) lists the data generation and training sequence.
 
 ```bash
-python3.11 -m venv .venv && source .venv/bin/activate && pip install -e .
-cp .env.example .env   # add OPENROUTER_API_KEY
-pytest
+tutor-verifier replay --split test \
+  --fidelity-predictions results/local/fidelity/test_predictions.csv \
+  --annotation-csv data/raw/fidelity_annotation_2000_labeled.csv \
+  --math-predictions outputs/math_verifier/sheet_variants/qwen3.8-27b__key__v5.jsonl
 ```
 
-Raw data goes in `data/raw/` (not committed): `stepverify.json` (eth-nlped/stepverify), `processbench_gsm8k.json`
-(Qwen/ProcessBench, gsm8k split), `gsm8k_test.json` (openai/gsm8k test); for the sheet test set also
-`fidelity_annotation_2000.xlsx` and `mathdial_test.jsonl`.
+Replay joins by pair ID and verifies source and candidate text before consuming cached votes. The current workbook and the repo fixture have different variant coverage. Check `join_audit` before interpreting results. Reported notebook metrics and cached replay metrics remain separate from live controller results.
 
-```bash
-.venv/bin/python scripts/mv_eval.py run test --model qwen/qwen3.8-27b --variant key --votes 5 --workers 5
-.venv/bin/python scripts/mv_report.py test
-```
+## Add this to your GitHub repo
 
-Keep `--workers` at 5 or below: more parallel calls cause rate-limit failures.
+Extract this ZIP and copy its contents into the root of your clone of `miggyjv/tutor-verifier`. Keep the clone's `.git/` directory. Commit the project files and push from that clone. The ZIP includes source, notebooks, the original evaluation fixture and aggregate metrics. It uses Git ignore rules for local weights, credentials, raw data and per-example notebook results.

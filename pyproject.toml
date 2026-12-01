@@ -11,6 +11,9 @@ dependencies = [
   "python-dotenv==1.1.1",
 ]
 
+[project.scripts]
+tutor-verifier = "tutor_verifier.cli:main"
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"

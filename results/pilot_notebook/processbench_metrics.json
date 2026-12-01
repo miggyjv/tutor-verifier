@@ -1,0 +1,66 @@
+{
+  "gsm8k/unadapted": {
+    "n": 400,
+    "correct_trace_accuracy": 0.015544041450777202,
+    "first_error_accuracy": 0.0,
+    "harmonic_accuracy": 0.0,
+    "overall_accuracy": 0.0075,
+    "coverage": 0.01
+  },
+  "gsm8k/finetuned": {
+    "n": 400,
+    "correct_trace_accuracy": 0.0,
+    "first_error_accuracy": 0.0,
+    "harmonic_accuracy": 0.0,
+    "overall_accuracy": 0.0,
+    "coverage": 0.0
+  },
+  "math/unadapted": {
+    "n": 1000,
+    "correct_trace_accuracy": 0.04187192118226601,
+    "first_error_accuracy": 0.0,
+    "harmonic_accuracy": 0.0,
+    "overall_accuracy": 0.017,
+    "coverage": 0.023
+  },
+  "math/finetuned": {
+    "n": 1000,
+    "correct_trace_accuracy": 0.0,
+    "first_error_accuracy": 0.0,
+    "harmonic_accuracy": 0.0,
+    "overall_accuracy": 0.0,
+    "coverage": 0.0
+  },
+  "olympiadbench/unadapted": {
+    "n": 1000,
+    "correct_trace_accuracy": 0.017699115044247787,
+    "first_error_accuracy": 0.0,
+    "harmonic_accuracy": 0.0,
+    "overall_accuracy": 0.006,
+    "coverage": 0.007
+  },
+  "olympiadbench/finetuned": {
+    "n": 1000,
+    "correct_trace_accuracy": 0.0,
+    "first_error_accuracy": 0.0,
+    "harmonic_accuracy": 0.0,
+    "overall_accuracy": 0.0,
+    "coverage": 0.0
+  },
+  "omnimath/unadapted": {
+    "n": 1000,
+    "correct_trace_accuracy": 0.029045643153526972,
+    "first_error_accuracy": 0.0,
+    "harmonic_accuracy": 0.0,
+    "overall_accuracy": 0.007,
+    "coverage": 0.01
+  },
+  "omnimath/finetuned": {
+    "n": 1000,
+    "correct_trace_accuracy": 0.0,
+    "first_error_accuracy": 0.0,
+    "harmonic_accuracy": 0.0,
+    "overall_accuracy": 0.0,
+    "coverage": 0.0
+  }
+}
