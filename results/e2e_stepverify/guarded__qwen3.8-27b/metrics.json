@@ -1,0 +1,23 @@
+{
+ "split": "test",
+ "policy": "guarded",
+ "parser_model": "qwen/qwen3.5-9b",
+ "math_model": "qwen/qwen3.8-27b",
+ "n": 362,
+ "valid": 175,
+ "wrong": 187,
+ "parser_fallback": 4,
+ "confirm_valid": 162,
+ "false_correct_valid": 0,
+ "clarify_valid": 13,
+ "unresolved": 0,
+ "false_confirm_wrong": 0,
+ "correct_right_step": 58,
+ "correct_wrong_step": 13,
+ "clarify_wrong": 116,
+ "clarify_wrong_names_right_step": 58,
+ "always_confirm_correct_actions": 175,
+ "mean_math_cost_usd": 0.00074898520441989,
+ "mean_latency_s": 3.123011049723758,
+ "correct_actions": 220
+}
