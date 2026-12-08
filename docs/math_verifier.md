@@ -113,6 +113,52 @@ strength of its last number now gets the two extra readings and ends in Clarify 
 counts were re-measured by running the code check live; the counts first reported, from saved experiment rows, were
 18 of 33 and 14 of 16 for `tested repair or slip`.
 
+## v4: one reading when code agrees with it
+
+`verify_v4` (`src/tutor_verifier/v4.py`, `--rule v4`) is v3 with two changes, frozen on 2026-12-07 from
+StepVerify-calibrate and the development half of ProcessBench.
+
+1. **Stop after one reading when code agrees with it.** One clean reading plus a final answer equal to the key's is a
+   Confirm. One reading that names step k, when the number check names k too and the final answers differ, is a
+   Correct. Anything else goes on as v3 does (2 more readings, then 2 more).
+2. **Readings in the same stage count as agreeing.** The parser cuts a solution into sentences, so readings that found
+   the same mistake can name different sentences of it. Sentences are grouped by the student's own layout (a line
+   ending in ":" goes with the next one; "First ... Next ..." markers start a stage). These corrections carry the
+   backing "same stage" and get the soft wording.
+
+Live end-to-end results (`scripts/e2e_stepverify.py run --rule v4 --tag`, scored 2026-12-07). MR-GSM8K is the 400-turn
+`mr_test` split: plain GSM8K questions from MR-GSM8K that appear in neither StepVerify nor ProcessBench, which no
+rule here was developed or scored on before. The other two sets had been scored with earlier versions.
+
+| set | rule | correct action | wrong corrections | Clarify | missed | cost per turn | median wait |
+|---|---|---|---|---|---|---|---|
+| MR-GSM8K, 400 turns (new) | v4 | 89.0% [86, 92] | 8.0% | 2.5% | 0.5% | $0.00041 | 1.8 s |
+| | v3 | 87.8% [85, 91] | 7.2% | 4.5% | 0.5% | $0.00064 | 2.2 s |
+| | one 27B call | 87.2% [84, 90] | 10.2% | 1.5% | 1.0% | $0.00013 | |
+| | Opus, one call | 92.0% [89, 94] | 7.0% | 0.5% | 0.5% | $0.00522 | 1.6 s |
+| StepVerify test, 362 | v4 | 77.9% [73, 83] | 17.7% | 4.4% | 0 | $0.00046 | 1.8 s |
+| | v3 | 76.0% [71, 81] | 19.3% | 4.7% | 0 | $0.00063 | 2.3 s |
+| | one 27B call | 75.7% [71, 80] | 19.9% | 4.4% | 0 | $0.00013 | |
+| | Opus, one call | 77.6% [73, 82] | 21.0% | 1.4% | 0 | $0.00599 | 1.3 s |
+| ProcessBench held-out, 180 | v4 | 85.6% [80, 91] | 7.8% | 3.9% | 2.8% | $0.00064 | 2.0 s |
+| | v3 | 82.8% [77, 88] | 7.2% | 7.2% | 2.8% | $0.00085 | 2.5 s |
+| | one 27B call | 84.4% [79, 90] | 6.7% | 2.2% | 3.9% | $0.00014 | |
+| | Opus, one call | 92.2% [88, 96] | 2.8% | 2.8% | 2.2% | $0.00682 | 1.1 s |
+
+What the numbers support. v4 costs 25 to 36% less than v3 on every set, because 60 to 74% of turns settle on one
+reading, and those turns are right 93 to 96% of the time. v4 is also a little more accurate than v3 on every set
+(turns only v4 got right against turns only v3 got right: 9 v 4, 11 v 4, 8 v 3; no single set is significant, the
+three together are, exact McNemar p = 0.009). Wrong corrections are about the same as v3 (11 turns only v4, 13 only
+v3). Against one 27B call v4 is 1 to 2 points ahead on each set at about three times the cost, which is not a
+significant difference on any one set. Against Opus v4 is level on StepVerify at a thirteenth of the cost and behind
+on the other two: ProcessBench (85.6% v 92.2%, p = 0.008) and MR-GSM8K (89.0% v 92.0%, p = 0.02), where the gap
+is entirely on solutions that contain a mistake. The MR-GSM8K Opus run went through OpenRouter with Anthropic as
+the provider and the model's default reasoning (it reasoned on 102 of the 400 turns); the two earlier Opus runs
+used the Anthropic API directly.
+
+Change 2 hardly fires: 3 corrections across the 942 turns (all 3 on the labelled step). It does no harm but the gain
+in v4 comes from change 1. `mr_reserve` (593 more MR-GSM8K turns) has not been scored and is kept for a later version.
+
 ## Layout
 
 - `src/tutor_verifier/answer_key_judge.py` the verifier: prompt, reply parsing, `decide()` rules, `verify()`

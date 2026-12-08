@@ -76,8 +76,21 @@ Corrections on the labelled step, by what backs them (`math.backing`):
 
 The rule was fixed before these runs, but the test sets had been scored offline three times while it was developed, so treat the numbers as a faithful live measurement and not as a fresh test. Results are in `results/e2e_stepverify/` (`guarded__qwen3.8-27b` is v1; `__v3tag` is v3 with the code tag; `__pb_held` is the ProcessBench half).
 
+**v4 (`--rule v4`, run Dec 7)** is v3 that starts with one reading and stops there when code agrees with it (a clean reading and a final answer equal to the key's, or a named step that the number check names too). It was also scored on 400 MR-GSM8K turns (`--split mr_test`) that no rule was developed or scored on before.
+
+| Set | Rule | Correct action | Wrong corrections | Clarify | Cost per turn |
+|---|---|---|---|---|---|
+| MR-GSM8K, new (400) | v4 | 89.0% [86, 92] | 8.0% | 2.5% | $0.00041 |
+| | v3 | 87.8% [85, 91] | 7.2% | 4.5% | $0.00064 |
+| | one 27B call | 87.2% [84, 90] | 10.2% | 1.5% | $0.00013 |
+| | Opus, one call | 92.0% [89, 94] | 7.0% | 0.5% | $0.00522 |
+| StepVerify test (362) | v4 | 77.9% [73, 83] | 17.7% | 4.4% | $0.00046 |
+| ProcessBench GSM8K, held-out half (180) | v4 | 85.6% [80, 91] | 7.8% | 3.9% | $0.00064 |
+
+v4 costs 25 to 36% less than v3 because 60 to 74% of turns settle on one reading, and it takes the correct action slightly more often on all three sets (28 turns only v4 against 11 only v3 in total, exact McNemar p = 0.009). It is still behind one Opus call on MR-GSM8K (p = 0.02) and ProcessBench (p = 0.008) at about a thirteenth of the cost. Details, including what did not help, are in [docs/math_verifier.md](docs/math_verifier.md#v4-one-reading-when-code-agrees-with-it).
+
 ```bash
-python scripts/e2e_stepverify.py run   --split test --tag        # v3; add --rule v1 for the poster rule
+python scripts/e2e_stepverify.py run   --split test --tag        # v3; --rule v4 for v4, --rule v1 for the poster rule
 python scripts/e2e_stepverify.py score --split test --tag
 ```
 

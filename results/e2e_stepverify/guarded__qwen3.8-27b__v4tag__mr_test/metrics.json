@@ -1,0 +1,77 @@
+{
+ "split": "mr_test",
+ "policy": "guarded",
+ "rule": "v4",
+ "code_tag": true,
+ "parser_model": "qwen/qwen3.5-9b",
+ "math_model": "qwen/qwen3.8-27b",
+ "n": 400,
+ "valid": 222,
+ "wrong": 178,
+ "parser_fallback": 0,
+ "confirm_valid": 219,
+ "false_correct_valid": 2,
+ "clarify_valid": 1,
+ "unresolved": 0,
+ "false_confirm_wrong": 2,
+ "correct_right_step": 137,
+ "correct_wrong_step": 30,
+ "clarify_wrong": 9,
+ "clarify_wrong_names_right_step": 4,
+ "always_confirm_correct_actions": 222,
+ "correct_actions": 356,
+ "rates": {
+  "correct_action": 0.89,
+  "correct_action_ci95": [
+   0.8575,
+   0.92
+  ],
+  "wrong_corrections": 0.08,
+  "wrong_corrections_ci95": [
+   0.0546,
+   0.1082
+  ],
+  "clarify": 0.025,
+  "missed_errors": 0.005,
+  "unresolved": 0.0
+ },
+ "turns_by_readings": {
+  "1": 295,
+  "3": 87,
+  "5": 18
+ },
+ "extra_readings": 18,
+ "corrections_by_backing": {
+  "number check": {
+   "made": 81,
+   "on_labelled_step": 72,
+   "on_any_teacher_step": 72
+  },
+  "tested repair or slip": {
+   "made": 37,
+   "on_labelled_step": 30,
+   "on_any_teacher_step": 30
+  },
+  "model only": {
+   "made": 42,
+   "on_labelled_step": 28,
+   "on_any_teacher_step": 28
+  },
+  "4 of 5 readings": {
+   "made": 8,
+   "on_labelled_step": 6,
+   "on_any_teacher_step": 6
+  },
+  "same stage": {
+   "made": 1,
+   "on_labelled_step": 1,
+   "on_any_teacher_step": 1
+  }
+ },
+ "mean_parser_cost_usd": 5.68847036e-05,
+ "mean_math_cost_usd": 0.0003569779949999998,
+ "mean_cost_usd": 0.00041386269859999976,
+ "mean_latency_s": 7.035425,
+ "median_latency_s": 1.8,
+ "p90_latency_s": 5.12
+}

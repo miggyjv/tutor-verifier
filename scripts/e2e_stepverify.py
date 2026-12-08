@@ -7,9 +7,12 @@ Each solution's steps are joined into ONE paragraph, so the parser has to find t
   .venv/bin/python scripts/e2e_stepverify.py score --split test [--rule v3|v1] [--tag]
 
 --split  tune | calibrate | test (StepVerify), or pb_dev | pb_held (ProcessBench GSM8K, halved by problem with a
-         fixed seed; rules were developed on pb_dev, pb_held is the held-out half)
---rule   v3 (default): 3 readings, 2 more when they do not settle it. v1: the poster rule, 5 readings.
---tag    v3 only: also run the model-backed code check that labels a correction "tested repair or slip"
+         fixed seed; rules were developed on pb_dev, pb_held is the held-out half), or mr_test | mr_reserve
+         (MR-GSM8K problems that are in neither of the other two; mr_test is about 400 turns picked by problem
+         with a fixed seed, mr_reserve is the rest, kept unscored for a later version)
+--rule   v3 (default): 3 readings, 2 more when they do not settle it. v4: v3 that starts with 1 reading and
+         stops there when code agrees with it. v1: the poster rule, 5 readings.
+--tag    v3 and v4: also run the model-backed code check that labels a correction "tested repair or slip"
 
 run   appends one row per solution to outputs/e2e_stepverify/<name>.jsonl (gitignored; resumes where it stopped)
 score writes results/e2e_stepverify/<name>/metrics.json and rows.csv (ids, actions, spans; no dataset text)
@@ -35,12 +38,26 @@ from tutor_verifier.answer_key_judge import verify  # noqa: E402
 from tutor_verifier.controller import run_tutor  # noqa: E402
 from tutor_verifier.extraction import hosted_extract  # noqa: E402
 from tutor_verifier.v3 import verify_v3  # noqa: E402
+from tutor_verifier.v4 import verify_v4  # noqa: E402
 
 PB_SEED = 224
+MR_TEST_TURNS = 400
 GOOD, BAD_CORRECTION = ("confirm_valid", "correct_right_step"), ("correct_wrong_step", "false_correct_valid")
 
 
 def load(split):
+    if split in ("mr_test", "mr_reserve"):
+        items = S.load_items("mr_gsm8k")
+        keys = sorted({it["problem_key"] for it in items})
+        random.Random(PB_SEED).shuffle(keys)
+        size, test = {}, set()
+        for it in items:
+            size[it["problem_key"]] = size.get(it["problem_key"], 0) + 1
+        for k in keys:                      # whole problems, until the test part has about MR_TEST_TURNS turns
+            if sum(size[x] for x in test) >= MR_TEST_TURNS:
+                break
+            test.add(k)
+        return [it for it in items if (it["problem_key"] in test) == (split == "mr_test")]
     if split not in ("pb_dev", "pb_held"):
         return S.load_items(split)
     items = S.load_items("processbench")
@@ -82,8 +99,8 @@ def run(args, out):
     out.parent.mkdir(parents=True, exist_ok=True)
     done = {json.loads(l)["id"] for l in open(out)} if out.exists() else set()
     items = [it for it in load(args.split) if it["id"] not in done][: args.limit]
-    if args.rule == "v3":
-        mv = partial(verify_v3, model=args.math_model, variant="key", tag=args.tag)
+    if args.rule in ("v3", "v4"):
+        mv = partial(verify_v4 if args.rule == "v4" else verify_v3, model=args.math_model, variant="key", tag=args.tag)
     else:
         mv = partial(verify, model=args.math_model, variant="key", votes=5)
     fidelity = None
@@ -185,7 +202,9 @@ def score(args, out):
         m["rates_any_teacher"] = dict(correct_action=share(any_t, GOOD), wrong_corrections=share(any_t, BAD_CORRECTION))
     else:
         any_t = labs
-    if args.rule == "v3":
+    if args.rule in ("v3", "v4"):
+        if args.rule == "v4":
+            m["turns_by_readings"] = {str(k): sum((r["math"] or {}).get("readings") == k for r in rows) for k in (1, 3, 5)}
         m["extra_readings"] = sum(bool((r["math"] or {}).get("extra_readings")) for r in rows)
         tab = {}
         for r, lab, lab_any in zip(rows, labs, any_t):
@@ -207,21 +226,22 @@ def score(args, out):
         w = csv.writer(f)
         w.writerow(["id", "gold_first_error_0based", "action", "pointed_span", "strict_hit", "n_steps_used",
                     "parser_failed", "verdict", "first_error_step_1based", "step_confirmed", "backing",
-                    "extra_readings"])
+                    "extra_readings", "readings"])
         for r in sorted(rows, key=lambda r: r["id"]):
             mm = r["math"] or {}
             w.writerow([r["id"], r["gold_first_error"], r["action"], r["student_step"], strict_hit(r),
                         len(r["used_spans"]), r["parser_failed"], mm.get("verdict"), mm.get("first_error_step"),
-                        mm.get("step_confirmed"), mm.get("backing"), mm.get("extra_readings")])
+                        mm.get("step_confirmed"), mm.get("backing"), mm.get("extra_readings"),
+                        mm.get("readings")])
     print(json.dumps(m, indent=1))
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=("run", "score"))
-    ap.add_argument("--split", default="test", choices=("tune", "calibrate", "test", "pb_dev", "pb_held"))
-    ap.add_argument("--rule", default="v3", choices=("v3", "v1"))
-    ap.add_argument("--tag", action="store_true", help="v3 only: run the model-backed code check for the backing label")
+    ap.add_argument("--split", default="test", choices=("tune", "calibrate", "test", "pb_dev", "pb_held", "mr_test", "mr_reserve"))
+    ap.add_argument("--rule", default="v3", choices=("v3", "v4", "v1"))
+    ap.add_argument("--tag", action="store_true", help="v3 and v4: run the model-backed code check for the backing label")
     ap.add_argument("--policy", default="guarded", choices=("guarded", "verbatim", "verified-edits"))
     ap.add_argument("--parser-model", default="qwen/qwen3.5-9b")
     ap.add_argument("--math-model", default="qwen/qwen3.8-27b")
@@ -229,11 +249,11 @@ if __name__ == "__main__":
     ap.add_argument("--device", choices=("cpu", "cuda"))
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--limit", type=int)
-    ap.add_argument("--name", help="run name; default <policy>__<math model slug>, plus __v3 / __v3tag and, for "
+    ap.add_argument("--name", help="run name; default <policy>__<math model slug>, plus __v3 / __v3tag (or __v4 / __v4tag) and, for "
                                    "splits other than test, __<split>")
     a = ap.parse_args()
     a.name = a.name or (f"{a.policy}__{a.math_model.split('/')[-1]}"
-                        + ("" if a.rule == "v1" else "__v3tag" if a.tag else "__v3")
+                        + ("" if a.rule == "v1" else f"__{a.rule}tag" if a.tag else f"__{a.rule}")
                         + ("" if a.split == "test" else f"__{a.split}"))
     out = ROOT / "outputs" / "e2e_stepverify" / f"{a.name}.jsonl"
     run(a, out) if a.cmd == "run" else score(a, out)

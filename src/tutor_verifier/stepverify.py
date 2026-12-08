@@ -109,6 +109,40 @@ def load_processbench() -> list[dict]:
     return items
 
 
+def load_mr_gsm8k() -> list[dict]:
+    """MR-GSM8K (Zeng et al. 2024, Apache-2.0), the plain GSM8K questions only: model-written solutions with the
+    first wrong step labeled by people. Used as a test set no rule here was developed on, so problems that also
+    occur in StepVerify or in ProcessBench are left out. data/raw/mr_gsm8k_test.csv is test.csv from
+    huggingface.co/datasets/Randolphzeng/Mr-GSM8K.
+
+    Each solution is stored as "Step n: ..." lines with GSM8K's <<a*b=c>> marks, then a "#### N" line and usually
+    "The answer is: N". Here the prefixes and marks are removed and the last lines become one "The answer is: N"
+    step, so the text reads like a student's."""
+    import ast, csv
+    csv.field_size_limit(10 ** 9)
+    seen = {norm(r["problem"]) for r in json.loads(RAW.read_text())}
+    seen |= {norm(r["problem"]) for r in json.loads((ROOT / "data" / "raw" / "processbench_gsm8k.json").read_text())}
+    items = []
+    with open(ROOT / "data" / "raw" / "mr_gsm8k_test.csv", newline="") as f:
+        for r in csv.DictReader(f):
+            q = norm(r["question"])
+            if r["question_type"] != "original" or q in seen:
+                continue
+            raw = [re.sub(r"<<[^>]*>>", "", re.sub(r"^\s*Step \d+:\s*", "", x)).strip()
+                   for x in ast.literal_eval(r["model_output_steps"])]
+            cut = next((i for i, x in enumerate(raw) if x.startswith("####")), len(raw))
+            tail = raw[cut:]
+            last = tail[-1] if tail and not tail[-1].startswith("####") else \
+                ("The answer is: " + tail[0].lstrip("# ").strip()) if tail else None
+            steps = [x for x in raw[:cut] if x] + ([last] if last else [])
+            wrong = r["model_output_solution_correctness"] == "wrong"
+            first = min(int(float(r["model_output_solution_first_error_step"])) - 1, len(steps) - 1) if wrong else None
+            items.append({"id": f"mr-{r['uuid']}-{'wrong' if wrong else 'correct'}", "kind": "wrong" if wrong else "correct",
+                          "problem": r["question"].strip(), "reference": clean_gsm8k_key(r["ground_truth_solution"]),
+                          "problem_key": problem_key(q), "steps": steps, "first_error": first, "error_category": ""})
+    return items
+
+
 VARIANT_KINDS = ("verbatim", "natural", "number_changed", "omission", "invented_claim")
 
 
@@ -135,6 +169,8 @@ def load_items(split: str) -> list[dict]:
     """Items for one split: every wrong solution on the split's problems, plus each distinct correct response."""
     if split == "processbench":
         return load_processbench()
+    if split == "mr_gsm8k":
+        return load_mr_gsm8k()
     if split == "sheet_variants":
         return load_sheet_variants()
     raw = json.loads(RAW.read_text())
