@@ -52,6 +52,35 @@ The CLI prints the action, feedback, trace, 1-based step IDs and zero-based char
 - [Math verifier and benchmark instructions](docs/math_verifier.md) preserves the original repo documentation. The math evaluator writes and resumes its hosted predictions under `outputs/math_verifier/`.
 - [Colab notebooks](notebooks/README.md) lists the data generation and training sequence.
 
+### End-to-end, live
+
+`scripts/e2e_stepverify.py` runs the whole pipeline on each solution written as one paragraph: the 9B parser finds the steps, the 27B verifier reads them, and the controller picks the action. A correct action is `CONFIRM` on a valid solution or `CORRECT` on the labelled first wrong step (at least half of the quoted span inside it). A wrong correction is `CORRECT` on a valid solution or on another step. Brackets are 95% bootstrap intervals, resampled by problem.
+
+| Held-out set | Rule | Correct action | Wrong corrections | Clarify | Wrong solution confirmed | Cost per turn |
+|---|---|---|---|---|---|---|
+| StepVerify test (362) | v1, run Dec 2 | 60.8% | 3.6% | 35.6% | 0% | $0.00075 (math only) |
+| StepVerify test (362) | v3, run Dec 7 | 76.0% [71, 81] | 19.3% [15, 24] | 4.7% | 0% | $0.00063 |
+| ProcessBench GSM8K, held-out half (180) | v1, run Dec 7 | 61.7% [55, 68] | 0.6% | 35.6% | 2.2% | $0.00112 |
+| ProcessBench GSM8K, held-out half (180) | v3, run Dec 7 | 82.8% [77, 88] | 7.2% [4, 11] | 7.2% | 2.8% | $0.00085 |
+
+v3 costs include the parser and the code tag (`--tag`). On the same turns v3 takes the correct action where v1 did not 57 times against 2 on StepVerify and 39 against 1 on ProcessBench (exact McNemar p < 1e-10 on both). It also makes 57 and 12 more wrong corrections, none fewer. Most of those are a correction on a wrong solution that points at a different step from the labelled one (65 of 70 on StepVerify, 10 of 13 on ProcessBench); a valid solution was corrected 5 times in 175 and 3 times in 90. StepVerify has one teacher's label per solution, and teachers who labelled the same solution often disagree: counting any teacher's step as right gives v3 83.1% correct with 12.2% wrong corrections. Median latency was 2.3 to 2.5 s per turn (90th percentile 5 to 6 s) with 12 turns running at once.
+
+Corrections on the labelled step, by what backs them (`math.backing`):
+
+| `backing` | StepVerify test | ProcessBench held-out |
+|---|---|---|
+| `number check` | 58 of 72 | 24 of 27 |
+| `tested repair or slip` | 25 of 47 | 20 of 24 |
+| `model only` | 26 of 51 | 14 of 17 |
+| `4 of 5 readings` | 2 of 11 | 4 of 7 |
+
+The rule was fixed before these runs, but the test sets had been scored offline three times while it was developed, so treat the numbers as a faithful live measurement and not as a fresh test. Results are in `results/e2e_stepverify/` (`guarded__qwen3.8-27b` is v1; `__v3tag` is v3 with the code tag; `__pb_held` is the ProcessBench half).
+
+```bash
+python scripts/e2e_stepverify.py run   --split test --tag        # v3; add --rule v1 for the poster rule
+python scripts/e2e_stepverify.py score --split test --tag
+```
+
 ```bash
 tutor-verifier replay --split test \
   --fidelity-predictions results/local/fidelity/test_predictions.csv \

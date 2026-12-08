@@ -1,0 +1,44 @@
+{
+ "split": "pb_held",
+ "policy": "guarded",
+ "rule": "v1",
+ "code_tag": false,
+ "parser_model": "qwen/qwen3.5-9b",
+ "math_model": "qwen/qwen3.8-27b",
+ "n": 180,
+ "valid": 90,
+ "wrong": 90,
+ "parser_fallback": 9,
+ "confirm_valid": 87,
+ "false_correct_valid": 0,
+ "clarify_valid": 3,
+ "unresolved": 0,
+ "false_confirm_wrong": 4,
+ "correct_right_step": 24,
+ "correct_wrong_step": 1,
+ "clarify_wrong": 61,
+ "clarify_wrong_names_right_step": 49,
+ "always_confirm_correct_actions": 90,
+ "correct_actions": 111,
+ "rates": {
+  "correct_action": 0.6167,
+  "correct_action_ci95": [
+   0.5464,
+   0.6816
+  ],
+  "wrong_corrections": 0.0056,
+  "wrong_corrections_ci95": [
+   0.0,
+   0.0169
+  ],
+  "clarify": 0.3556,
+  "missed_errors": 0.0222,
+  "unresolved": 0.0
+ },
+ "mean_parser_cost_usd": 0.00010305684088888886,
+ "mean_math_cost_usd": 0.0010143454000000004,
+ "mean_cost_usd": 0.0011174022408888893,
+ "mean_latency_s": 3.055833333333332,
+ "median_latency_s": 2.39,
+ "p90_latency_s": 5.21
+}
