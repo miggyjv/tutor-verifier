@@ -41,9 +41,60 @@ r = verify(problem, answer_key, steps, model="qwen/qwen3.8-27b")
 
 The rules (4-of-5 cutoffs, confirmation) were fixed on the tune split before the test splits were run.
 
+## v3: fewer Clarify turns
+
+`verify()` above is v1, the rule on the poster. It corrects only when all five readings and the number check agree,
+so about a third of turns end in Clarify. `verify_v3()` answers with Confirm or Correct whenever the readings allow it.
+
+```python
+from tutor_verifier.v3 import verify_v3
+r = verify_v3(problem, answer_key, steps)        # same fields as verify(), plus backing and extra_readings
+```
+
+1. Take 3 readings. All clean: `NO_ERROR`. Two clean and the student's final number equals the key's: `NO_ERROR`.
+   All three name the same step: `HAS_ERROR` with `step_confirmed`.
+2. Otherwise take 2 more. At least 4 of 5 on the same step: `HAS_ERROR` with `step_confirmed`. At least 4 of 5 clean:
+   `NO_ERROR`. Anything else: `NOT_SURE`.
+
+The controller needs no change: it still corrects on `HAS_ERROR` with `step_confirmed`, confirms on `NO_ERROR`, and
+asks otherwise.
+
+`backing` says why a correction can be trusted, so the tutor can word it firmly or softly:
+
+| `backing` | meaning | on the labelled step, StepVerify test | ProcessBench held-out |
+|---|---|---|---|
+| `number check` | the no-model check names the same step | 59 of 72 | 26 of 28 |
+| `tested repair or slip` | `code_check.py`: a 9B turns the steps into formulas, a 27B proposes a one-step fix, and SymPy re-runs the student's own later steps to see that they now reach the key's answer (or finds a written result that does not match its own formula) | 18 of 33 | 14 of 16 |
+| `model only` | three readings agree, no code check backs them | 33 of 62 | 19 of 24 |
+| `4 of 5 readings` | settled by the two extra readings | 3 of 9 | 5 of 7 |
+
+`verify_v3(..., tag=False)` skips the model-backed code check; corrections the number check does not back are then
+labelled `model only`.
+
+Held-out results (27B). A correct action is Confirm on a valid solution or Correct on the labelled step; a wrong
+correction is Correct on a valid solution or on another step.
+
+| | correct action | wrong corrections | Clarify | cost per turn |
+|---|---|---|---|---|
+| StepVerify test, v1 | 60.5% | 3.0% | 36.5% | $0.00080 |
+| StepVerify test, v3 | 77.1% | 17.4% | 5.5% | $0.00053 ($0.00062 with the code tag) |
+| ProcessBench held-out half, v1 | 61.7% | 1.7% | 34.4% | $0.00115 |
+| ProcessBench held-out half, v3 | 83.9% | 6.1% | 7.8% | $0.00079 ($0.00088 with the code tag) |
+
+Read these with three caveats. v3 trades Clarify for wrong corrections: it makes more of them than v1. It is level
+with a single 27B call that is allowed to abstain (75.7% / 19.9% and 84.4% / 6.7%), which costs about a quarter as
+much. And StepVerify has one teacher's label per solution; where several teachers labelled the same solution they
+disagree on the first wrong step 47% of the time, and counting any teacher's step as right gives v3 83.1% correct
+with 11.3% wrong corrections. The rule was chosen on StepVerify-calibrate and half of ProcessBench (split by problem,
+seed 224) and then scored on StepVerify-test and the other half; the test sets had been scored once before, for an
+earlier candidate rule. These numbers include an extractor fallback that is not in this repo: when the 9B step
+split fails, the answer is split by sentence instead of being treated as one step.
+
 ## Layout
 
 - `src/tutor_verifier/answer_key_judge.py` the verifier: prompt, reply parsing, `decide()` rules, `verify()`
+- `src/tutor_verifier/v3.py` the v3 rule: `first_pass()`, `second_pass()`, `verify_v3()`
+- `src/tutor_verifier/code_check.py` formulas, replay, one-step repair and its certificate (needs SymPy)
 - `src/tutor_verifier/stepverify.py` data loading and splits (StepVerify, ProcessBench, the fidelity sheet's extractions)
 - `src/tutor_verifier/llm.py` model calls (OpenRouter for ids with a slash, Anthropic otherwise)
 - `scripts/mv_eval.py` run the verifier on a split; `scripts/mv_report.py` score saved runs
