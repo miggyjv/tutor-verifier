@@ -87,3 +87,97 @@ def test_powers_cannot_compound_across_formulas():
         assert "too large" in str(e)
     else:
         raise AssertionError("ran a formula chain that should have been stopped")
+
+
+def test_a_repair_that_keeps_earlier_work_in_name_only_is_rejected():
+    # earn stays in the formula with a weight too small to show in the answer: the earlier work is still bypassed
+    assert not certify(SAM, "ans", 3, [{"name": "ans", "expr": "60 + earn * 0"}], 60)[1]
+    j, ok, why = certify(SAM, "ans", 3, [{"name": "ans", "expr": "59.999 + earn / 48000"}], "60.00")
+    assert not ok and "bypasses" in why
+    assert not certify(SAM, "ans", 3, [{"name": "ans", "expr": "59.999 + earn / 48000"}], 60)[1]   # lands exactly on 60
+    # a real repair may shrink an earlier result's weight a lot (x 100 instead of / 100) and still counts
+    pct = {1: [calc("rate", "2+3", 5)], 2: [calc("tax", "rate*100*40", 20000)], 3: [calc("ans", "tax", 20000)]}
+    assert certify(pct, "ans", 2, [{"name": "tax", "expr": "rate/100*40"}], 2)[:2] == (2, True)
+
+
+def test_a_repair_must_reach_the_key_exactly():
+    assert not certify(SAM, "ans", 1, [{"name": "hours", "expr": "4*5 + 0.001"}], 60)[1]
+    cents = {1: [calc("price", "1+1", 2)], 2: [calc("ans", "price*0.03", 0.06)]}
+    assert not certify(cents, "ans", 2, [{"name": "ans", "expr": "price*0.03 - 0.005"}], "0.05")[1]   # 0.055 is not 0.05
+    assert certify(cents, "ans", 2, [{"name": "ans", "expr": "price*0.025"}], "0.05")[:2] == (2, True)
+
+
+def test_numbers_keep_their_sign_and_fractions():
+    assert cc.last_number("so the balance is -15") == -15 and cc.last_number("300 - 50") == 50
+    assert cc.last_number("10-6") == 6 and cc.last_number("the answer is 3/4") == cc.Fraction(3, 4)
+    assert cc.last_number("\\frac{3}{4}") == cc.Fraction(3, 4)
+    assert not cc.same_answer(cc.last_written("0.05"), cc.last_written("0.06"))
+    assert cc.same_answer(cc.Fraction(25, 6), cc.last_written("4.17"))
+    assert not cc.same_answer(cc.Fraction(25, 6), cc.last_written("4"))
+
+
+def test_same_value_from_two_different_quantities_is_not_linked():
+    prog = {"steps": [{"step": 1, "calcs": [{"name": "cats", "expr": "2*3", "value": 6}]},
+                      {"step": 2, "calcs": [{"name": "dogs", "expr": "8-2", "value": 6}]},
+                      {"step": 3, "calcs": [{"name": "legs", "expr": "6*4", "value": 24}]}], "answer": "legs"}
+    steps, answer, _ = cc.normalize(prog, 4, "2 3 8 4", ["2*3=6 cats", "8-2=6 dogs", "6*4=24 legs", "So 6."], "24")
+    assert steps[3][0]["expr"] == "6*4"            # which 6? not for the code to guess
+    assert steps[4] == []                          # and no made-up restatement either
+    one = {"steps": [{"step": 1, "calcs": [{"name": "cats", "expr": "2*3", "value": 6}]},
+                     {"step": 2, "calcs": [{"name": "again", "expr": "cats", "value": 6}]},
+                     {"step": 3, "calcs": [{"name": "legs", "expr": "6*4", "value": 24}]}], "answer": "legs"}
+    steps, _, _ = cc.normalize(one, 3, "2 3 4", ["2*3=6 cats", "so 6 cats", "6*4=24 legs"], "24")
+    assert steps[3][0]["expr"].split() == ["again", "*4"]      # one quantity restated: safe to link
+
+
+def test_division_by_zero_is_a_problem_with_that_formula_not_a_crash():
+    steps = {1: [calc("left", "5-5", 0)], 2: [calc("each", "10/left", 2)], 3: [calc("ans", "each", 2)]}
+    texts = ["5 - 5 = 0 left", "10 / 0 = 2 each", "So 2."]
+    rp = cc.replay(steps, "ans", texts, " ".join(texts))
+    assert rp["problems"] and rp["problems"][0][0] == 2 and not rp["ok"]
+
+
+def test_digits_inside_a_name_are_not_numbers():
+    assert cc.literal_numbers("day12_total * 3 + 1,000") == {3, 1000}
+
+
+def test_code_check_never_raises_and_never_backs_on_a_bad_reply(monkeypatch):
+    for boom in (lambda *a, **k: (_ for _ in ()).throw(KeyError("choices")),
+                 lambda *a, **k: ({"steps": "nonsense", "answer": 3}, 0.001),
+                 lambda *a, **k: ({"steps": [{"step": 1, "calcs": [{"expr": "1/0"}]}]}, 0.001)):
+        monkeypatch.setattr(cc, "translate", boom)
+        monkeypatch.setattr(cc, "propose_fix", lambda *a, **k: ({"step": 1, "calcs": []}, 0.0))
+        out = cc.code_check("p", "60", ["4 x 4 = 16", "16 x 3 = 48"], 1)
+        assert out["backed"] is False
+
+
+def test_code_check_stops_at_its_time_budget(monkeypatch):
+    seen = {}
+
+    def post(url, headers, json, timeout):
+        seen["timeout"] = timeout
+        raise cc.httpx.ReadTimeout("slow")
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    monkeypatch.setattr(cc.httpx, "post", post)
+    monkeypatch.setattr(cc.time, "sleep", lambda s: None)
+    out = cc.code_check("p", "60", ["4 x 4 = 16"], 1, budget_s=5)
+    assert out["backed"] is False and seen["timeout"] <= 5 and "RuntimeError" in out["note"]
+    out = cc.code_check("p", "60", ["4 x 4 = 16"], 1, budget_s=0)
+    assert out["backed"] is False and "ran out of time" in out["note"]
+
+
+def test_a_reply_that_is_not_a_json_object_is_refused(monkeypatch):
+    class R:
+        def json(self):
+            return {"choices": [{"message": {"content": "[1, 2]"}}], "usage": {"cost": 0.001}}
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    monkeypatch.setattr(cc.httpx, "post", lambda *a, **k: R())
+    monkeypatch.setattr(cc.time, "sleep", lambda s: None)
+    try:
+        cc.call("m", "s", "u", {})
+    except RuntimeError as e:
+        assert "not a JSON object" in str(e)
+    else:
+        raise AssertionError("accepted a list")

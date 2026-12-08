@@ -49,27 +49,43 @@ so about a third of turns end in Clarify. `verify_v3()` answers with Confirm or 
 ```python
 from tutor_verifier.v3 import verify_v3
 r = verify_v3(problem, answer_key, steps)        # same fields as verify(), plus backing and extra_readings
+r = verify_v3(problem, answer_key, steps, tag=True)   # also run the model-backed code check for the backing label
 ```
 
-1. Take 3 readings. All clean: `NO_ERROR`. Two clean and the student's final number equals the key's: `NO_ERROR`.
+1. Take 3 readings. All clean: `NO_ERROR`. Two clean and the student's final answer equals the key's: `NO_ERROR`.
    All three name the same step: `HAS_ERROR` with `step_confirmed`.
 2. Otherwise take 2 more. At least 4 of 5 on the same step: `HAS_ERROR` with `step_confirmed`. At least 4 of 5 clean:
    `NO_ERROR`. Anything else: `NOT_SURE`.
 
-The controller needs no change: it still corrects on `HAS_ERROR` with `step_confirmed`, confirms on `NO_ERROR`, and
-asks otherwise.
+"Equals the key's" is strict on purpose (`answer_matches()`). The student's answer is read off the last step that
+has a number: the number in `\boxed{}`, else the number right after the last `=` (or "equals"), else the only
+number in the step. If that does not single out one number, there is no match and the two extra readings are taken.
+Signs and fractions count (`-15` is not `15`, `1/4` is not `3/4`), whole numbers must be identical, and decimals are
+compared after rounding to the coarser written precision (`4.17` matches 25/6; `0.05` does not match `0.06`).
+
+The controller's mapping needs no change: it still corrects on `HAS_ERROR` with `step_confirmed`, confirms on
+`NO_ERROR`, and asks otherwise. To use the `backing` label, the controller has to pass that field through: one that
+copies a fixed list of fields from the result (as `controller.py` on the `course-project` branch does) drops it.
 
 `backing` says why a correction can be trusted, so the tutor can word it firmly or softly:
 
 | `backing` | meaning | on the labelled step, StepVerify test | ProcessBench held-out |
 |---|---|---|---|
 | `number check` | the no-model check names the same step | 59 of 72 | 26 of 28 |
-| `tested repair or slip` | `code_check.py`: a 9B turns the steps into formulas, a 27B proposes a one-step fix, and SymPy re-runs the student's own later steps to see that they now reach the key's answer (or finds a written result that does not match its own formula) | 18 of 33 | 14 of 16 |
-| `model only` | three readings agree, no code check backs them | 33 of 62 | 19 of 24 |
+| `tested repair or slip` | `code_check.py`: a 9B turns the steps into formulas, a 27B proposes a one-step fix, and SymPy re-runs the student's own later steps to see that they now reach the key's answer (or finds a written result that does not match its own formula) | 26 of 43 | 16 of 20 |
+| `model only` | three readings agree, no code check backs them | 25 of 52 | 17 of 20 |
 | `4 of 5 readings` | settled by the two extra readings | 3 of 9 | 5 of 7 |
 
-`verify_v3(..., tag=False)` skips the model-backed code check; corrections the number check does not back are then
-labelled `model only`.
+`number check` is the label to lean on. `tested repair or slip` is weaker evidence: it beats `model only` on
+StepVerify (34 of 43 against 30 of 52 when any teacher's step counts) and does not on ProcessBench, and it is not
+stable from run to run. Two live runs of the code check on these 135 corrections (one with the code before the
+2026-12-07 fixes, one after) gave the opposite label on 20 of them. A certified repair shows that one consistent
+one-step fix exists at that step, not that it is the only place the solution could be fixed.
+
+The model-backed code check is off by default (`tag=False`), because it adds two or three model calls to those
+turns and changes no verdict; corrections the number check does not back are then labelled `model only`. With
+`tag=True` it never raises and gives up after 60 seconds in total (`code_check(..., budget_s=60)`), in which case
+the label stays `model only`.
 
 Held-out results (27B). A correct action is Confirm on a valid solution or Correct on the labelled step; a wrong
 correction is Correct on a valid solution or on another step.
@@ -77,18 +93,25 @@ correction is Correct on a valid solution or on another step.
 | | correct action | wrong corrections | Clarify | cost per turn |
 |---|---|---|---|---|
 | StepVerify test, v1 | 60.5% | 3.0% | 36.5% | $0.00080 |
-| StepVerify test, v3 | 77.1% | 17.4% | 5.5% | $0.00053 ($0.00062 with the code tag) |
+| StepVerify test, v3 | 76.8% | 17.4% | 5.8% | $0.00054 ($0.00064 with the code tag) |
 | ProcessBench held-out half, v1 | 61.7% | 1.7% | 34.4% | $0.00115 |
-| ProcessBench held-out half, v3 | 83.9% | 6.1% | 7.8% | $0.00079 ($0.00088 with the code tag) |
+| ProcessBench held-out half, v3 | 83.9% | 6.1% | 7.8% | $0.00079 ($0.00089 with the code tag) |
 
 Read these with three caveats. v3 trades Clarify for wrong corrections: it makes more of them than v1. It is level
 with a single 27B call that is allowed to abstain (75.7% / 19.9% and 84.4% / 6.7%), which costs about a quarter as
 much. And StepVerify has one teacher's label per solution; where several teachers labelled the same solution they
-disagree on the first wrong step 47% of the time, and counting any teacher's step as right gives v3 83.1% correct
+disagree on the first wrong step 47% of the time, and counting any teacher's step as right gives v3 82.9% correct
 with 11.3% wrong corrections. The rule was chosen on StepVerify-calibrate and half of ProcessBench (split by problem,
 seed 224) and then scored on StepVerify-test and the other half; the test sets had been scored once before, for an
 earlier candidate rule. These numbers include an extractor fallback that is not in this repo: when the 9B step
 split fails, the answer is split by sentence instead of being treated as one step.
+
+The numbers above are for the code as it stands after a review on 2026-12-07 fixed how final answers are compared
+and tightened the code check. The rule itself did not change. Re-deciding the 1,337 saved turns changed one of
+them, on StepVerify test: a valid solution ending "... giving us a total of 90 socks" that was confirmed on the
+strength of its last number now gets the two extra readings and ends in Clarify (77.1% to 76.8%). The `backing`
+counts were re-measured by running the code check live; the counts first reported, from saved experiment rows, were
+18 of 33 and 14 of 16 for `tested repair or slip`.
 
 ## Layout
 
