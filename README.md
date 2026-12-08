@@ -44,7 +44,7 @@ The default `guarded` policy copies all verified source spans into the math inpu
 | Unconfirmed error or `NOT_SURE` | `CLARIFY` using an available source quote |
 | Missing key or unavailable math verification | `UNRESOLVED` |
 
-The CLI prints the action, feedback, trace, 1-based step IDs and zero-based character offsets. Live turns send problem, student text and the worked key to the hosted model as required by the stage. The default math call takes five votes and an approved edit can trigger a second math call. Use `--votes 1` for a cheaper smoke test before running the five-reading benchmark configuration.
+The CLI prints the action, feedback, trace, 1-based step IDs and zero-based character offsets. Live turns send problem, student text and the worked key to the hosted model as required by the stage. By default the math check uses the v3 rule: three readings, and two more only when those do not settle it ([details](docs/math_verifier.md)). `--rule v1` gives the poster rule with five readings; with it, `--votes 1` is a cheaper smoke test. An approved edit can trigger a second math call. Under v3, `math.backing` in the output says what a correction rests on (`number check`, `tested repair or slip`, `model only`, `4 of 5 readings`), and a correction that rests on the readings alone is worded more softly. `--tag` also runs the model-backed code check that can give the `tested repair or slip` label. When the parser's split is unusable, the response is split at line breaks and sentence ends.
 
 ## Results and replay
 

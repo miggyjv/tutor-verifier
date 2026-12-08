@@ -2,9 +2,10 @@
 from dataclasses import asdict
 import math
 
-from .extraction import is_verbatim, source_steps, validate, verbatim
+from .extraction import is_verbatim, sentence_split, source_steps, validate, verbatim
 
 POLICIES = ("guarded", "verbatim", "verified-edits")
+SOFT_BACKING = ("model only", "4 of 5 readings")    # v3 corrections that rest on the readings alone (see v3.py)
 
 def run_tutor(problem, answer_key, student, *, math_verify, extractor=None, fidelity=None,
               initial_extraction=None, policy="guarded", min_fidelity_score=None):
@@ -40,9 +41,10 @@ def run_tutor(problem, answer_key, student, *, math_verify, extractor=None, fide
             steps=validate(candidate,student)
             trace.append(dict(stage="extraction",route="validated_partition"))
         except (ValueError,RuntimeError,KeyError) as exc:
-            steps=verbatim(student)
+            # Not verbatim(): a one-paragraph response would become one step, and a correction would point at all of it.
+            steps=sentence_split(student)
             trace.append(dict(stage="repair",reason="invalid_or_unavailable_extraction",
-                              error_type=type(exc).__name__,route="verbatim"))
+                              error_type=type(exc).__name__,route="sentence_split"))
 
     edited=not is_verbatim(steps)
     accepted=False
@@ -81,7 +83,8 @@ def run_tutor(problem, answer_key, student, *, math_verify, extractor=None, fide
             trace.append(dict(stage=stage,status="invalid_verdict"))
             return None
         result={k:result[k] for k in ("verdict","first_error_step","step_confirmed","confidence","votes",
-                    "number_check_step","cost_usd","latency_s","api_failures","model") if k in result}
+                    "number_check_step","cost_usd","latency_s","api_failures","model",
+                    "backing","extra_readings") if k in result}
         result["api_failure_count"]=len(result.pop("api_failures",[]) or [])
         cost=result.get("cost_usd")
         if isinstance(cost,(int,float)) and math.isfinite(cost):
@@ -101,6 +104,10 @@ def run_tutor(problem, answer_key, student, *, math_verify, extractor=None, fide
     n=result.get("first_error_step")
     step=steps[n-1] if type(n) is int and 1<=n<=len(steps) else None
     if result["verdict"]=="HAS_ERROR" and result.get("step_confirmed") is True and step:
+        if result.get("backing") in SOFT_BACKING:
+            # v3 only: the readings agree but no code check backs them, so the wording leaves room to be wrong.
+            return finish("CORRECT",f"I think there may be a mistake in {step.id} (“{step.source_quote.strip()}”). "
+                          "Can you walk me through how you got that?",step,result)
         return finish("CORRECT",f"Please recheck {step.id} (“{step.source_quote.strip()}”). "
                       "Can you verify the calculation or explain how that result follows?",step,result)
     if step:

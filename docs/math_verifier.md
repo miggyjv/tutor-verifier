@@ -64,8 +64,8 @@ Signs and fractions count (`-15` is not `15`, `1/4` is not `3/4`), whole numbers
 compared after rounding to the coarser written precision (`4.17` matches 25/6; `0.05` does not match `0.06`).
 
 The controller's mapping needs no change: it still corrects on `HAS_ERROR` with `step_confirmed`, confirms on
-`NO_ERROR`, and asks otherwise. To use the `backing` label, the controller has to pass that field through: one that
-copies a fixed list of fields from the result (as `controller.py` on the `course-project` branch does) drops it.
+`NO_ERROR`, and asks otherwise. `controller.py` passes `backing` and `extra_readings` through to the turn's `math`
+output, and words a correction more softly when its backing is `model only` or `4 of 5 readings`.
 
 `backing` says why a correction can be trusted, so the tutor can word it firmly or softly:
 
@@ -103,8 +103,8 @@ much. And StepVerify has one teacher's label per solution; where several teacher
 disagree on the first wrong step 47% of the time, and counting any teacher's step as right gives v3 82.9% correct
 with 11.3% wrong corrections. The rule was chosen on StepVerify-calibrate and half of ProcessBench (split by problem,
 seed 224) and then scored on StepVerify-test and the other half; the test sets had been scored once before, for an
-earlier candidate rule. These numbers include an extractor fallback that is not in this repo: when the 9B step
-split fails, the answer is split by sentence instead of being treated as one step.
+earlier candidate rule. These numbers include the extractor fallback in `extraction.sentence_split()`: when the 9B
+step split fails, the answer is split by sentence instead of being treated as one step.
 
 The numbers above are for the code as it stands after a review on 2026-12-07 fixed how final answers are compared
 and tightened the code check. The rule itself did not change. Re-deciding the 1,337 saved turns changed one of

@@ -11,6 +11,7 @@ from .answer_key_judge import verify
 from .artifacts import FidelityBundle, find_bundle, read_metrics
 from .controller import POLICIES, run_tutor
 from .extraction import hosted_extract, validate
+from .v3 import verify_v3
 
 
 def read_json(path):
@@ -93,7 +94,10 @@ def live(args):
         if use_parser
         else None
     )
-    math_verify = partial(verify, model=math_model, variant="key", votes=args.votes)
+    if args.rule == "v3":       # 3 readings, 2 more only when they do not settle it (docs/math_verifier.md)
+        math_verify = partial(verify_v3, model=math_model, variant="key", tag=args.tag)
+    else:
+        math_verify = partial(verify, model=math_model, variant="key", votes=args.votes)
     return run_tutor(
         case["problem"],
         case["answer_key"],
@@ -121,7 +125,11 @@ def main(argv=None):
     run.add_argument("--math-model")
     run.add_argument("--parser-model")
     run.add_argument("--no-parser", action="store_true")
-    run.add_argument("--votes", type=int, choices=(1, 3, 5), default=5)
+    run.add_argument("--rule", choices=("v3", "v1"), default="v3",
+                     help="v3: fewer Clarify turns (default). v1: the poster rule, five readings plus the number check.")
+    run.add_argument("--tag", action="store_true",
+                     help="v3 only: also run the model-backed code check that can label a correction as tested.")
+    run.add_argument("--votes", type=int, choices=(1, 3, 5), default=5, help="v1 only")
 
     artifacts = actions.add_parser(
         "artifacts", help="Inspect a local fidelity bundle or saved aggregate metrics."

@@ -9,7 +9,7 @@ from unittest.mock import patch
 from tutor_verifier.artifacts import FidelityBundle, find_bundle
 from tutor_verifier.cli import main
 from tutor_verifier.controller import run_tutor
-from tutor_verifier.extraction import ExtractionError, validate, verbatim
+from tutor_verifier.extraction import ExtractionError, sentence_split, validate, verbatim
 from tutor_verifier.replay import replay_results
 
 PROBLEM = "How many pencils are left after giving away two of eight?"
@@ -101,8 +101,43 @@ class ControllerTests(unittest.TestCase):
                  patch("tutor_verifier.answer_key_judge.complete",side_effect=backend), \
                  patch("tutor_verifier.cli.output") as emit:
                 self.assertEqual(main(["run",str(p)]),0)
-            self.assertEqual(len(calls),6)
+                self.assertEqual(len(calls),4)                  # v3: one parse, three readings
+                out=emit.call_args.args[0]
+                self.assertEqual((out["action"],out["math"]["backing"]),("CORRECT","number check"))
+                self.assertIn("Please recheck S2",out["feedback"])
+                calls.clear()
+                self.assertEqual(main(["run",str(p),"--rule","v1"]),0)
+                self.assertEqual(len(calls),6)                  # v1: one parse, five readings
             self.assertEqual(emit.call_args.args[0]["action"],"CORRECT")
+
+    def test_parser_may_return_bare_strings(self):
+        steps=validate({"steps":STUDENT.splitlines()},STUDENT)
+        self.assertEqual([s.source_quote for s in steps],STUDENT.splitlines())
+
+    def test_failed_parse_falls_back_to_sentences_not_one_block(self):
+        para="I started with 8 pencils. Then 8 - 2 = 5. So 5 are left."
+        self.assertEqual([s.source_quote for s in sentence_split(para)],
+                         ["I started with 8 pencils.","Then 8 - 2 = 5.","So 5 are left."])
+        out=run_tutor(PROBLEM,KEY,para,math_verify=lambda *a:result("HAS_ERROR",2,True),
+                      extractor=lambda *a:{"steps":"nonsense"})
+        self.assertEqual((out["action"],out["student_step"]["source_quote"]),("CORRECT","Then 8 - 2 = 5."))
+        self.assertEqual(out["trace"][0]["route"],"sentence_split")
+        long=" ".join(f"Step {i} is {i}." for i in range(60))
+        steps=sentence_split(long)
+        self.assertLessEqual(len(steps),40)
+        self.assertEqual("".join(long[s.start:s.end] for s in steps).replace(" ",""),long.replace(" ",""))
+
+    def test_backing_reaches_the_result_and_softens_a_model_only_correction(self):
+        def judge(backing):
+            return lambda *a:dict(result("HAS_ERROR",2,True),backing=backing,extra_readings=False,replies=["x"])
+        firm=run_tutor(PROBLEM,KEY,STUDENT,math_verify=judge("number check"))
+        soft=run_tutor(PROBLEM,KEY,STUDENT,math_verify=judge("model only"))
+        self.assertEqual((firm["action"],soft["action"]),("CORRECT","CORRECT"))
+        self.assertEqual((firm["math"]["backing"],soft["math"]["backing"]),("number check","model only"))
+        self.assertIn("Please recheck S2",firm["feedback"])
+        self.assertIn("I think there may be a mistake in S2",soft["feedback"])
+        self.assertIn("8 - 2 = 5",soft["feedback"])
+        self.assertNotIn("replies",soft["math"])
 
     def test_loads_nested_bundle_and_normalizes_legacy_scores(self):
         with TemporaryDirectory() as tmp:

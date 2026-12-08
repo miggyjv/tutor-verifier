@@ -53,7 +53,7 @@ With the 1.5B models the same design falls back to confirming almost everything.
 Work on the `course-project` branch. Commit each task separately and push. Tick the box and add one line on
 what you found.
 
-- [ ] **1. Fix the parser format bug in `src/tutor_verifier/extraction.py`.** Accept a bare string step as
+- [x] **1. Fix the parser format bug in `src/tutor_verifier/extraction.py`.** (Done Dec 7 from Miguel's session: `validate()` accepts bare strings, test added, `WORKAROUND` removed.) Accept a bare string step as
   `{"source_quote": s}` (in `hosted_extract` or `validate`; `validate` still has to check the quote against the
   student text). Add a test in `tests/test_controller.py`. Then remove the `WORKAROUND` block from
   `scripts/e2e_stepverify.py`.
