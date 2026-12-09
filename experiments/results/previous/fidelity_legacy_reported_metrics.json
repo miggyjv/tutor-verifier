@@ -1,0 +1,71 @@
+{
+  "source": "Held-out tables shared from the Colab runs after the pilot. Transcribed aggregates.",
+  "dataset": {
+    "all": 760,
+    "problems": 152,
+    "edited": 608,
+    "faithful_edited": 110,
+    "unfaithful_edited": 498
+  },
+  "edited_test": [
+    {
+      "method": "original Qwen classifier",
+      "threshold": 0.5,
+      "macro_f1": 0.4503,
+      "faithful_accepted": 0,
+      "unfaithful_accepted": 0
+    },
+    {
+      "method": "Qwen plus edit features",
+      "threshold": 0.2813,
+      "macro_f1": 0.6063,
+      "faithful_accepted": 46,
+      "unfaithful_accepted": 91
+    },
+    {
+      "method": "text-pair encoder plus edit features",
+      "threshold": 0.3885,
+      "macro_f1": 0.6755,
+      "faithful_accepted": 74,
+      "unfaithful_accepted": 108
+    },
+    {
+      "method": "phrase and quantity challenger",
+      "threshold": 0.5128,
+      "macro_f1": 0.6931,
+      "faithful_accepted": 59,
+      "unfaithful_accepted": 65,
+      "status": "challenger not promoted on development"
+    },
+    {
+      "method": "text-pair encoder plus edit features, recalibrated incumbent",
+      "threshold": 0.4248,
+      "macro_f1": 0.6764,
+      "faithful_accepted": 68,
+      "unfaithful_accepted": 95,
+      "status": "selected by ranking ensemble notebook"
+    },
+    {
+      "method": "same-problem ranker plus five-fold ensemble",
+      "threshold": 0.6839,
+      "macro_f1": 0.6494,
+      "faithful_accepted": 78,
+      "unfaithful_accepted": 134,
+      "status": "challenger not promoted on development"
+    },
+    {
+      "method": "v4: difference finder (27B, 3 readings) + deterministic evidence, logistic combiner",
+      "threshold": 0.654,
+      "macro_f1": 0.862,
+      "faithful_accepted": 96,
+      "unfaithful_accepted": 40,
+      "edited_rows": 604,
+      "status": "selected by Fidelity_Verifier_v4_Colab on train+dev; see results/fidelity_v4/README.md",
+      "note": "604 edited rows: 4 of the 608 above are exact copies for v4 (all labeled unfaithful); counting them as approvals gives 44 unfaithful accepted."
+    }
+  ],
+  "notes": [
+    "Previously inspected held-out problems. Metrics are follow-up comparisons.",
+    "The repository math verifier's StepVerify and ProcessBench results are separate."
+  ]
+}

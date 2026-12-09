@@ -1,0 +1,15 @@
+{
+  "base": "cross-encoder/nli-deberta-v3-small",
+  "spans": 2201,
+  "folds": 5,
+  "oof_auroc_by_epoch": {
+    "1": 0.8739869061608192,
+    "2": 0.869165687426557,
+    "3": 0.8834480443176095,
+    "4": 0.8805539701191875
+  },
+  "epochs": 3,
+  "training_spans_final": 724,
+  "minutes": 10.0,
+  "test_auc": null
+}

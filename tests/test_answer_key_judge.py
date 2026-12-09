@@ -1,4 +1,4 @@
-from tutor_verifier.answer_key_judge import build_prompt, decide, number_check_step, parse_reply
+from math_verifier.answer_key_judge import build_prompt, decide, number_check_step, parse_reply
 
 
 def test_parse_reply_reads_the_json_line():

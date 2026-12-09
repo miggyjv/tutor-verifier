@@ -1,0 +1,181 @@
+id,gold_first_error_0based,action,pointed_span,strict_hit,n_steps_used,parser_failed,verdict,first_error_step_1based,step_confirmed,backing,extra_readings,readings
+pb-gsm8k-0-wrong,1,CLARIFY,"[574, 665]",True,13,False,NOT_SURE,8,False,,True,5
+pb-gsm8k-1-wrong,1,CORRECT,"[248, 293]",True,18,False,HAS_ERROR,5,True,model only,False,3
+pb-gsm8k-100-wrong,2,CORRECT,"[623, 823]",True,5,False,HAS_ERROR,4,True,tested repair or slip,False,3
+pb-gsm8k-101-wrong,2,CORRECT,"[443, 639]",True,5,False,HAS_ERROR,3,True,tested repair or slip,False,3
+pb-gsm8k-102-wrong,1,CORRECT,"[346, 646]",True,11,False,HAS_ERROR,5,True,model only,False,3
+pb-gsm8k-11-wrong,2,CLARIFY,"[613, 666]",True,22,False,NOT_SURE,9,False,,True,5
+pb-gsm8k-110-wrong,4,CORRECT,"[911, 940]",True,13,False,HAS_ERROR,12,True,tested repair or slip,False,3
+pb-gsm8k-112-wrong,2,CORRECT,"[543, 610]",True,16,False,HAS_ERROR,7,True,tested repair or slip,False,3
+pb-gsm8k-115-wrong,0,CORRECT,"[0, 246]",True,5,False,HAS_ERROR,1,True,number check,False,1
+pb-gsm8k-118-wrong,1,CORRECT,"[191, 338]",True,6,False,HAS_ERROR,3,True,tested repair or slip,False,3
+pb-gsm8k-12-wrong,1,CORRECT,"[200, 364]",True,9,False,HAS_ERROR,3,True,number check,False,1
+pb-gsm8k-120-wrong,5,CORRECT,"[261, 418]",False,15,False,HAS_ERROR,5,True,model only,False,3
+pb-gsm8k-121-wrong,5,CORRECT,"[195, 263]",False,12,False,HAS_ERROR,3,True,tested repair or slip,False,3
+pb-gsm8k-122-wrong,0,CORRECT,"[159, 312]",True,5,False,HAS_ERROR,2,True,number check,False,1
+pb-gsm8k-124-wrong,0,CORRECT,"[604, 756]",False,8,False,HAS_ERROR,6,True,tested repair or slip,False,3
+pb-gsm8k-125-wrong,3,CORRECT,"[656, 816]",True,11,False,HAS_ERROR,7,True,tested repair or slip,False,3
+pb-gsm8k-129-wrong,1,CORRECT,"[299, 355]",True,10,False,HAS_ERROR,3,True,number check,False,1
+pb-gsm8k-13-wrong,1,CORRECT,"[471, 628]",True,6,False,HAS_ERROR,3,True,number check,False,1
+pb-gsm8k-130-wrong,2,CORRECT,"[463, 607]",True,6,False,HAS_ERROR,3,True,model only,False,3
+pb-gsm8k-135-wrong,2,CLARIFY,"[395, 461]",True,23,False,NOT_SURE,5,False,,True,5
+pb-gsm8k-136-wrong,1,CORRECT,"[528, 778]",False,7,False,HAS_ERROR,5,True,4 of 5 readings,True,5
+pb-gsm8k-137-wrong,2,CORRECT,"[463, 644]",True,11,False,HAS_ERROR,5,True,tested repair or slip,False,3
+pb-gsm8k-14-wrong,4,CORRECT,"[514, 650]",True,10,False,HAS_ERROR,5,True,4 of 5 readings,True,5
+pb-gsm8k-143-wrong,1,CORRECT,"[261, 303]",True,20,False,HAS_ERROR,3,True,model only,False,3
+pb-gsm8k-145-wrong,0,CORRECT,"[0, 155]",True,5,False,HAS_ERROR,1,True,model only,False,3
+pb-gsm8k-147-wrong,1,CORRECT,"[77, 143]",True,4,False,HAS_ERROR,2,True,number check,False,1
+pb-gsm8k-148-wrong,2,CORRECT,"[383, 445]",True,9,True,HAS_ERROR,5,True,4 of 5 readings,True,5
+pb-gsm8k-15-wrong,2,CLARIFY,"[215, 276]",True,6,False,NOT_SURE,3,False,,True,5
+pb-gsm8k-153-wrong,5,CORRECT,"[1062, 1074]",True,20,False,HAS_ERROR,14,True,number check,False,1
+pb-gsm8k-154-wrong,0,CORRECT,"[226, 386]",True,8,False,HAS_ERROR,3,True,number check,False,1
+pb-gsm8k-157-wrong,0,CORRECT,"[319, 369]",True,11,False,HAS_ERROR,4,True,number check,False,1
+pb-gsm8k-159-wrong,0,CORRECT,"[0, 281]",True,4,False,HAS_ERROR,1,True,model only,False,3
+pb-gsm8k-16-wrong,4,CORRECT,"[751, 839]",True,13,False,HAS_ERROR,10,True,tested repair or slip,False,3
+pb-gsm8k-162-wrong,1,CORRECT,"[0, 117]",False,8,False,HAS_ERROR,1,True,number check,False,1
+pb-gsm8k-164-wrong,0,CORRECT,"[0, 274]",True,4,False,HAS_ERROR,1,True,tested repair or slip,False,3
+pb-gsm8k-167-wrong,0,CORRECT,"[0, 163]",True,13,False,HAS_ERROR,1,True,4 of 5 readings,True,5
+pb-gsm8k-168-wrong,0,CORRECT,"[0, 91]",True,6,False,HAS_ERROR,1,True,number check,False,1
+pb-gsm8k-169-wrong,2,CORRECT,"[557, 722]",True,4,False,HAS_ERROR,3,True,number check,False,1
+pb-gsm8k-172-wrong,3,CORRECT,"[0, 405]",False,6,False,HAS_ERROR,1,True,model only,False,3
+pb-gsm8k-175-wrong,0,CORRECT,"[233, 332]",True,7,False,HAS_ERROR,3,True,tested repair or slip,False,3
+pb-gsm8k-176-wrong,5,CORRECT,"[1132, 1190]",True,24,False,HAS_ERROR,23,True,tested repair or slip,False,3
+pb-gsm8k-177-wrong,0,CORRECT,"[0, 219]",True,7,False,HAS_ERROR,1,True,model only,False,3
+pb-gsm8k-179-wrong,1,CORRECT,"[160, 401]",True,5,False,HAS_ERROR,2,True,model only,False,3
+pb-gsm8k-18-wrong,3,CORRECT,"[482, 642]",True,6,False,HAS_ERROR,6,True,number check,False,1
+pb-gsm8k-180-wrong,1,CORRECT,"[385, 442]",True,18,False,HAS_ERROR,8,True,number check,False,1
+pb-gsm8k-184-wrong,2,CORRECT,"[599, 689]",True,9,False,HAS_ERROR,7,True,tested repair or slip,False,3
+pb-gsm8k-189-wrong,3,CORRECT,"[913, 1001]",True,16,False,HAS_ERROR,8,True,same stage,False,3
+pb-gsm8k-19-wrong,0,CORRECT,"[209, 357]",True,8,False,HAS_ERROR,2,True,model only,False,3
+pb-gsm8k-190-wrong,3,CORRECT,"[977, 994]",True,19,False,HAS_ERROR,8,True,tested repair or slip,False,3
+pb-gsm8k-194-wrong,2,CORRECT,"[334, 430]",True,7,False,HAS_ERROR,5,True,model only,False,3
+pb-gsm8k-195-wrong,1,CORRECT,"[528, 694]",False,9,False,HAS_ERROR,7,True,4 of 5 readings,True,5
+pb-gsm8k-197-wrong,2,CORRECT,"[647, 680]",True,14,False,HAS_ERROR,9,True,model only,False,3
+pb-gsm8k-198-wrong,4,CORRECT,"[707, 762]",True,15,False,HAS_ERROR,14,True,tested repair or slip,False,3
+pb-gsm8k-199-wrong,2,CORRECT,"[238, 390]",True,5,False,HAS_ERROR,4,True,number check,False,1
+pb-gsm8k-201-correct,,CONFIRM,,False,15,False,NO_ERROR,,False,,False,1
+pb-gsm8k-202-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-205-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-206-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False,1
+pb-gsm8k-208-wrong,4,CORRECT,"[856, 929]",True,17,False,HAS_ERROR,12,True,same stage,False,3
+pb-gsm8k-209-correct,,CONFIRM,,False,16,False,NO_ERROR,,False,,False,1
+pb-gsm8k-211-correct,,CONFIRM,,False,10,False,NO_ERROR,,False,,False,1
+pb-gsm8k-212-correct,,CONFIRM,,False,8,True,NO_ERROR,,False,,False,1
+pb-gsm8k-213-correct,,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-216-correct,,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-217-correct,,CONFIRM,,False,10,False,NO_ERROR,,False,,False,1
+pb-gsm8k-218-correct,,CONFIRM,,False,19,False,NO_ERROR,,False,,False,1
+pb-gsm8k-221-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False,1
+pb-gsm8k-223-correct,,CONFIRM,,False,14,False,NO_ERROR,,False,,False,1
+pb-gsm8k-224-correct,,CONFIRM,,False,8,False,NO_ERROR,,False,,False,1
+pb-gsm8k-227-correct,,CONFIRM,,False,9,False,NO_ERROR,,False,,False,1
+pb-gsm8k-228-correct,,CONFIRM,,False,18,False,NO_ERROR,,False,,False,1
+pb-gsm8k-231-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False,1
+pb-gsm8k-233-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-235-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-239-correct,,CONFIRM,,False,8,False,NO_ERROR,,False,,False,1
+pb-gsm8k-24-wrong,1,CORRECT,"[174, 213]",True,10,False,HAS_ERROR,4,True,number check,False,1
+pb-gsm8k-241-correct,,CONFIRM,,False,11,False,NO_ERROR,,False,,False,1
+pb-gsm8k-242-correct,,CONFIRM,,False,9,False,NO_ERROR,,False,,False,1
+pb-gsm8k-244-correct,,CONFIRM,,False,9,False,NO_ERROR,,False,,False,1
+pb-gsm8k-245-correct,,CONFIRM,,False,11,False,NO_ERROR,,False,,False,1
+pb-gsm8k-248-correct,,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-249-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False,1
+pb-gsm8k-252-correct,,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-254-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-256-correct,,CONFIRM,,False,13,False,NO_ERROR,,False,,False,1
+pb-gsm8k-261-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False,1
+pb-gsm8k-262-correct,,CONFIRM,,False,10,False,NO_ERROR,,False,,False,1
+pb-gsm8k-264-wrong,1,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-265-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False,1
+pb-gsm8k-267-correct,,CONFIRM,,False,9,False,NO_ERROR,,False,,False,1
+pb-gsm8k-269-correct,,CONFIRM,,False,11,False,NO_ERROR,,False,,False,1
+pb-gsm8k-27-wrong,0,CORRECT,"[53, 150]",True,6,False,HAS_ERROR,2,True,4 of 5 readings,True,5
+pb-gsm8k-270-correct,,CONFIRM,,False,12,False,NO_ERROR,,False,,False,1
+pb-gsm8k-272-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False,1
+pb-gsm8k-273-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False,1
+pb-gsm8k-275-correct,,CONFIRM,,False,8,False,NO_ERROR,,False,,False,1
+pb-gsm8k-278-correct,,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-28-wrong,1,CORRECT,"[490, 664]",True,11,False,HAS_ERROR,5,True,number check,False,1
+pb-gsm8k-284-correct,,CONFIRM,,False,8,False,NO_ERROR,,False,,False,1
+pb-gsm8k-288-correct,,CONFIRM,,False,10,False,NO_ERROR,,False,,False,1
+pb-gsm8k-290-wrong,0,CONFIRM,,False,4,False,NO_ERROR,,False,,False,1
+pb-gsm8k-292-correct,,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-293-wrong,0,CONFIRM,,False,4,False,NO_ERROR,,False,,False,1
+pb-gsm8k-295-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False,1
+pb-gsm8k-296-correct,,CONFIRM,,False,13,False,NO_ERROR,,False,,False,1
+pb-gsm8k-298-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-299-correct,,CONFIRM,,False,13,True,NO_ERROR,,False,,False,1
+pb-gsm8k-302-correct,,CONFIRM,,False,12,False,NO_ERROR,,False,,False,1
+pb-gsm8k-303-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False,1
+pb-gsm8k-307-wrong,1,CONFIRM,,False,9,False,NO_ERROR,,False,,False,1
+pb-gsm8k-308-correct,,CORRECT,"[877, 1134]",False,9,False,HAS_ERROR,5,True,model only,False,3
+pb-gsm8k-309-correct,,CONFIRM,,False,22,False,NO_ERROR,,False,,False,1
+pb-gsm8k-311-correct,,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-312-wrong,0,CORRECT,"[139, 260]",True,8,False,HAS_ERROR,3,True,model only,False,3
+pb-gsm8k-315-correct,,CORRECT,"[0, 409]",False,5,False,HAS_ERROR,1,True,number check,False,3
+pb-gsm8k-316-correct,,CONFIRM,,False,9,False,NO_ERROR,,False,,False,1
+pb-gsm8k-319-correct,,CLARIFY,"[393, 517]",False,10,False,NOT_SURE,10,False,,True,5
+pb-gsm8k-320-correct,,CONFIRM,,False,9,False,NO_ERROR,,False,,False,1
+pb-gsm8k-322-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False,1
+pb-gsm8k-324-correct,,CONFIRM,,False,17,False,NO_ERROR,,False,,False,1
+pb-gsm8k-327-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-329-correct,,CONFIRM,,False,9,False,NO_ERROR,,False,,False,1
+pb-gsm8k-33-wrong,2,CORRECT,"[137, 223]",True,6,False,HAS_ERROR,3,True,tested repair or slip,False,3
+pb-gsm8k-330-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-331-correct,,CONFIRM,,False,13,False,NO_ERROR,,False,,False,1
+pb-gsm8k-332-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False,1
+pb-gsm8k-333-correct,,CONFIRM,,False,12,False,NO_ERROR,,False,,False,1
+pb-gsm8k-338-correct,,CONFIRM,,False,8,False,NO_ERROR,,False,,False,1
+pb-gsm8k-340-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False,1
+pb-gsm8k-341-correct,,CONFIRM,,False,12,False,NO_ERROR,,False,,False,1
+pb-gsm8k-346-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False,1
+pb-gsm8k-35-wrong,3,CORRECT,"[966, 997]",True,19,False,HAS_ERROR,18,True,number check,False,1
+pb-gsm8k-350-correct,,CONFIRM,,False,8,False,NO_ERROR,,False,,False,1
+pb-gsm8k-351-correct,,CONFIRM,,False,12,False,NO_ERROR,,False,,False,1
+pb-gsm8k-353-correct,,CONFIRM,,False,8,False,NO_ERROR,,False,,False,1
+pb-gsm8k-357-correct,,CONFIRM,,False,11,False,NO_ERROR,,False,,False,1
+pb-gsm8k-358-correct,,CONFIRM,,False,7,True,NO_ERROR,,False,,False,1
+pb-gsm8k-359-correct,,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-36-wrong,3,CORRECT,"[681, 828]",True,9,False,HAS_ERROR,8,True,number check,False,1
+pb-gsm8k-361-correct,,CONFIRM,,False,13,False,NO_ERROR,,False,,False,1
+pb-gsm8k-362-correct,,CONFIRM,,False,18,False,NO_ERROR,,False,,False,1
+pb-gsm8k-363-correct,,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-364-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-368-correct,,CONFIRM,,False,9,False,NO_ERROR,,False,,False,1
+pb-gsm8k-37-wrong,1,CORRECT,"[220, 372]",True,4,False,HAS_ERROR,2,True,number check,False,1
+pb-gsm8k-370-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-372-correct,,CONFIRM,,False,10,False,NO_ERROR,,False,,False,1
+pb-gsm8k-378-correct,,CONFIRM,,False,14,False,NO_ERROR,,False,,False,1
+pb-gsm8k-38-wrong,5,CORRECT,"[1087, 1276]",False,21,True,HAS_ERROR,20,True,tested repair or slip,False,3
+pb-gsm8k-382-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-384-correct,,CONFIRM,,False,13,False,NO_ERROR,,False,,False,1
+pb-gsm8k-388-correct,,CONFIRM,,False,10,False,NO_ERROR,,False,,False,1
+pb-gsm8k-39-wrong,2,CORRECT,"[375, 594]",True,11,False,HAS_ERROR,8,True,number check,False,1
+pb-gsm8k-391-correct,,CONFIRM,,False,8,False,NO_ERROR,,False,,False,1
+pb-gsm8k-392-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False,1
+pb-gsm8k-393-correct,,CONFIRM,,False,11,True,NO_ERROR,,False,,False,1
+pb-gsm8k-395-correct,,CONFIRM,,False,7,False,NO_ERROR,,False,,False,1
+pb-gsm8k-396-correct,,CONFIRM,,False,12,False,NO_ERROR,,False,,False,1
+pb-gsm8k-397-correct,,CONFIRM,,False,11,True,NO_ERROR,,False,,False,1
+pb-gsm8k-41-wrong,1,CORRECT,"[119, 226]",True,6,False,HAS_ERROR,2,True,number check,False,1
+pb-gsm8k-46-wrong,3,CORRECT,"[897, 958]",True,11,False,HAS_ERROR,10,True,tested repair or slip,False,3
+pb-gsm8k-50-wrong,2,CORRECT,"[207, 343]",True,6,False,HAS_ERROR,3,True,number check,False,1
+pb-gsm8k-54-wrong,0,CLARIFY,"[387, 421]",False,18,False,NOT_SURE,7,False,,True,5
+pb-gsm8k-55-wrong,0,CORRECT,"[68, 237]",True,7,False,HAS_ERROR,2,True,number check,False,1
+pb-gsm8k-57-wrong,0,CONFIRM,,False,9,False,NO_ERROR,,False,,True,5
+pb-gsm8k-58-wrong,0,CORRECT,"[146, 307]",True,9,False,HAS_ERROR,2,True,model only,False,3
+pb-gsm8k-68-wrong,2,CORRECT,"[638, 694]",False,20,False,HAS_ERROR,9,True,model only,False,3
+pb-gsm8k-70-wrong,0,CORRECT,"[72, 181]",True,11,False,HAS_ERROR,2,True,model only,False,3
+pb-gsm8k-72-wrong,3,CORRECT,"[810, 915]",True,12,False,HAS_ERROR,11,True,tested repair or slip,False,3
+pb-gsm8k-74-wrong,4,CORRECT,"[386, 467]",True,8,True,HAS_ERROR,5,True,number check,False,3
+pb-gsm8k-79-wrong,1,CORRECT,"[403, 545]",True,7,False,HAS_ERROR,3,True,model only,False,3
+pb-gsm8k-80-wrong,2,CORRECT,"[271, 436]",False,7,False,HAS_ERROR,3,True,model only,False,3
+pb-gsm8k-81-wrong,4,CLARIFY,"[1111, 1142]",True,15,False,NOT_SURE,7,False,,True,5
+pb-gsm8k-83-wrong,3,CORRECT,"[287, 491]",False,5,False,HAS_ERROR,2,True,number check,False,1
+pb-gsm8k-84-wrong,3,CORRECT,"[629, 895]",True,6,False,HAS_ERROR,4,True,tested repair or slip,False,3
+pb-gsm8k-87-wrong,1,CORRECT,"[359, 519]",True,6,False,HAS_ERROR,2,True,number check,False,1
+pb-gsm8k-89-wrong,3,CORRECT,"[1069, 1183]",True,33,False,HAS_ERROR,12,True,model only,False,3
+pb-gsm8k-90-wrong,0,CORRECT,"[114, 230]",True,11,False,HAS_ERROR,2,True,model only,False,3
+pb-gsm8k-92-wrong,4,CORRECT,"[753, 787]",True,22,False,HAS_ERROR,11,True,model only,False,3
+pb-gsm8k-96-wrong,1,CORRECT,"[491, 547]",False,12,False,HAS_ERROR,7,True,tested repair or slip,False,3

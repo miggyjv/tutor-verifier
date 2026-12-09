@@ -1,0 +1,11 @@
+{
+  "extractions": 1594,
+  "judge_readings": 3,
+  "unreadable_judge": 0,
+  "unreadable_translation": 1,
+  "cost_usd_this_run": 0.8415,
+  "minutes": 14.9,
+  "backend": "openrouter",
+  "judge_model": "qwen/qwen3.8-27b",
+  "translator_model": "qwen/qwen3.5-9b"
+}

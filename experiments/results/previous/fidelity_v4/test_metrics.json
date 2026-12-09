@@ -1,0 +1,81 @@
+{
+  "test_edited": 604,
+  "faithful": 110,
+  "unfaithful": 494,
+  "problems": 152,
+  "deployed_evidence": "deterministic + judge",
+  "deployed_model": "logistic",
+  "deployed_policy": "precision",
+  "approve_threshold": 0.654,
+  "reject_threshold": 0.234702,
+  "precision_target": 0.8,
+  "precision_target_reached_on_train_dev": true,
+  "deployed": {
+    "approved": 136,
+    "faithful_approved": 96,
+    "faithful_total": 110,
+    "unfaithful_approved": 40,
+    "unfaithful_total": 494,
+    "faithful_recall": 0.872727,
+    "false_approval_rate": 0.080972,
+    "faithful_precision": 0.705882,
+    "macro_f1": 0.862177
+  },
+  "deployed_bootstrap_95": {
+    "faithful_recall": [
+      0.8058,
+      0.9358
+    ],
+    "false_approval_rate": [
+      0.0531,
+      0.1122
+    ],
+    "faithful_precision": [
+      0.6218,
+      0.7931
+    ]
+  },
+  "recall_policy": {
+    "approved": 93,
+    "faithful_approved": 79,
+    "faithful_total": 110,
+    "unfaithful_approved": 14,
+    "unfaithful_total": 494,
+    "faithful_recall": 0.718182,
+    "false_approval_rate": 0.02834,
+    "faithful_precision": 0.849462,
+    "macro_f1": 0.866775
+  },
+  "recall_policy_bootstrap_95": {
+    "faithful_recall": [
+      0.6306,
+      0.8056
+    ],
+    "false_approval_rate": [
+      0.0125,
+      0.0467
+    ],
+    "faithful_precision": [
+      0.7692,
+      0.9223
+    ]
+  },
+  "three_way": {
+    "FAITHFUL": {
+      "faithful": 96,
+      "unfaithful": 40
+    },
+    "UNFAITHFUL": {
+      "faithful": 8,
+      "unfaithful": 421
+    },
+    "AMBIGUOUS": {
+      "faithful": 6,
+      "unfaithful": 33
+    }
+  },
+  "test_average_precision": 0.863333,
+  "test_auroc": 0.958879,
+  "incumbent": null,
+  "note": "The test problems were inspected in earlier rounds of this project; treat as follow-up evidence."
+}

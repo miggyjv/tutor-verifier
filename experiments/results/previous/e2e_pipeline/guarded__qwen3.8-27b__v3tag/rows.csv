@@ -1,0 +1,363 @@
+id,gold_first_error_0based,action,pointed_span,strict_hit,n_steps_used,parser_failed,verdict,first_error_step_1based,step_confirmed,backing,extra_readings
+sv0009-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0009-wrong,1,CORRECT,"[87, 146]",False,6,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0017-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0017-wrong,1,CORRECT,"[227, 279]",False,4,False,HAS_ERROR,3,True,model only,False
+sv0019-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0019-wrong,0,CORRECT,"[269, 280]",False,8,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0029-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0029-wrong,1,CORRECT,"[0, 86]",False,4,False,HAS_ERROR,1,True,tested repair or slip,False
+sv0030-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0030-wrong,1,CLARIFY,"[0, 135]",True,8,False,NOT_SURE,1,False,,True
+sv0038-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0038-wrong,2,CORRECT,"[202, 266]",True,4,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0049-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0049-wrong,3,CORRECT,"[126, 175]",True,6,False,HAS_ERROR,4,True,number check,False
+sv0058-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0058-wrong,1,CORRECT,"[37, 91]",True,6,False,HAS_ERROR,2,True,model only,False
+sv0061-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0061-wrong,1,CORRECT,"[195, 326]",True,3,False,HAS_ERROR,2,True,number check,False
+sv0067-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0067-wrong,3,CORRECT,"[131, 255]",False,6,False,HAS_ERROR,3,True,model only,False
+sv0068-correct,,CLARIFY,"[150, 232]",False,4,False,NOT_SURE,3,False,,True
+sv0068-wrong,3,CORRECT,"[99, 128]",True,8,False,HAS_ERROR,3,True,model only,False
+sv0075-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0075-wrong,1,CORRECT,"[227, 279]",False,4,False,HAS_ERROR,3,True,model only,False
+sv0079-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0079-wrong,1,CORRECT,"[59, 127]",True,6,False,HAS_ERROR,2,True,tested repair or slip,False
+sv0092-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0092-wrong,0,CORRECT,"[228, 337]",False,5,False,HAS_ERROR,4,True,model only,False
+sv0096-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0096-wrong,0,CORRECT,"[178, 270]",False,11,False,HAS_ERROR,5,True,model only,False
+sv0104-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0104-wrong,1,CORRECT,"[69, 184]",True,5,False,HAS_ERROR,2,True,model only,False
+sv0108-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0108-wrong,2,CORRECT,"[77, 146]",True,7,False,HAS_ERROR,2,True,model only,False
+sv0116-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0116-wrong,4,CORRECT,"[122, 230]",False,6,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0117-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0117-wrong,3,CORRECT,"[152, 189]",False,9,False,HAS_ERROR,5,True,model only,False
+sv0118-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0118-wrong,3,CORRECT,"[181, 271]",True,5,False,HAS_ERROR,4,True,number check,False
+sv0120-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0120-wrong,2,CORRECT,"[185, 280]",True,5,False,HAS_ERROR,3,True,number check,False
+sv0121-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0121-wrong,0,CORRECT,"[0, 115]",True,5,False,HAS_ERROR,1,True,number check,False
+sv0123-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0123-wrong,2,CORRECT,"[163, 249]",True,5,False,HAS_ERROR,3,True,model only,False
+sv0124-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0124-wrong,0,CORRECT,"[0, 40]",True,7,False,HAS_ERROR,1,True,number check,False
+sv0126-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0126-wrong,4,CORRECT,"[122, 230]",False,6,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0128-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0128-wrong,2,CORRECT,"[148, 210]",True,6,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0137-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0137-wrong,0,CORRECT,"[0, 58]",True,8,False,HAS_ERROR,1,True,model only,False
+sv0143-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False
+sv0143-wrong,4,CORRECT,"[209, 298]",True,6,False,HAS_ERROR,5,True,number check,False
+sv0148-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0148-wrong,3,CORRECT,"[0, 110]",False,6,False,HAS_ERROR,1,True,number check,False
+sv0163-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0163-wrong,0,CORRECT,"[49, 148]",True,6,False,HAS_ERROR,2,True,model only,False
+sv0165-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0165-wrong,2,CORRECT,"[179, 312]",True,5,False,HAS_ERROR,3,True,number check,False
+sv0167-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0167-wrong,0,CORRECT,"[0, 53]",True,5,False,HAS_ERROR,1,True,number check,False
+sv0171-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0171-wrong,1,CORRECT,"[168, 266]",True,5,False,HAS_ERROR,3,True,number check,False
+sv0172-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0172-wrong,1,CORRECT,"[55, 100]",True,6,False,HAS_ERROR,2,True,model only,False
+sv0179-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0179-wrong,3,CORRECT,"[217, 276]",True,5,False,HAS_ERROR,4,True,number check,False
+sv0180-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0180-wrong,1,CORRECT,"[88, 243]",True,4,False,HAS_ERROR,2,True,number check,False
+sv0195-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0195-wrong,2,CORRECT,"[174, 234]",True,5,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0199-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0199-wrong,1,CORRECT,"[215, 294]",True,5,False,HAS_ERROR,4,True,number check,False
+sv0208-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0208-wrong,3,CORRECT,"[155, 272]",False,4,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0219-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0219-wrong,2,CLARIFY,"[158, 242]",True,5,True,NOT_SURE,3,False,,True
+sv0227-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0227-wrong,2,CORRECT,"[0, 100]",False,5,False,HAS_ERROR,1,True,tested repair or slip,False
+sv0230-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0230-wrong,1,CLARIFY,"[77, 202]",True,5,False,NOT_SURE,2,False,,True
+sv0231-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0231-wrong,2,CORRECT,"[95, 137]",False,10,False,HAS_ERROR,4,True,model only,False
+sv0233-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0233-wrong,2,CORRECT,"[185, 280]",True,5,False,HAS_ERROR,3,True,number check,False
+sv0239-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0239-wrong,0,CORRECT,"[204, 379]",False,7,False,HAS_ERROR,5,True,model only,False
+sv0240-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0240-wrong,2,CORRECT,"[246, 310]",False,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0241-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0241-wrong,1,CORRECT,"[201, 275]",False,5,False,HAS_ERROR,3,True,number check,False
+sv0243-wrong,3,CORRECT,"[95, 137]",True,10,False,HAS_ERROR,4,True,model only,False
+sv0244-correct,,CORRECT,"[0, 62]",False,4,False,HAS_ERROR,1,True,model only,False
+sv0244-wrong,2,CORRECT,"[260, 337]",False,4,False,HAS_ERROR,3,True,4 of 5 readings,True
+sv0255-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0255-wrong,1,CLARIFY,"[0, 111]",True,3,False,NOT_SURE,1,False,,True
+sv0259-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0259-wrong,3,CORRECT,"[280, 356]",True,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0260-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0260-wrong,1,CORRECT,"[81, 149]",True,5,False,HAS_ERROR,2,True,tested repair or slip,False
+sv0262-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0262-wrong,0,CORRECT,"[0, 97]",True,5,False,HAS_ERROR,1,True,number check,False
+sv0265-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0265-wrong,3,CORRECT,"[274, 335]",True,4,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0266-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0266-wrong,0,CORRECT,"[0, 108]",True,4,False,HAS_ERROR,1,True,number check,False
+sv0271-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0271-wrong,3,CORRECT,"[181, 257]",True,5,False,HAS_ERROR,4,True,number check,False
+sv0276-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0276-wrong,2,CLARIFY,"[209, 297]",False,5,False,NOT_SURE,4,False,,True
+sv0282-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0282-wrong,2,CORRECT,"[109, 155]",True,7,False,HAS_ERROR,3,True,model only,False
+sv0293-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0293-wrong,1,CORRECT,"[46, 95]",True,6,False,HAS_ERROR,2,True,model only,False
+sv0302-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0302-wrong,1,CORRECT,"[96, 170]",True,5,False,HAS_ERROR,2,True,number check,False
+sv0306-correct,,CONFIRM,,False,3,True,NO_ERROR,,False,,False
+sv0306-wrong,1,CORRECT,"[93, 196]",True,4,False,HAS_ERROR,2,True,model only,False
+sv0313-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0313-wrong,2,CORRECT,"[0, 85]",False,4,False,HAS_ERROR,1,True,number check,False
+sv0332-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0332-wrong,1,CORRECT,"[168, 266]",True,5,False,HAS_ERROR,3,True,number check,False
+sv0333-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0333-wrong,2,CORRECT,"[240, 331]",True,4,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0341-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0341-wrong,3,CORRECT,"[255, 345]",True,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0343-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0343-wrong,2,CORRECT,"[240, 331]",True,4,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0356-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0356-wrong,1,CLARIFY,"[46, 116]",True,7,False,NOT_SURE,2,False,,True
+sv0357-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0357-wrong,3,CORRECT,"[245, 355]",True,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0361-correct,,CORRECT,"[130, 199]",False,4,False,HAS_ERROR,2,True,4 of 5 readings,True
+sv0361-wrong,3,CORRECT,"[216, 293]",True,6,False,HAS_ERROR,4,True,number check,False
+sv0362-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0362-wrong,1,CORRECT,"[0, 73]",False,5,False,HAS_ERROR,1,True,tested repair or slip,False
+sv0363-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0363-wrong,6,CORRECT,"[217, 247]",False,9,False,HAS_ERROR,6,True,model only,False
+sv0365-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0365-wrong,3,CORRECT,"[253, 324]",True,4,False,HAS_ERROR,4,True,number check,False
+sv0368-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0368-wrong,2,CORRECT,"[105, 207]",True,5,False,HAS_ERROR,3,True,number check,False
+sv0369-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0369-wrong,0,CORRECT,"[0, 129]",True,4,False,HAS_ERROR,1,True,model only,False
+sv0370-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0370-wrong,1,CORRECT,"[46, 95]",True,6,False,HAS_ERROR,2,True,model only,False
+sv0379-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0379-wrong,1,CORRECT,"[195, 326]",True,3,False,HAS_ERROR,2,True,number check,False
+sv0384-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0384-wrong,3,CORRECT,"[0, 40]",False,7,False,HAS_ERROR,1,True,number check,False
+sv0385-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0385-wrong,0,CORRECT,"[0, 77]",True,4,False,HAS_ERROR,1,True,number check,False
+sv0390-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0390-wrong,2,CORRECT,"[81, 188]",False,5,False,HAS_ERROR,2,True,tested repair or slip,False
+sv0391-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0391-wrong,3,CORRECT,"[225, 310]",False,5,False,HAS_ERROR,3,True,number check,False
+sv0397-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0397-wrong,2,CORRECT,"[110, 174]",True,6,False,HAS_ERROR,3,True,number check,False
+sv0398-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0398-wrong,1,CORRECT,"[173, 270]",False,5,False,HAS_ERROR,4,True,number check,False
+sv0403-wrong,0,CORRECT,"[0, 115]",True,5,False,HAS_ERROR,1,True,number check,False
+sv0407-correct,,CONFIRM,,False,4,True,NO_ERROR,,False,,False
+sv0407-wrong,2,CORRECT,"[225, 310]",True,5,False,HAS_ERROR,3,True,number check,False
+sv0413-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0413-wrong,2,CORRECT,"[142, 173]",False,10,False,HAS_ERROR,4,True,4 of 5 readings,True
+sv0423-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0423-wrong,6,CORRECT,"[367, 463]",False,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0427-correct,,CLARIFY,"[208, 329]",False,4,False,NOT_SURE,3,False,,True
+sv0427-wrong,0,CORRECT,"[0, 82]",True,6,False,HAS_ERROR,1,True,number check,False
+sv0435-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0435-wrong,1,CORRECT,"[0, 82]",False,6,False,HAS_ERROR,1,True,number check,False
+sv0438-correct,,CLARIFY,"[144, 319]",False,3,False,NOT_SURE,2,False,,True
+sv0438-wrong,0,CORRECT,"[222, 345]",False,5,False,HAS_ERROR,3,True,model only,False
+sv0439-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0439-wrong,3,CORRECT,"[129, 256]",False,5,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0441-wrong,7,CORRECT,"[367, 463]",True,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0443-correct,,CORRECT,"[83, 176]",False,5,False,HAS_ERROR,2,True,4 of 5 readings,True
+sv0443-wrong,1,CORRECT,"[107, 197]",True,4,False,HAS_ERROR,2,True,number check,False
+sv0446-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0446-wrong,1,CORRECT,"[164, 305]",False,4,False,HAS_ERROR,3,True,model only,False
+sv0448-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0448-wrong,0,CORRECT,"[222, 345]",False,5,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0449-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0449-wrong,0,CORRECT,"[177, 250]",False,4,False,HAS_ERROR,2,True,4 of 5 readings,True
+sv0459-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0459-wrong,2,CLARIFY,"[177, 250]",False,4,False,NOT_SURE,2,False,,True
+sv0461-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0461-wrong,4,CORRECT,"[284, 338]",True,6,False,HAS_ERROR,5,True,tested repair or slip,False
+sv0463-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0463-wrong,0,CLARIFY,"[251, 317]",False,4,False,NOT_SURE,3,False,,True
+sv0475-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0475-wrong,1,CORRECT,"[107, 197]",True,4,False,HAS_ERROR,2,True,number check,False
+sv0480-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0480-wrong,0,CORRECT,"[251, 317]",False,4,False,HAS_ERROR,3,True,4 of 5 readings,True
+sv0483-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0483-wrong,4,CORRECT,"[284, 338]",True,6,False,HAS_ERROR,5,True,tested repair or slip,False
+sv0485-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0485-wrong,1,CORRECT,"[164, 305]",False,4,False,HAS_ERROR,3,True,model only,False
+sv0489-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0489-wrong,1,CORRECT,"[164, 305]",False,4,False,HAS_ERROR,3,True,model only,False
+sv0494-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0494-wrong,3,CORRECT,"[367, 463]",False,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0496-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0496-wrong,1,CORRECT,"[107, 197]",True,4,False,HAS_ERROR,2,True,number check,False
+sv0497-wrong,0,CLARIFY,"[251, 317]",False,4,False,NOT_SURE,3,False,,True
+sv0502-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0502-wrong,1,CORRECT,"[164, 305]",False,4,False,HAS_ERROR,3,True,model only,False
+sv0503-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0503-wrong,1,CORRECT,"[222, 345]",True,5,False,HAS_ERROR,3,True,model only,False
+sv0507-wrong,1,CORRECT,"[222, 345]",True,5,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0515-wrong,1,CORRECT,"[107, 197]",True,4,False,HAS_ERROR,2,True,number check,False
+sv0524-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0524-wrong,0,CORRECT,"[0, 64]",True,5,False,HAS_ERROR,1,True,number check,False
+sv0547-correct,,CORRECT,"[295, 344]",False,5,False,HAS_ERROR,4,True,model only,False
+sv0547-wrong,0,CORRECT,"[0, 82]",True,6,False,HAS_ERROR,1,True,number check,False
+sv0551-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0551-wrong,1,CORRECT,"[0, 64]",False,5,False,HAS_ERROR,1,True,number check,False
+sv0552-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0552-wrong,0,CORRECT,"[0, 82]",True,6,False,HAS_ERROR,1,True,number check,False
+sv0570-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0570-wrong,5,CORRECT,"[178, 270]",False,11,False,HAS_ERROR,5,True,model only,False
+sv0574-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0574-wrong,2,CORRECT,"[68, 118]",False,5,False,HAS_ERROR,2,True,number check,False
+sv0595-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0595-wrong,0,CORRECT,"[0, 58]",True,5,False,HAS_ERROR,1,True,number check,False
+sv0597-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0597-wrong,2,CORRECT,"[163, 249]",True,5,False,HAS_ERROR,3,True,model only,False
+sv0601-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0601-wrong,3,CORRECT,"[240, 285]",True,8,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0602-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0602-wrong,1,CORRECT,"[47, 99]",True,7,False,HAS_ERROR,2,True,tested repair or slip,False
+sv0611-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0611-wrong,0,CORRECT,"[0, 77]",True,4,False,HAS_ERROR,1,True,number check,False
+sv0612-correct,,CONFIRM,,False,6,False,NO_ERROR,,False,,False
+sv0612-wrong,0,CORRECT,"[153, 369]",False,3,False,HAS_ERROR,2,True,model only,False
+sv0613-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0613-wrong,1,CORRECT,"[52, 117]",True,5,False,HAS_ERROR,2,True,number check,False
+sv0624-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0624-wrong,2,CORRECT,"[119, 197]",True,5,False,HAS_ERROR,3,True,model only,False
+sv0629-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0629-wrong,1,CORRECT,"[98, 161]",False,6,False,HAS_ERROR,3,True,4 of 5 readings,True
+sv0634-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0634-wrong,1,CORRECT,"[49, 148]",False,6,False,HAS_ERROR,2,True,model only,False
+sv0635-correct,,CORRECT,"[57, 126]",False,3,False,HAS_ERROR,2,True,model only,False
+sv0635-wrong,1,CORRECT,"[111, 234]",True,4,False,HAS_ERROR,2,True,number check,False
+sv0640-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0640-wrong,2,CORRECT,"[139, 271]",False,4,False,HAS_ERROR,2,True,tested repair or slip,False
+sv0646-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0646-wrong,3,CORRECT,"[0, 40]",False,7,False,HAS_ERROR,1,True,number check,False
+sv0654-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0654-wrong,3,CORRECT,"[181, 271]",True,5,False,HAS_ERROR,4,True,number check,False
+sv0656-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0656-wrong,3,CORRECT,"[216, 297]",True,5,False,HAS_ERROR,4,True,model only,False
+sv0658-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0658-wrong,2,CORRECT,"[201, 275]",True,5,False,HAS_ERROR,3,True,number check,False
+sv0666-wrong,2,CORRECT,"[142, 173]",False,10,False,HAS_ERROR,4,True,model only,False
+sv0677-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0677-wrong,0,CORRECT,"[258, 326]",False,6,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0682-correct,,CLARIFY,"[30, 111]",False,4,False,NOT_SURE,2,False,,True
+sv0682-wrong,4,CORRECT,"[172, 264]",True,5,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0703-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0703-wrong,2,CORRECT,"[98, 146]",True,6,False,HAS_ERROR,3,True,number check,False
+sv0708-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0708-wrong,3,CORRECT,"[120, 198]",False,8,False,HAS_ERROR,3,True,model only,False
+sv0716-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0716-wrong,2,CORRECT,"[102, 211]",True,9,False,HAS_ERROR,3,True,number check,False
+sv0722-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0722-wrong,3,CORRECT,"[157, 248]",True,5,False,HAS_ERROR,4,True,number check,False
+sv0725-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0725-wrong,1,CORRECT,"[125, 225]",True,5,False,HAS_ERROR,2,True,number check,False
+sv0726-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0726-wrong,1,CORRECT,"[86, 196]",True,4,False,HAS_ERROR,2,True,number check,False
+sv0759-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0759-wrong,2,CORRECT,"[0, 121]",False,4,False,HAS_ERROR,1,True,4 of 5 readings,True
+sv0761-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0761-wrong,1,CORRECT,"[114, 187]",True,5,False,HAS_ERROR,2,True,number check,False
+sv0763-wrong,1,CLARIFY,"[43, 97]",True,6,False,NOT_SURE,2,False,,True
+sv0772-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0772-wrong,1,CORRECT,"[67, 149]",True,6,False,HAS_ERROR,2,True,model only,False
+sv0777-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0777-wrong,0,CORRECT,"[0, 100]",True,5,False,HAS_ERROR,1,True,model only,False
+sv0783-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0783-wrong,0,CORRECT,"[0, 85]",True,4,False,HAS_ERROR,1,True,number check,False
+sv0788-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0788-wrong,3,CLARIFY,"[230, 302]",True,5,False,NOT_SURE,4,False,,True
+sv0812-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0812-wrong,2,CORRECT,"[67, 111]",True,6,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0822-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0822-wrong,3,CORRECT,"[182, 249]",True,6,False,HAS_ERROR,4,True,model only,False
+sv0823-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0823-wrong,3,CORRECT,"[0, 90]",False,5,False,HAS_ERROR,1,True,number check,False
+sv0824-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0824-wrong,1,CORRECT,"[43, 119]",True,5,False,HAS_ERROR,2,True,number check,False
+sv0830-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0830-wrong,3,CORRECT,"[171, 255]",True,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0839-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0839-wrong,4,CORRECT,"[152, 189]",True,9,False,HAS_ERROR,5,True,model only,False
+sv0844-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0844-wrong,2,CORRECT,"[189, 246]",True,5,False,HAS_ERROR,3,True,model only,False
+sv0845-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0845-wrong,3,CORRECT,"[180, 238]",True,7,False,HAS_ERROR,4,True,model only,False
+sv0848-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0848-wrong,2,CORRECT,"[0, 82]",False,6,False,HAS_ERROR,1,True,model only,False
+sv0854-correct,,CONFIRM,,False,2,True,NO_ERROR,,False,,False
+sv0854-wrong,2,CORRECT,"[140, 232]",True,5,False,HAS_ERROR,3,True,number check,False
+sv0855-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0855-wrong,0,CORRECT,"[0, 66]",True,6,False,HAS_ERROR,1,True,number check,False
+sv0862-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0862-wrong,5,CORRECT,"[367, 463]",False,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0866-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0866-wrong,0,CORRECT,"[107, 197]",False,4,False,HAS_ERROR,2,True,number check,False
+sv0870-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0870-wrong,4,CORRECT,"[284, 338]",True,6,False,HAS_ERROR,5,True,tested repair or slip,False
+sv0885-wrong,8,CORRECT,"[367, 463]",False,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0900-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0900-wrong,0,CORRECT,"[0, 64]",True,5,False,HAS_ERROR,1,True,number check,False
+sv0901-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0901-wrong,6,CORRECT,"[367, 463]",False,5,False,HAS_ERROR,4,True,tested repair or slip,False
+sv0903-correct,,CONFIRM,,False,5,False,NO_ERROR,,False,,False
+sv0903-wrong,1,CORRECT,"[107, 197]",True,4,False,HAS_ERROR,2,True,number check,False
+sv0904-wrong,1,CORRECT,"[222, 345]",True,5,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0910-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0910-wrong,6,CORRECT,"[129, 256]",False,5,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0916-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0916-wrong,0,CORRECT,"[0, 64]",True,5,False,HAS_ERROR,1,True,number check,False
+sv0917-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0917-wrong,6,CORRECT,"[129, 256]",False,5,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0918-correct,,CLARIFY,"[307, 372]",False,6,False,NOT_SURE,5,False,,True
+sv0918-wrong,1,CORRECT,"[0, 82]",False,6,False,HAS_ERROR,1,True,number check,False
+sv0927-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0927-wrong,6,CORRECT,"[129, 256]",False,5,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0930-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0930-wrong,2,CORRECT,"[89, 125]",True,6,False,HAS_ERROR,3,True,tested repair or slip,False
+sv0933-correct,,CONFIRM,,False,2,False,NO_ERROR,,False,,False
+sv0933-wrong,1,CORRECT,"[66, 138]",True,5,False,HAS_ERROR,2,True,model only,False
+sv0938-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0938-wrong,1,CORRECT,"[119, 197]",False,5,False,HAS_ERROR,3,True,4 of 5 readings,True
+sv0942-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0942-wrong,0,CORRECT,"[0, 73]",True,5,False,HAS_ERROR,1,True,tested repair or slip,False
+sv0944-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0944-wrong,1,CORRECT,"[195, 326]",True,3,False,HAS_ERROR,2,True,number check,False
+sv0954-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0954-wrong,1,CORRECT,"[0, 108]",False,4,False,HAS_ERROR,1,True,model only,False
+sv0956-correct,,CLARIFY,"[0, 211]",False,4,False,NOT_SURE,1,False,,True
+sv0956-wrong,3,CORRECT,"[204, 289]",True,5,False,HAS_ERROR,4,True,4 of 5 readings,True
+sv0957-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0957-wrong,0,CORRECT,"[157, 230]",False,4,False,HAS_ERROR,2,True,number check,False
+sv0959-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0959-wrong,1,CORRECT,"[48, 107]",True,5,False,HAS_ERROR,2,True,tested repair or slip,False
+sv0960-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0960-wrong,0,CORRECT,"[0, 125]",True,5,False,HAS_ERROR,1,True,number check,False
+sv0966-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0966-wrong,2,CORRECT,"[120, 198]",True,8,False,HAS_ERROR,3,True,model only,False
+sv0979-wrong,2,CORRECT,"[269, 280]",True,8,False,HAS_ERROR,4,True,4 of 5 readings,True
+sv0980-correct,,CONFIRM,,False,4,False,NO_ERROR,,False,,False
+sv0980-wrong,1,CORRECT,"[39, 126]",True,6,False,HAS_ERROR,2,True,number check,False
+sv0994-correct,,CONFIRM,,False,3,False,NO_ERROR,,False,,False
+sv0994-wrong,2,CORRECT,"[102, 211]",True,9,False,HAS_ERROR,3,True,number check,False
+sv0996-wrong,2,CORRECT,"[142, 173]",False,10,False,HAS_ERROR,4,True,model only,False

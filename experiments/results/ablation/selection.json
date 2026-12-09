@@ -1,0 +1,15 @@
+{
+ "segmentation": "fine",
+ "dev_splits": [
+  "calibrate",
+  "pb_dev"
+ ],
+ "correct_action": {
+  "fine": 0.8416666666666667,
+  "sentences": 0.8316666666666667
+ },
+ "turns": {
+  "fine": 600,
+  "sentences": 600
+ }
+}

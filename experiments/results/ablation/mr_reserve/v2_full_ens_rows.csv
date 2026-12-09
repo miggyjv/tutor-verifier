@@ -1,0 +1,594 @@
+id,gold_first_error_0based,action,pointed_span,outcome,rewritten,fidelity_label,backing,cost_usd
+mr-0056b847-5e9a-4ba9-b47b-b6dbcaa0be0e-wrong,2,CORRECT,"[312, 334]",correct_right_step,False,,number check,0.001143
+mr-0073b946-ab65-4e7a-b106-cd5bc9153010-correct,,CONFIRM,,confirm_valid,False,,,0.000654
+mr-0085e640-d85c-47b6-8eba-6f6976b566ac-correct,,CONFIRM,,confirm_valid,False,,,0.001116
+mr-011f88a5-9cec-495f-819f-bcd8d92a5efc-wrong,3,CORRECT,"[322, 335]",correct_right_step,False,,number check,0.000831
+mr-0177791c-91bb-41c8-9800-bbe6a4968570-correct,,CONFIRM,,confirm_valid,False,,,0.000863
+mr-018f940b-8a19-46cd-aa12-57fd85370f66-correct,,CONFIRM,,confirm_valid,False,,,0.000579
+mr-01a855f6-5682-4fdf-b495-47a98162ac79-wrong,2,CORRECT,"[331, 365]",correct_right_step,False,,number check,0.000882
+mr-01ee2cc0-fc1c-444c-8a79-a59d69a1ddbd-correct,,CONFIRM,,confirm_valid,False,,,0.001187
+mr-024a6d0c-7578-46cd-a195-dd8d5d3f4de6-correct,,CONFIRM,,confirm_valid,False,,,0.000657
+mr-02f5463a-93ac-4179-b5ec-1f4056fdeaaa-wrong,3,CORRECT,"[243, 277]",correct_right_step,False,,number check,0.001085
+mr-0344f117-cc68-4779-bf1c-8b490b1a3c90-correct,,CONFIRM,,confirm_valid,False,,model only,0.001733
+mr-04906d71-52b0-4705-a6e7-80727da9d714-correct,,CONFIRM,,confirm_valid,False,,,0.000622
+mr-0574817d-5b89-4ba1-ab03-77e2d597733b-wrong,2,CORRECT,"[445, 460]",correct_right_step,False,,number check,0.001047
+mr-060e69ef-6cd5-4f0e-8618-95dfb06b0683-wrong,0,CORRECT,"[33, 66]",correct_wrong_step,False,,model only,0.001011
+mr-068cb598-eacd-4cb8-8074-8db6dfd5b7bf-correct,,CONFIRM,,confirm_valid,False,,,0.000757
+mr-06998ba7-632a-42c5-ac69-7d6195c10ea5-correct,,CONFIRM,,confirm_valid,False,,,0.001048
+mr-06b29eee-b6d5-4c65-a211-dadcaf7ae33b-wrong,4,CORRECT,"[339, 357]",correct_right_step,False,,model only,0.001594
+mr-06b45bec-84c2-4e6d-ae13-813ddb47e68b-wrong,7,CLARIFY,"[219, 265]",clarify_wrong,False,,model only,0.001938
+mr-06e2f3e9-0a6f-457e-8dfb-3bb0d96bece9-wrong,5,CORRECT,"[427, 461]",correct_right_step,False,,model only,0.00168
+mr-07a0f452-6612-4468-aa32-f0d41dec2f03-wrong,4,CLARIFY,"[351, 372]",clarify_wrong,False,,,0.0025
+mr-0848200c-e943-418b-9da0-65053e8300b6-wrong,3,CORRECT,"[96, 135]",correct_wrong_step,False,,model only,0.00137
+mr-087ad931-cb72-44a9-920d-cdbea1888de2-correct,,CONFIRM,,confirm_valid,False,,,0.000492
+mr-08ab3e3b-2711-4280-bfe8-8997f8fd0a47-correct,,CONFIRM,,confirm_valid,False,,,0.000619
+mr-0920b124-4048-4fdf-9a79-049c5897acdf-wrong,0,CLARIFY,"[54, 72]",clarify_wrong,False,,model only,0.001148
+mr-095a482d-6aeb-459d-88b0-634d9798f192-wrong,2,CORRECT,"[203, 215]",correct_right_step,False,,number check,0.00072
+mr-09aa2751-10d2-40ac-84d6-5ee4e34b0eac-wrong,0,CORRECT,"[10, 58]",correct_right_step,False,,number check,0.001027
+mr-09af36a4-22dd-479b-8de8-cd8113799cad-correct,,CONFIRM,,confirm_valid,False,,,0.00069
+mr-0a2e72ac-3dd1-4806-abd8-788e3f17067c-wrong,1,CORRECT,"[202, 224]",correct_right_step,False,,model only,0.001297
+mr-0a4ad17c-4a9b-41d3-87bd-2bc666337f74-wrong,1,CORRECT,"[191, 235]",correct_right_step,False,,number check,0.001807
+mr-0a51d19a-e69a-49e5-8d91-0e8543b776c1-wrong,2,CORRECT,"[533, 592]",correct_wrong_step,False,,number check,0.001317
+mr-0ac5121e-e40d-4ca3-86ff-2215612f02f3-correct,,CONFIRM,,confirm_valid,False,,,0.000576
+mr-0ae67d8a-1ac4-4afa-9ee9-3b6132fcccb2-correct,,CONFIRM,,confirm_valid,False,,,0.000671
+mr-0b366db4-e485-4264-8c0a-5dec93973e1b-correct,,CONFIRM,,confirm_valid,False,,,0.000472
+mr-0b491881-4568-4f0a-b351-3fbd76310385-wrong,0,CORRECT,"[61, 97]",correct_right_step,False,,number check,0.000853
+mr-0bb55e55-2c3a-4cf3-8d53-7d1be5f09d68-wrong,5,CORRECT,"[372, 389]",correct_right_step,False,,number check,0.001135
+mr-0c377bfc-3e5a-4b1a-b4b9-c58d75ad7a9f-wrong,4,CORRECT,"[317, 338]",correct_right_step,False,,number check,0.000782
+mr-0cc05b45-a1da-496b-8a6a-83ec5bc26ae3-correct,,CONFIRM,,confirm_valid,False,,,0.000479
+mr-0cd7117c-00f5-4f6d-9a04-e088c92247c6-correct,,CONFIRM,,confirm_valid,False,,,0.000707
+mr-0d0633d0-3f2a-49cd-bf1e-585194a0a7e9-wrong,1,CORRECT,"[132, 182]",correct_right_step,False,,number check,0.001532
+mr-0d4755e0-3449-4fac-9753-5ba466dec692-wrong,0,CORRECT,"[95, 147]",correct_wrong_step,False,,number check,0.00083
+mr-0ded5b5a-4e6c-4432-b1cc-471c6f647fa1-wrong,2,CORRECT,"[170, 188]",correct_right_step,False,,model only,0.001052
+mr-0e363e56-95cd-404d-be54-ab8992409b26-correct,,CONFIRM,,confirm_valid,False,,,0.00084
+mr-0f2bf6c8-e7d8-4bc6-8996-82328dfea3a0-correct,,CONFIRM,,confirm_valid,False,,,0.000607
+mr-0f7f4cb1-45af-4d66-b2cc-8b0749ffbfee-correct,,CORRECT,"[255, 284]",false_correct_valid,False,,model only,0.002032
+mr-0f85505f-b790-41f7-b596-6f9f2afbf414-correct,,CONFIRM,,confirm_valid,False,,model only,0.00143
+mr-105d920d-8d12-40be-b4c0-c4b936897703-correct,,CONFIRM,,confirm_valid,False,,,0.00066
+mr-10acca1d-350f-4b81-8c68-67fbf9843570-correct,,CONFIRM,,confirm_valid,False,,,0.000518
+mr-10cf766e-7d21-4c43-90c1-83e579d71171-correct,,CONFIRM,,confirm_valid,False,,,0.000797
+mr-10eef066-ea49-4a7b-b6e2-37203a2a283b-wrong,5,CORRECT,"[550, 568]",correct_right_step,False,,model only,0.001784
+mr-10f1cafe-3683-4688-8261-4cfc814fea78-wrong,4,CORRECT,"[427, 490]",correct_right_step,False,,number check,0.00107
+mr-10f3d7a1-15c7-4de7-93c4-effcbb1cbde6-wrong,1,CORRECT,"[482, 495]",correct_wrong_step,False,,model only,0.001639
+mr-1113cdcb-d37c-4764-8345-1b53ec85bc91-correct,,CONFIRM,,confirm_valid,False,,,0.000769
+mr-11b4f1a1-62ad-4d93-ac82-de21361ce47e-correct,,CONFIRM,,confirm_valid,False,,,0.000893
+mr-11d2d339-04c5-46ba-bc90-3450eb4190e6-correct,,CONFIRM,,confirm_valid,False,,,0.000945
+mr-12c44d39-df7a-413c-9492-83092908153a-wrong,4,CLARIFY,"[176, 179]",clarify_wrong,False,,,0.001515
+mr-13aec45d-2e92-44b8-abf3-9d7c4b85aa9c-wrong,2,CORRECT,"[336, 364]",correct_right_step,False,,number check,0.001101
+mr-13c424f9-d817-4df3-91c2-f3230d6d6c14-correct,,CONFIRM,,confirm_valid,False,,,0.000952
+mr-13e0d806-4b05-4848-8fb5-76e21d5a5f0c-wrong,0,CORRECT,"[0, 60]",correct_right_step,False,,number check,0.000989
+mr-14636a04-8a86-4c69-aacc-e71878d9ce35-correct,,CONFIRM,,confirm_valid,False,,,0.000554
+mr-1494547c-2873-45bb-a0ee-69165dc20e4c-correct,,CONFIRM,,confirm_valid,False,,,0.000773
+mr-15681669-c9c1-4bf1-b790-8b767fb2baaa-correct,,CONFIRM,,confirm_valid,False,,,0.000912
+mr-15b51e94-66be-4b14-a24d-cf7d4f338f22-correct,,CONFIRM,,confirm_valid,False,,,0.000593
+mr-160ade47-0df1-47a7-b09a-507d22f84c7d-wrong,0,CORRECT,"[59, 86]",correct_right_step,False,,number check,0.000867
+mr-163ad9c3-1531-44b3-a7d7-d6d1db6afa17-correct,,CONFIRM,,confirm_valid,False,,,0.00084
+mr-16686b41-5b13-428a-9efd-a5707ade95cb-correct,,CONFIRM,,confirm_valid,False,,,0.00051
+mr-167fc5c2-c81b-431e-964c-4770ec73626a-correct,,CONFIRM,,confirm_valid,False,,,0.000645
+mr-16a2b79b-d81f-4d05-8edc-2f67bf24f249-correct,,CONFIRM,,confirm_valid,False,,,0.000566
+mr-16e63d6b-401c-45c5-895c-559963757b7e-correct,,CONFIRM,,confirm_valid,False,,,0.000571
+mr-174b4060-d427-455d-92bf-cd237f50662f-correct,,CONFIRM,,confirm_valid,False,,,0.000572
+mr-17e615f7-0ebc-4784-b63b-ba2b3e43ae2a-correct,,CONFIRM,,confirm_valid,False,,,0.000679
+mr-1850ccd7-a588-4c7d-a33a-e9e0c7242971-correct,,CONFIRM,,confirm_valid,False,,,0.000461
+mr-18731f9f-3c2e-46d8-9ea9-dd6c39d1d3d6-correct,,CONFIRM,,confirm_valid,False,,,0.000575
+mr-1932316b-e585-464a-a464-d5aa381bf6b7-correct,,CONFIRM,,confirm_valid,False,,,0.000659
+mr-1935e7ce-342a-48b7-8559-5e04782d1217-correct,,CONFIRM,,confirm_valid,True,FAITHFUL,,0.000891
+mr-19de8878-e97e-46e3-8524-bf853eafb2a5-correct,,CONFIRM,,confirm_valid,False,,,0.000984
+mr-1a85e88f-b330-4237-bb5d-9e07ae438bdc-wrong,5,CORRECT,"[363, 394]",correct_wrong_step,False,,model only,0.001653
+mr-1b5f0478-4a79-4263-a2c2-d3a510ad0d54-correct,,CONFIRM,,confirm_valid,False,,,0.000674
+mr-1b78c211-4c79-4056-964a-af0099a6d0ee-correct,,CONFIRM,,confirm_valid,False,,,0.000767
+mr-1b8c3e6a-fcd5-4704-ad63-7a699ab00227-correct,,CONFIRM,,confirm_valid,False,,,0.000427
+mr-1ba64eb9-d1dc-42a2-8b57-e181fcd401ee-wrong,1,CORRECT,"[127, 173]",correct_right_step,False,,model only,0.00104
+mr-1c0bfa41-35e1-4a45-9d15-76ce19d6b1a7-wrong,1,CORRECT,"[190, 204]",correct_right_step,False,,number check,0.000955
+mr-1c4863ab-5c88-427c-8736-b7f548a7f7fb-wrong,5,CORRECT,"[527, 547]",correct_right_step,False,,model only,0.001726
+mr-1d978757-fedc-46c4-81b5-592b8bed615f-correct,,CONFIRM,,confirm_valid,False,,,0.000741
+mr-1dc59776-7a06-4b32-8406-3d28ab6fe19c-wrong,1,CORRECT,"[194, 206]",correct_wrong_step,False,,model only,0.001196
+mr-1e5dc585-7301-46aa-a8a0-b337c5aa042d-correct,,CONFIRM,,confirm_valid,False,,,0.000666
+mr-1e79d539-5b11-4982-9f68-6343cf6ea47c-wrong,0,CORRECT,"[31, 38]",correct_right_step,False,,model only,0.001032
+mr-1ebcd9b7-147d-47d3-8387-2dae8af89cc5-correct,,CONFIRM,,confirm_valid,False,,,0.000795
+mr-1fb73dc7-4d30-4bd1-b715-cccc47d1342f-correct,,CONFIRM,,confirm_valid,False,,model only,0.001417
+mr-2001a45f-4e5a-4148-8eea-78bea8d63cd6-correct,,CONFIRM,,confirm_valid,False,,,0.00102
+mr-202afa26-1ab2-4003-9963-d25dc3d9ab6a-correct,,CONFIRM,,confirm_valid,False,,,0.000554
+mr-207abfd9-673b-4116-b085-916ecbeb39cc-correct,,CONFIRM,,confirm_valid,False,,,0.000605
+mr-20f75815-a4c7-40cd-b7fc-bca4a8344329-wrong,2,CORRECT,"[217, 238]",correct_wrong_step,False,,model only,0.001332
+mr-2150d668-cbc2-4a0c-8f74-21a610e92e60-correct,,CONFIRM,,confirm_valid,False,,,0.00086
+mr-21846671-a559-4f94-a911-ce3bc42c92e8-correct,,CONFIRM,,confirm_valid,False,,,0.000497
+mr-2236dadb-f77a-469c-a0e3-95458a462849-correct,,CONFIRM,,confirm_valid,False,,,0.000495
+mr-22a8d99e-d455-4991-b075-424186185851-wrong,0,CORRECT,"[56, 75]",correct_right_step,False,,number check,0.001005
+mr-22ba1bac-091d-46f8-afe1-252dc70ddcdf-wrong,1,CORRECT,"[60, 79]",correct_right_step,False,,model only,0.001669
+mr-23a1b0e7-a4a3-49b8-818c-d208cb3b6707-wrong,4,CORRECT,"[352, 383]",correct_right_step,False,,number check,0.000896
+mr-240c352d-6757-4695-b714-776c28c17604-correct,,CONFIRM,,confirm_valid,False,,,0.000632
+mr-24310d25-34cd-48ef-9b55-c4e0ce5d42e6-wrong,8,CORRECT,"[479, 500]",correct_right_step,False,,number check,0.001107
+mr-26615d12-2448-4032-b31a-59468ef4b202-correct,,CONFIRM,,confirm_valid,False,,,0.000465
+mr-270e1146-aa8e-44d1-8f52-7a542affa372-correct,,CONFIRM,,confirm_valid,False,,,0.000686
+mr-2713b5c5-a553-4d4e-afe3-c0d69ac3342c-correct,,CONFIRM,,confirm_valid,False,,,0.000745
+mr-28f27c74-01e3-4613-89a2-fb716762ecda-wrong,0,CORRECT,"[78, 139]",correct_wrong_step,False,,,0.002059
+mr-28f405d3-f1d5-4e0d-a2d9-6d4e389b308f-wrong,4,CLARIFY,"[361, 452]",clarify_wrong,False,,,0.002975
+mr-292e5bbc-8160-4310-bfe9-505329d757bb-wrong,3,CORRECT,"[251, 271]",correct_right_step,False,,model only,0.002103
+mr-294febec-24c4-4c0a-bbd3-bbef62d64ea1-wrong,4,CORRECT,"[317, 336]",correct_right_step,False,,model only,0.001891
+mr-2970e997-2b96-4109-a1e9-76ef88b57479-correct,,CONFIRM,,confirm_valid,False,,,0.000798
+mr-29d49ac7-33bc-4808-9228-4c09c311e506-wrong,3,CORRECT,"[281, 304]",correct_right_step,False,,,0.001875
+mr-29e85930-bc77-4baa-8ea9-ebbbf0fa112f-correct,,CONFIRM,,confirm_valid,False,,,0.000556
+mr-2aa89fd5-5d37-4f32-8274-7a1ae69a5a6f-correct,,CONFIRM,,confirm_valid,False,,,0.000604
+mr-2aebed03-72cd-497e-a852-2704ef45b876-wrong,1,CORRECT,"[103, 127]",correct_wrong_step,False,,number check,0.000665
+mr-2af8dadf-91d7-4a6b-90d1-88e3fbe963df-correct,,CONFIRM,,confirm_valid,False,,,0.000593
+mr-2b038c65-0914-45ab-9fa0-e6e59b869705-wrong,0,CONFIRM,,false_confirm_wrong,False,,,0.001467
+mr-2ba4642c-bf23-4def-89af-d3fc13eff2ee-correct,,CONFIRM,,confirm_valid,False,,,0.000608
+mr-2bd4fb05-1e29-4037-8e8d-3978c6551d21-wrong,2,CORRECT,"[302, 306]",correct_right_step,False,,model only,0.001207
+mr-2c06bcc1-dc51-4505-a27a-791ed5e2b792-wrong,0,CORRECT,"[0, 71]",correct_right_step,False,,model only,0.00115
+mr-2cbc7dae-c513-4af9-ab59-26b9e1bcb297-wrong,1,CORRECT,"[121, 146]",correct_right_step,False,,number check,0.0008
+mr-2d5f482e-ad78-49a5-9e42-2404c7a5f3a8-correct,,CONFIRM,,confirm_valid,False,,,0.000804
+mr-2d78fefb-b76c-4488-acca-9eaffbb839da-wrong,6,CORRECT,"[394, 493]",correct_wrong_step,False,,model only,0.001474
+mr-2d87462e-06cf-41aa-8583-7fd4ba5d3c0e-correct,,CONFIRM,,confirm_valid,False,,,0.001136
+mr-2da44070-7759-427f-a325-9862d0c503d8-correct,,CONFIRM,,confirm_valid,False,,,0.000525
+mr-2f246efa-effe-422a-bf00-32b88c99e164-correct,,CONFIRM,,confirm_valid,False,,,0.000578
+mr-2f56f9c7-ea6c-489f-a4ff-92552d2ac136-correct,,CONFIRM,,confirm_valid,False,,,0.000609
+mr-30c07b99-0cf1-416a-8616-7fa436abfdf4-correct,,CONFIRM,,confirm_valid,False,,,0.000934
+mr-30ffc8c6-57e8-4384-817d-e3af72d5ba36-wrong,3,CORRECT,"[220, 262]",correct_right_step,False,,,0.002683
+mr-31a7e598-0e0b-4892-ba72-5a7b4d575f72-correct,,CONFIRM,,confirm_valid,False,,,0.001481
+mr-328906bd-02bb-46d5-821a-a54a6936ee9a-wrong,2,CORRECT,"[249, 294]",correct_wrong_step,False,,4 of 5 readings,0.001615
+mr-32b564eb-a3f0-4ddd-971a-503bd950ea44-correct,,CONFIRM,,confirm_valid,False,,,0.000708
+mr-33274e36-c5ee-4e76-ad43-dd881e292fab-wrong,3,CORRECT,"[382, 400]",correct_right_step,False,,4 of 5 readings,0.001994
+mr-33645926-414b-4cdd-8cfa-ef29e46eff56-correct,,CONFIRM,,confirm_valid,False,,,0.001033
+mr-3372541b-f9be-404b-9a44-a568ff5d286f-wrong,8,CORRECT,"[490, 513]",correct_right_step,False,,number check,0.001157
+mr-34048f21-493e-4aa9-867e-e2d3b94434c6-wrong,1,CORRECT,"[114, 140]",correct_right_step,False,,number check,0.001233
+mr-3441c585-c90a-40d1-9492-556d273e44a5-wrong,0,CORRECT,"[121, 163]",correct_right_step,False,,number check,0.000747
+mr-3578a418-47ee-445d-91be-91e6613cbb17-correct,,CONFIRM,,confirm_valid,False,,,0.000953
+mr-35a853ac-a917-4eb1-8246-8c7de976fc52-correct,,CONFIRM,,confirm_valid,False,,,0.000518
+mr-35d0dc39-4c81-49c7-8eb7-a0181899de27-wrong,0,CORRECT,"[0, 68]",correct_right_step,False,,model only,0.001105
+mr-360d96b5-868e-40fe-8f9c-b766664240a8-wrong,4,CORRECT,"[231, 277]",correct_right_step,False,,model only,0.001115
+mr-365d0171-da31-4ed6-afe9-6204e29b9ce3-correct,,CONFIRM,,confirm_valid,False,,,0.000621
+mr-36a05f14-d7d6-48a8-b82d-0d9907f91a20-wrong,1,CORRECT,"[121, 172]",correct_right_step,False,,number check,0.00093
+mr-36e26e9b-3ed5-41a8-84b5-f466a6dd7c2f-correct,,CONFIRM,,confirm_valid,False,,,0.000437
+mr-37491c37-cb3e-4906-8b74-237720188b6a-correct,,CONFIRM,,confirm_valid,False,,,0.000526
+mr-3839595f-6762-406e-b6eb-da252972b9f8-wrong,1,CORRECT,"[358, 374]",correct_right_step,False,,model only,0.001255
+mr-383c1d88-cb4c-4621-a9ed-729ae4afb7fc-correct,,CONFIRM,,confirm_valid,False,,,0.000562
+mr-3840ff61-f6a8-4dd4-8e5d-484714d6b13b-wrong,0,CORRECT,"[60, 81]",correct_right_step,False,,number check,0.00065
+mr-38cc5e69-7647-4783-8a22-cc1f8c83d560-wrong,0,CORRECT,"[50, 100]",correct_right_step,False,,number check,0.001053
+mr-39154d98-556c-47fb-9b54-7a95dd286d7b-correct,,CONFIRM,,confirm_valid,False,,,0.000765
+mr-3989462d-4d32-4661-b15d-b238be3a34f7-correct,,CONFIRM,,confirm_valid,False,,,0.000858
+mr-39cf4df3-1ac5-47e9-9e1b-074628ce4a9f-wrong,0,CORRECT,"[445, 488]",correct_wrong_step,False,,4 of 5 readings,0.002192
+mr-39deb163-fd7d-40f5-96aa-fb9e1c255189-correct,,CONFIRM,,confirm_valid,False,,,0.00054
+mr-3a2771f0-8107-42c5-a765-ab60aa322bff-correct,,CONFIRM,,confirm_valid,False,,,0.000851
+mr-3a6cd364-e659-489a-81d5-5a933716f9c7-correct,,CONFIRM,,confirm_valid,False,,,0.001061
+mr-3b1b77f9-d266-41ca-9b8f-a84ea800c528-wrong,6,CORRECT,"[634, 749]",correct_right_step,False,,model only,0.002992
+mr-3b9ec64e-3265-44e8-8235-14e1d0a09957-wrong,2,CORRECT,"[204, 221]",correct_right_step,False,,number check,0.000739
+mr-3cb3ab8b-2a6a-477b-9a88-827c75a28c3b-wrong,6,CORRECT,"[443, 513]",correct_right_step,False,,,0.001937
+mr-3cd1371c-1b27-4896-ba52-b130017464fa-correct,,CONFIRM,,confirm_valid,False,,,0.000706
+mr-3d3b5256-ea7d-4f86-bae5-39a7fc1b30cd-wrong,1,CORRECT,"[76, 94]",correct_right_step,False,,number check,0.001156
+mr-3d57fd11-0ab3-45ce-a562-0a871e9cc42a-wrong,2,CORRECT,"[331, 337]",correct_right_step,False,,number check,0.000867
+mr-3ddb4fe4-2c4f-4f03-afe4-fb7e0b95faf9-correct,,CONFIRM,,confirm_valid,False,,,0.000712
+mr-3df0083b-2900-483f-8f71-98dddd4fa834-correct,,CONFIRM,,confirm_valid,False,,,0.00048
+mr-3df915cf-41ad-469d-a84f-c2f9a887c992-wrong,2,CORRECT,"[222, 224]",correct_right_step,False,,number check,0.001001
+mr-3e209bd8-1f02-4d76-a2dd-2fbcf570d947-wrong,6,CORRECT,"[534, 537]",correct_right_step,False,,number check,0.001932
+mr-3e70f080-49c7-46ca-90e3-2b272979b105-wrong,8,CORRECT,"[405, 456]",correct_wrong_step,False,,,0.00284
+mr-3f3b593b-53e1-4808-afef-9453ba4eb6ab-correct,,CONFIRM,,confirm_valid,False,,,0.000635
+mr-3fa50964-5f8f-4cdd-bb71-7a4c10ce56c6-correct,,CONFIRM,,confirm_valid,False,,,0.000594
+mr-4019a75f-c578-4661-a066-f63b3f64b64e-correct,,CONFIRM,,confirm_valid,False,,,0.000589
+mr-40903c71-788d-4522-aae5-ce4f3dd5e774-wrong,3,CORRECT,"[341, 393]",correct_right_step,False,,number check,0.001135
+mr-40a0a0ce-fe68-4910-9420-c317e104ec72-wrong,4,CORRECT,"[436, 440]",correct_right_step,False,,number check,0.001145
+mr-416a9e5c-8f55-4306-b28b-fb88961d76fb-wrong,0,CORRECT,"[125, 144]",correct_right_step,False,,number check,0.000778
+mr-417c3139-0c2a-42d0-869e-319360ed88d9-correct,,CONFIRM,,confirm_valid,False,,,0.00056
+mr-41fc2493-650f-4078-a299-d96feb4196ae-correct,,CONFIRM,,confirm_valid,False,,,0.000883
+mr-42270c4c-5f7b-4053-9825-160f1987b477-correct,,CONFIRM,,confirm_valid,False,,,0.000621
+mr-42465cd3-446b-44b3-af55-30a64c137294-correct,,CONFIRM,,confirm_valid,False,,,0.000837
+mr-431d7062-e8bd-4014-b2ff-26b277e13f10-wrong,0,CORRECT,"[70, 106]",correct_right_step,False,,model only,0.001236
+mr-436f5635-3d09-45c9-ae5a-81bb5abf5072-wrong,7,CORRECT,"[420, 519]",correct_right_step,False,,model only,0.001575
+mr-43a13978-1520-447f-b53f-75081817ddd9-wrong,3,CORRECT,"[491, 531]",correct_wrong_step,False,,model only,0.001393
+mr-4472ba39-67fb-44ec-bb7c-c87d3bf7881d-wrong,0,CORRECT,"[37, 55]",correct_right_step,False,,number check,0.000962
+mr-447f2a91-019d-4121-847d-59b1cde961d3-correct,,CONFIRM,,confirm_valid,False,,,0.001009
+mr-45621d9b-ad0b-45cd-9833-846d77259a3e-wrong,4,CORRECT,"[304, 318]",correct_right_step,False,,number check,0.000985
+mr-45806f28-bc12-4f76-80ac-a291624c493f-wrong,1,CORRECT,"[53, 91]",correct_right_step,False,,model only,0.001064
+mr-4595f45e-576a-4971-bf3d-d2b4ede487ac-wrong,0,CORRECT,"[82, 114]",correct_right_step,False,,model only,0.00138
+mr-467458bb-52ad-40d9-b8d9-835b1716dbba-correct,,CONFIRM,,confirm_valid,False,,,0.000775
+mr-467f2ee4-7956-45cb-a75f-e3abbd7bdd9b-correct,,CONFIRM,,confirm_valid,False,,,0.000464
+mr-4722f1ac-aa9e-4270-a8f6-a3d6effc9b53-correct,,CONFIRM,,confirm_valid,False,,,0.000892
+mr-4772fb11-e910-4b8b-8b5d-088b9b55d23e-wrong,4,CONFIRM,,false_confirm_wrong,False,,,0.002074
+mr-4781d537-5e63-461e-bbcd-ae0366591dac-wrong,4,CORRECT,"[94, 137]",correct_wrong_step,False,,,0.00282
+mr-47b5c763-8562-4761-988c-864c1f7c1766-correct,,CONFIRM,,confirm_valid,False,,,0.000534
+mr-47ed896d-08fe-4598-a99b-632d0da4170e-wrong,0,CORRECT,"[66, 114]",correct_right_step,False,,number check,0.000647
+mr-48189923-48c6-4e54-af1d-22aade639774-wrong,1,CORRECT,"[111, 137]",correct_right_step,False,,number check,0.000793
+mr-49d31fb3-405a-49d8-bd3a-20a2eaa89f56-wrong,0,CORRECT,"[107, 139]",correct_right_step,False,,number check,0.000967
+mr-4a04dfcf-2ea2-4f98-950b-3a9ee8f5e21d-wrong,1,CORRECT,"[160, 194]",correct_right_step,False,,number check,0.000701
+mr-4a677a41-6901-49e2-9021-7fa1d2ce75db-correct,,CONFIRM,,confirm_valid,False,,,0.000718
+mr-4aa17386-86dc-4047-8378-64816f2958f4-wrong,0,CORRECT,"[236, 318]",correct_wrong_step,False,,,0.002652
+mr-4adcd9fc-cf92-4de4-8d1b-8185c7e20cce-correct,,CONFIRM,,confirm_valid,False,,,0.000674
+mr-4c9b856f-74d4-41f1-9987-a5f6a746e010-correct,,CONFIRM,,confirm_valid,False,,,0.000447
+mr-4cfcac6e-240a-4d77-acc3-f6ae84e49940-correct,,CONFIRM,,confirm_valid,False,,,0.000548
+mr-4d14c06f-0b94-4992-8c14-fa371db21097-correct,,CONFIRM,,confirm_valid,False,,,0.000534
+mr-4ef2a813-5b73-48f3-a954-df10545c7d5c-correct,,CONFIRM,,confirm_valid,False,,,0.000592
+mr-4f3529de-76a2-4fd8-b21f-a6225efca0e7-wrong,4,CORRECT,"[88, 107]",correct_wrong_step,False,,model only,0.001683
+mr-503f789c-5dd8-435a-b070-e5782dc37568-correct,,CONFIRM,,confirm_valid,False,,,0.000644
+mr-506c1c55-075c-4b88-8f87-945bb5116689-correct,,CONFIRM,,confirm_valid,False,,,0.00065
+mr-510d0916-db64-45a4-8f90-7aa5bf0ec962-wrong,3,CORRECT,"[695, 739]",correct_right_step,False,,number check,0.001007
+mr-520c990a-64ff-4e6f-b128-2ff27f7a3da2-correct,,CONFIRM,,confirm_valid,False,,,0.001831
+mr-52a9247e-a92d-48a5-abb7-f5e1389c73f5-correct,,CONFIRM,,confirm_valid,False,,,0.000553
+mr-52af4d17-5c1f-44ac-a6e1-e016c5fd2165-wrong,1,CONFIRM,,false_confirm_wrong,False,,,0.001466
+mr-52f717f0-5326-4137-bbf1-90e1d37f7fd1-wrong,3,CORRECT,"[301, 339]",correct_right_step,False,,number check,0.001563
+mr-53677054-1ca1-4b49-b7c9-2db3291dabac-correct,,CONFIRM,,confirm_valid,False,,,0.000811
+mr-53eb373e-008f-4c8b-8eb5-d4bad9c3c264-correct,,CONFIRM,,confirm_valid,False,,,0.000759
+mr-54e526cb-aa97-4c24-8500-6459411fc97f-wrong,5,CORRECT,"[132, 162]",correct_wrong_step,False,,model only,0.001629
+mr-55244aac-ac1f-4bd1-95fa-9fad744883dc-wrong,2,CORRECT,"[211, 227]",correct_right_step,False,,number check,0.000875
+mr-55f53829-c6ba-4364-9ece-8fb6a389037e-correct,,CONFIRM,,confirm_valid,False,,,0.000564
+mr-562cf6e4-0bbd-4353-8294-ef31a443ffa9-wrong,3,CORRECT,"[193, 254]",correct_right_step,False,,,0.00218
+mr-56b99ab1-66fd-47c3-998b-b29923aa9f72-correct,,CONFIRM,,confirm_valid,False,,,0.000394
+mr-5728ad17-e05a-4e16-9d92-e9eb4b5ed251-correct,,CONFIRM,,confirm_valid,False,,,0.000552
+mr-576678ca-fdf3-49b2-a4d9-3f4315339e69-correct,,CONFIRM,,confirm_valid,False,,,0.000486
+mr-590b42be-822d-4144-9d61-8614153022ba-correct,,CONFIRM,,confirm_valid,False,,,0.00065
+mr-5945ed36-a816-482b-8f32-35fb3ea8b4ea-wrong,2,CORRECT,"[175, 215]",correct_wrong_step,False,,model only,0.001466
+mr-59fd3daf-2fb8-4ba2-bad7-2ae3925a453e-correct,,CONFIRM,,confirm_valid,False,,,0.000473
+mr-5a474945-a39b-4750-b3c7-38dcaf88b9df-wrong,6,CORRECT,"[412, 466]",correct_right_step,False,,model only,0.001284
+mr-5a7f0b62-90b0-48b5-883f-6ef3a5d10e67-correct,,CONFIRM,,confirm_valid,False,,,0.000829
+mr-5b0ac928-df1c-4dad-b4c5-07b4892a77f8-correct,,CONFIRM,,confirm_valid,False,,,0.000864
+mr-5bbe2e20-05f3-4045-931a-b59a6af19f7f-wrong,0,CORRECT,"[45, 83]",correct_right_step,False,,number check,0.000797
+mr-5be9aede-2868-4ff3-b283-d5b965f8b6da-wrong,4,CORRECT,"[468, 471]",correct_wrong_step,False,,model only,0.002293
+mr-5c0b8efa-f95d-4d26-b928-91a3d514f20a-correct,,CONFIRM,,confirm_valid,False,,,0.000922
+mr-5cbfe4e1-67b0-4fab-9fbe-ec5008bd5673-wrong,3,CORRECT,"[200, 217]",correct_right_step,False,,number check,0.001287
+mr-5cf84c0a-746a-4b6f-b1ea-0bafaf680771-correct,,CONFIRM,,confirm_valid,False,,,0.000679
+mr-5e0a2378-b786-4dc6-840f-ba0a79b7d9d5-wrong,1,CORRECT,"[116, 150]",correct_right_step,False,,number check,0.000995
+mr-5efc8b52-bc18-49e9-992b-fd30f209b9cd-wrong,2,CORRECT,"[132, 142]",correct_right_step,False,,model only,0.001552
+mr-5f187737-e288-43c6-985a-e0dcd35baac8-wrong,3,CORRECT,"[331, 360]",correct_right_step,False,,model only,0.001321
+mr-5f267ce7-08dc-41a2-a610-e8fdaa70451d-correct,,CONFIRM,,confirm_valid,False,,,0.000561
+mr-5f36b829-5ae0-47af-8dfe-f14457783ddc-correct,,CONFIRM,,confirm_valid,False,,,0.000785
+mr-5f3d3dcb-b826-4e5a-b449-4d2277914673-correct,,CONFIRM,,confirm_valid,False,,,0.000634
+mr-5f415772-58b5-46c6-8b1a-886a2d7f761b-wrong,1,CORRECT,"[115, 124]",correct_right_step,False,,number check,0.000741
+mr-5fcc5f73-c064-4a3e-a1fd-c697d784c959-correct,,CONFIRM,,confirm_valid,False,,,0.000821
+mr-5fd4a4fd-f346-4f11-a1f9-10570174a228-correct,,CONFIRM,,confirm_valid,False,,,0.000765
+mr-6000dd45-9b87-4aa1-8be3-0ee9343c15b9-correct,,CONFIRM,,confirm_valid,False,,,0.001338
+mr-60ccd5ce-b304-4359-b47b-55553500eff4-wrong,4,CONFIRM,,false_confirm_wrong,False,,,0.000994
+mr-617c465e-1816-49be-b79a-1f5198dbc81b-correct,,CONFIRM,,confirm_valid,False,,,0.000535
+mr-626c6aeb-b233-4079-916d-d0e3a678e83c-wrong,0,CORRECT,"[122, 145]",correct_right_step,False,,number check,0.000535
+mr-62a0446b-5a4c-4076-a863-8b98400c9396-wrong,0,CORRECT,"[33, 68]",correct_right_step,False,,model only,0.001515
+mr-63b44d0f-062a-41fb-bb9a-a26dffd3ac5b-correct,,CONFIRM,,confirm_valid,False,,,0.000906
+mr-63d2e249-28c7-486d-9ccc-c71afd80e2be-wrong,5,CORRECT,"[406, 459]",correct_right_step,False,,number check,0.000967
+mr-642f6338-2348-4e5a-88a4-53924f8f2ced-wrong,1,CORRECT,"[69, 79]",correct_right_step,False,,number check,0.000703
+mr-6439b446-a290-4367-b9b4-9e3d91ce3870-wrong,1,CORRECT,"[0, 110]",correct_wrong_step,False,,number check,0.001397
+mr-656bca08-3f2f-4b74-8bbb-039f21b79aa2-correct,,CONFIRM,,confirm_valid,True,FAITHFUL,,0.001346
+mr-65969ec2-c50c-4d63-a3f9-1305ccdc38a6-wrong,2,CORRECT,"[195, 204]",correct_right_step,False,,model only,0.002021
+mr-65a352b9-89c2-43e1-9284-724cae67946c-wrong,1,CORRECT,"[93, 135]",correct_right_step,False,,number check,0.000987
+mr-65b877ad-a2f2-47c3-a1bb-df836819fddf-wrong,2,CORRECT,"[348, 415]",correct_right_step,False,,model only,0.001244
+mr-6603579a-d47e-4ff2-aede-f46935a9f863-wrong,3,CORRECT,"[164, 182]",correct_right_step,False,,model only,0.00134
+mr-6768f927-633a-433b-891b-8c2812f221d1-wrong,0,CORRECT,"[13, 72]",correct_right_step,False,,number check,0.000614
+mr-684387d3-d35c-44df-929f-c4c9ffdda68a-wrong,2,CORRECT,"[253, 302]",correct_wrong_step,False,,number check,0.000977
+mr-6881126a-1116-4f4e-84d6-c567c5e509ec-wrong,4,CORRECT,"[324, 356]",correct_right_step,False,,model only,0.001444
+mr-6902ddc0-38b0-4fc9-94ad-c3448dd0c12f-correct,,CONFIRM,,confirm_valid,False,,,0.000679
+mr-6a6ea73b-8a47-48aa-b2a8-cac07b2d0d21-correct,,CONFIRM,,confirm_valid,False,,,0.000899
+mr-6b097b92-0e97-4f56-9566-09acea8b6aee-correct,,CONFIRM,,confirm_valid,False,,,0.000819
+mr-6bc5b494-a201-4437-b0ec-ad5bafef2e7f-wrong,3,CORRECT,"[475, 488]",correct_right_step,False,,number check,0.000831
+mr-6cdca236-1ea6-4f36-a5fd-e880c5f548ff-wrong,3,CORRECT,"[592, 609]",correct_right_step,False,,number check,0.001274
+mr-6d0728b4-5ffb-4a83-b54f-6efe836f4a4f-wrong,6,CORRECT,"[362, 377]",correct_wrong_step,False,,model only,0.00166
+mr-6d08e553-d7cd-49c1-ae4e-5bd067498b64-correct,,CONFIRM,,confirm_valid,False,,,0.000824
+mr-6d456940-7a8d-4a61-8ec0-c9f57942a1de-correct,,CONFIRM,,confirm_valid,False,,,0.000841
+mr-6de9ec50-f3e3-4882-94d9-3e0f1610c2ea-wrong,3,CORRECT,"[207, 233]",correct_right_step,False,,number check,0.000647
+mr-6e301123-f557-405a-be28-bb00bab4dc2b-correct,,CONFIRM,,confirm_valid,False,,,0.000773
+mr-6e36bbbe-afc3-443e-b82a-753b7574d65e-correct,,CONFIRM,,confirm_valid,False,,,0.000824
+mr-6ff0fe17-cecb-4726-ac63-4a4bdffa2931-wrong,1,CORRECT,"[152, 175]",correct_right_step,False,,number check,0.001102
+mr-700bc1e8-0664-4419-b138-8e052e73ab0e-correct,,CONFIRM,,confirm_valid,False,,,0.000673
+mr-70281b4a-fc63-443e-b0c3-22e7c4e74043-correct,,CONFIRM,,confirm_valid,False,,model only,0.001902
+mr-7043f150-cc97-40ad-8d48-dc5843d317c7-wrong,4,CORRECT,"[133, 160]",correct_wrong_step,False,,number check,0.000817
+mr-7064794c-c536-414d-852b-27736c49eeda-correct,,CONFIRM,,confirm_valid,False,,,0.000591
+mr-70d1c08e-52f5-4d5e-b0f5-eac19f4ff58a-correct,,CONFIRM,,confirm_valid,False,,,0.000697
+mr-70e9c90c-85fb-46ed-b85b-fd6647025d24-wrong,1,CORRECT,"[160, 179]",correct_right_step,False,,number check,0.000677
+mr-713a9d6d-6b56-4744-8508-a761245a2d47-wrong,2,CORRECT,"[262, 328]",correct_right_step,False,,model only,0.001116
+mr-715859a3-156b-4bfb-89ce-46b44558378b-correct,,CONFIRM,,confirm_valid,False,,,0.000853
+mr-71727866-040f-4fa4-bc3a-bc6645e8a747-correct,,CONFIRM,,confirm_valid,False,,,0.0006
+mr-72b0bf87-2923-4c67-a996-5673f10c2d64-correct,,CONFIRM,,confirm_valid,False,,,0.00051
+mr-72c34fa5-29d1-4d67-9042-43e4dcfb6154-correct,,CONFIRM,,confirm_valid,False,,,0.000504
+mr-732593f5-2e00-47ce-999b-bc28bc27785c-correct,,CONFIRM,,confirm_valid,False,,,0.000551
+mr-735b4e7b-8d2c-45b6-becb-03ec27a41c5f-wrong,1,CORRECT,"[30, 123]",correct_right_step,False,,model only,0.001048
+mr-73a1427a-10b5-4d74-a0c3-9eca1007d6a1-wrong,3,CORRECT,"[275, 326]",correct_wrong_step,False,,model only,0.001228
+mr-7409e7f9-4dd8-4615-9ba9-4178d772ea5a-correct,,CONFIRM,,confirm_valid,False,,,0.000547
+mr-74360801-e0bc-4ac3-bb8f-8a8ed3cd3eb1-wrong,3,CORRECT,"[368, 422]",correct_right_step,False,,model only,0.001394
+mr-747affc4-88ca-450d-ad63-3312c59fb204-wrong,2,CORRECT,"[163, 179]",correct_right_step,False,,number check,0.000827
+mr-74e434c4-fdf3-4abd-ad47-748645f5a302-wrong,2,CORRECT,"[55, 99]",correct_wrong_step,False,,model only,0.001265
+mr-7707bff5-84e7-4abd-920e-2b805934b578-wrong,2,CORRECT,"[241, 257]",correct_right_step,False,,number check,0.000657
+mr-7708d6e2-f998-4fec-8a98-81e22427a50f-correct,,CONFIRM,,confirm_valid,False,,,0.000439
+mr-778e9fd9-f134-4fe6-9d00-f121a839ac03-wrong,5,CORRECT,"[337, 347]",correct_right_step,False,,model only,0.001409
+mr-7829c54c-e5dd-4d37-b3f5-7536b33ae6c2-correct,,CONFIRM,,confirm_valid,False,,,0.000441
+mr-785392e8-6398-40aa-b240-8f69985dcb6e-wrong,1,CORRECT,"[152, 202]",correct_right_step,False,,number check,0.000965
+mr-788a50a9-9f82-4001-b123-181d04671bbd-correct,,CONFIRM,,confirm_valid,False,,,0.000636
+mr-78af0e86-5d8c-45cc-bf4f-a357b14fcb96-correct,,CONFIRM,,confirm_valid,False,,,0.000663
+mr-79012331-7752-4320-9337-82442799a950-wrong,3,CORRECT,"[239, 282]",correct_right_step,False,,model only,0.001873
+mr-7952c94f-9d34-4932-b6fe-31cb43babd83-wrong,4,CORRECT,"[254, 273]",correct_wrong_step,False,,number check,0.001004
+mr-796c2341-b45f-49c0-b972-86893ee7d23e-wrong,0,CORRECT,"[76, 108]",correct_right_step,False,,model only,0.001233
+mr-79992753-69d1-44d1-8546-3bae7d12338d-correct,,CONFIRM,,confirm_valid,False,,,0.000503
+mr-7a14ceb1-3c32-4260-9904-b82ea77876c3-correct,,CONFIRM,,confirm_valid,False,,,0.000702
+mr-7ae6eb14-a02e-43a9-83b0-e0bcd1fcc69a-wrong,3,CORRECT,"[290, 349]",correct_right_step,False,,model only,0.001303
+mr-7b3dfcb6-3aee-48b0-8015-a366e415c151-wrong,3,CORRECT,"[325, 348]",correct_right_step,False,,number check,0.000776
+mr-7c7797af-b1e1-40ab-a7b3-f6c608771313-correct,,CONFIRM,,confirm_valid,False,,,0.0006
+mr-7c7be3be-a4ef-4299-bc63-55f7c135b207-correct,,CONFIRM,,confirm_valid,False,,model only,0.001387
+mr-7d535771-e3d4-4a01-9a16-7d6fab5cd0b2-correct,,CONFIRM,,confirm_valid,False,,,0.000492
+mr-7d94e848-a35d-4d6a-9381-0b12b3ca020d-correct,,CONFIRM,,confirm_valid,False,,,0.000755
+mr-7da561a9-a45a-4ddd-89b0-18770c3c76f3-correct,,CONFIRM,,confirm_valid,False,,,0.000483
+mr-7dd9aa3e-f026-46ce-b44b-f85539239c1d-correct,,CONFIRM,,confirm_valid,False,,,0.001251
+mr-7dec0189-b9f1-4a74-8456-3632ed795986-correct,,CONFIRM,,confirm_valid,False,,,0.000427
+mr-7e3ba824-fb5c-4910-9f8c-138ac5621f53-wrong,7,CORRECT,"[387, 478]",correct_right_step,False,,number check,0.001153
+mr-7ede2f53-6464-42c9-85e8-fb8b0610713f-correct,,CONFIRM,,confirm_valid,False,,,0.000658
+mr-7f25a0fc-949a-4e5b-97cd-235cd9123abd-correct,,CONFIRM,,confirm_valid,False,,,0.000927
+mr-7f4f4677-7530-4dad-a763-eb97fcbb4843-correct,,CONFIRM,,confirm_valid,False,,,0.000607
+mr-801e5351-f2f6-44d1-b3fe-066c0cddeaef-wrong,4,CORRECT,"[313, 477]",correct_right_step,False,,number check,0.001233
+mr-803dc21c-5f03-45ce-989c-8497b994153f-wrong,0,CORRECT,"[154, 186]",correct_wrong_step,False,,model only,0.001251
+mr-80566eb8-e84d-49d1-9d33-4ab12807de1a-wrong,1,CORRECT,"[66, 95]",correct_wrong_step,False,,model only,0.000963
+mr-805c1980-c0b5-4fda-bf00-ba482ded0c86-wrong,3,CORRECT,"[260, 285]",correct_right_step,False,,number check,0.000878
+mr-8063dbd4-8ddc-468b-a18c-3c977ed166e6-correct,,CONFIRM,,confirm_valid,False,,,0.000943
+mr-806f1afa-524f-444a-a010-f15961c062dc-wrong,2,CORRECT,"[313, 338]",correct_wrong_step,False,,model only,0.001262
+mr-812de1d1-4846-4f0d-8b9f-4373a0dc8bcb-wrong,3,CORRECT,"[481, 527]",correct_wrong_step,False,,model only,0.001384
+mr-8165f48a-85f7-4e33-9f00-7bc785b1ec3a-correct,,CONFIRM,,confirm_valid,False,,,0.000462
+mr-816c098f-ccb2-4ca7-896b-51f4c4c654db-correct,,CONFIRM,,confirm_valid,False,,,0.000694
+mr-81cbe08e-6733-4ecf-8544-5683a8720eae-correct,,CONFIRM,,confirm_valid,False,,,0.000515
+mr-82692507-2864-4de2-9acc-03b517ee351a-correct,,CONFIRM,,confirm_valid,False,,,0.000557
+mr-8357e233-2521-4b25-9851-7b007d6c4321-correct,,CONFIRM,,confirm_valid,False,,,0.000516
+mr-8365ef8f-8ade-4dd3-a2ad-5c22a3f6de70-wrong,4,CORRECT,"[402, 439]",correct_wrong_step,False,,model only,0.001411
+mr-84c4622b-c3be-4a19-b212-2dd7ffc33152-correct,,CONFIRM,,confirm_valid,False,,,0.000389
+mr-8645026a-25e9-4af1-8a93-025556079049-correct,,CONFIRM,,confirm_valid,False,,,0.001266
+mr-8687bcab-afba-4395-8e8f-fbfaadf19aab-wrong,4,CORRECT,"[348, 536]",correct_right_step,False,,,0.002199
+mr-868cc809-30ae-469a-a37a-3c3dcd73ac23-wrong,0,CORRECT,"[46, 59]",correct_right_step,False,,model only,0.001134
+mr-8830cc45-f136-43f1-8bed-46c5f9667c33-wrong,1,CORRECT,"[90, 138]",correct_right_step,False,,4 of 5 readings,0.001811
+mr-889b9e76-c5f1-4be6-8740-5311f218a22c-wrong,4,CORRECT,"[380, 418]",correct_wrong_step,False,,model only,0.001548
+mr-88ade0a7-6a93-460a-8114-6c5986863be8-correct,,CONFIRM,,confirm_valid,False,,,0.00057
+mr-893fac38-641f-410e-9a0d-498a2ed57d31-wrong,1,CORRECT,"[284, 318]",correct_right_step,False,,model only,0.001205
+mr-897cd6c3-2d89-40ef-b78c-224f7212439d-wrong,1,CORRECT,"[266, 286]",correct_right_step,False,,number check,0.001744
+mr-89958f3d-04c7-49b4-8595-0b68ad8f2037-wrong,0,CORRECT,"[100, 135]",correct_right_step,False,,number check,0.00124
+mr-89d1aee1-c76d-453f-a143-b4e0b8a33613-correct,,CONFIRM,,confirm_valid,False,,,0.000586
+mr-89e56299-36b7-429f-a11a-8c9a09694994-correct,,CONFIRM,,confirm_valid,False,,,0.000567
+mr-89ecbe48-2e2e-4fdb-89a1-6f384ab472b8-correct,,CONFIRM,,confirm_valid,False,,,0.000931
+mr-8a04c3e1-aa7b-4910-a200-492f0c48bcc6-correct,,CONFIRM,,confirm_valid,False,,,0.000879
+mr-8a48fcf0-5a09-4442-a851-be7f2a7c856e-wrong,1,CORRECT,"[137, 154]",correct_right_step,False,,model only,0.001314
+mr-8aeedee8-c63e-4e44-9e40-7f96b46f964e-wrong,4,CORRECT,"[210, 290]",correct_right_step,False,,number check,0.000987
+mr-8b06fcaa-4f77-4d51-9340-32d12fb8eae3-correct,,CONFIRM,,confirm_valid,False,,,0.000812
+mr-8bf2e71c-645a-4778-9a27-affbedad8cd9-wrong,1,CORRECT,"[140, 172]",correct_right_step,False,,model only,0.001519
+mr-8c2506ed-84e6-4916-8f0c-c32a98613d00-correct,,CONFIRM,,confirm_valid,False,,,0.000849
+mr-8c4416e1-c05a-4213-b9d5-e882a07e25ee-correct,,CONFIRM,,confirm_valid,False,,,0.000537
+mr-8ca402a9-ece4-4361-9fe4-219c1a0102a4-correct,,CONFIRM,,confirm_valid,False,,,0.000717
+mr-8d55115d-db79-4a41-b00d-1cee518ee420-correct,,CONFIRM,,confirm_valid,False,,,0.000584
+mr-8d856776-b6f1-43ca-91ce-bf94aefda0aa-correct,,CONFIRM,,confirm_valid,False,,,0.000409
+mr-8eb87f9c-a87f-480d-9535-9595eb768e52-wrong,0,CORRECT,"[78, 114]",correct_right_step,False,,number check,0.000832
+mr-8fdc6e60-0225-4767-9ab0-6dc31f22b89c-wrong,2,CORRECT,"[449, 464]",correct_wrong_step,False,,number check,0.000766
+mr-906504f1-b345-4a1b-b88e-2aa4c63d2a21-wrong,2,CORRECT,"[192, 201]",correct_right_step,False,,model only,0.001123
+mr-908b5a1e-a1f5-4c1b-b8a8-18f4307e3bc5-wrong,3,CORRECT,"[248, 273]",correct_right_step,False,,model only,0.001247
+mr-90e356be-af1c-4597-bf9c-2d069268f113-wrong,5,CORRECT,"[462, 631]",correct_wrong_step,False,,model only,0.002742
+mr-9179a198-e161-4450-b236-ff409dec3e14-wrong,2,CORRECT,"[271, 281]",correct_right_step,False,,number check,0.000909
+mr-92329e86-a75b-47c9-a147-411ab65882f5-wrong,3,CORRECT,"[342, 366]",correct_right_step,False,,number check,0.001144
+mr-9316b4e9-041c-4dc7-ab1e-abf9e99e51f0-correct,,CONFIRM,,confirm_valid,False,,,0.000661
+mr-9371e080-cb9c-456f-8b35-583a6279c9f8-correct,,CONFIRM,,confirm_valid,False,,,0.000685
+mr-94f21b5f-bf2d-4a61-a590-759adc1d57d4-wrong,0,CORRECT,"[41, 66]",correct_right_step,False,,model only,0.001045
+mr-94f92626-3189-4344-b74f-e186fc875207-wrong,0,CORRECT,"[44, 65]",correct_right_step,False,,model only,0.00104
+mr-9574db84-7f8a-4860-a8ae-b1b5cb768c5e-wrong,2,CORRECT,"[144, 295]",correct_right_step,False,,,0.001998
+mr-9652d563-7f9b-41ff-967c-50ac62ee18dc-correct,,CONFIRM,,confirm_valid,False,,,0.000694
+mr-966b550b-3713-4282-bea8-e533e8d3a599-correct,,CONFIRM,,confirm_valid,False,,,0.000668
+mr-9753f452-b188-4ef8-b9b5-2f45656b1f5a-wrong,5,CORRECT,"[325, 340]",correct_right_step,False,,model only,0.002122
+mr-9806efd3-8b8c-462c-b704-e93e921c22d0-wrong,7,CORRECT,"[193, 231]",correct_wrong_step,False,,number check,0.00148
+mr-98e20814-b4e6-49b7-a35f-00962e8cf3f3-wrong,3,CORRECT,"[331, 363]",correct_right_step,False,,number check,0.000719
+mr-98f1c9d3-3a36-4bc3-9208-4cee21d3e290-wrong,1,CORRECT,"[110, 136]",correct_right_step,False,,number check,0.000917
+mr-999b3e56-c934-4398-9634-589994d6a173-wrong,3,CORRECT,"[332, 345]",correct_right_step,False,,model only,0.001362
+mr-9a2710b1-186f-4beb-87b2-d324d8d83140-wrong,3,CORRECT,"[220, 237]",correct_right_step,True,FAITHFUL,number check,0.00228
+mr-9b9f1476-04ec-4609-919b-27647bdc7381-wrong,3,CORRECT,"[326, 353]",correct_wrong_step,False,,model only,0.001434
+mr-9c11c34e-6a46-4ce1-819f-3e93c15bfdbc-wrong,1,CORRECT,"[516, 557]",correct_wrong_step,False,,same stage,0.001793
+mr-9c259f2b-492d-4447-bbfb-9a26896b4823-wrong,3,CORRECT,"[227, 286]",correct_right_step,False,,model only,0.001324
+mr-9d2ddbc8-027b-4e80-942d-a7d0cb0f1f6a-correct,,CONFIRM,,confirm_valid,False,,number check,0.000585
+mr-9d49b00f-c9b2-4f28-bf40-17324df8345e-correct,,CONFIRM,,confirm_valid,True,FAITHFUL,,0.001035
+mr-9df30b10-dcea-41dd-9838-e45f4548c3d7-correct,,CONFIRM,,confirm_valid,False,,,0.000592
+mr-9e08ea84-9627-43b1-ae59-4a416e7d2c11-wrong,3,CORRECT,"[370, 404]",correct_right_step,False,,model only,0.001503
+mr-9e0a9b22-21a1-40cd-a849-c967bead14fd-wrong,0,CORRECT,"[70, 85]",correct_right_step,False,,number check,0.000736
+mr-9e74ba3a-d2c4-4ad6-812a-0ff32f7024e6-wrong,2,CORRECT,"[230, 250]",correct_right_step,False,,number check,0.000856
+mr-9f4ef1cd-a779-42ce-8927-6e267d6daa7a-correct,,CONFIRM,,confirm_valid,False,,,0.000496
+mr-9f55544b-d818-40ab-9c07-ae1826b5653b-correct,,CONFIRM,,confirm_valid,False,,,0.000686
+mr-a022e98a-acb9-4fb9-8e9e-e3cfadb18cfd-wrong,3,CLARIFY,"[42, 98]",clarify_wrong,False,,,0.001915
+mr-a0d3dc9a-b5d5-4c0e-b107-2d571b369c01-wrong,2,CORRECT,"[246, 326]",correct_right_step,False,,model only,0.002265
+mr-a12362fc-9289-4ac0-80b9-d2be3f014b46-correct,,CONFIRM,,confirm_valid,False,,,0.000806
+mr-a13e8582-188a-4f8d-9a56-e43cdf30b4d0-correct,,CONFIRM,,confirm_valid,False,,,0.00092
+mr-a15d22ed-91de-46eb-ac47-18c1ae911b4d-wrong,2,CORRECT,"[105, 121]",correct_wrong_step,False,,number check,0.001143
+mr-a15e514c-3135-4f37-afcc-2a587784f377-wrong,0,CORRECT,"[67, 87]",correct_right_step,False,,number check,0.000847
+mr-a27cceb3-0892-48a4-be5f-a49814691637-wrong,0,CORRECT,"[67, 100]",correct_right_step,False,,model only,0.001503
+mr-a3111b54-cee5-4b8a-b00b-903d317b6b93-wrong,0,CORRECT,"[56, 87]",correct_right_step,False,,number check,0.000747
+mr-a331ca92-06a4-48bc-a97a-5849c1b2a906-wrong,1,CORRECT,"[59, 136]",correct_right_step,False,,number check,0.000785
+mr-a33ecc88-eb60-4118-bddb-286b5e08b421-correct,,CONFIRM,,confirm_valid,False,,,0.000774
+mr-a46b12c1-1ea7-4ad8-b10a-272a7bb7cc69-wrong,0,CORRECT,"[61, 79]",correct_right_step,False,,number check,0.000589
+mr-a4917412-bce0-40f3-a786-6dddfe05909e-wrong,0,CORRECT,"[50, 122]",correct_right_step,False,,number check,0.000838
+mr-a56f5d84-c45f-4f60-b906-2588ce63aa7e-wrong,1,CORRECT,"[182, 200]",correct_right_step,False,,model only,0.002384
+mr-a613b326-4012-444e-beca-673188f8d1fa-wrong,2,CORRECT,"[181, 198]",correct_right_step,False,,number check,0.000902
+mr-a6b85e31-5fe3-435e-b58d-be3a3d65531b-wrong,3,CORRECT,"[138, 188]",correct_right_step,False,,model only,0.001128
+mr-a6cbaaf5-0b15-4174-a1a9-54ec38d004c2-wrong,0,CORRECT,"[124, 146]",correct_right_step,False,,number check,0.001504
+mr-a7325a1c-e51b-4662-9bc8-aebbe3d54082-wrong,0,CORRECT,"[209, 288]",correct_wrong_step,False,,,0.002167
+mr-a762fb61-8633-4db2-a6f1-ed4106c4bfb4-correct,,CONFIRM,,confirm_valid,False,,,0.000558
+mr-a76d0d73-ea69-4f04-9c5c-5172c357b878-wrong,5,CORRECT,"[440, 492]",correct_right_step,False,,model only,0.001915
+mr-a7c38f32-6e7a-47d7-8652-e576aaf329c6-wrong,2,CORRECT,"[275, 287]",correct_right_step,False,,number check,0.000891
+mr-a8157e23-5920-4406-be0b-e18765b26b51-wrong,2,CORRECT,"[192, 206]",correct_right_step,False,,number check,0.000752
+mr-a8ee5473-e0a6-47ea-a212-0b1eb8477a57-wrong,5,CORRECT,"[386, 406]",correct_right_step,False,,model only,0.001519
+mr-a980bfc5-85f3-4f67-9ea3-e9d27b96d126-wrong,3,CORRECT,"[190, 281]",correct_right_step,False,,,0.001966
+mr-aa1f5f4e-d7bb-4b45-9353-78917dfc9832-wrong,3,CORRECT,"[460, 499]",correct_wrong_step,False,,number check,0.001721
+mr-ab2a143e-4c47-484c-8952-4a7b130099d7-wrong,5,CORRECT,"[515, 535]",correct_right_step,False,,number check,0.001018
+mr-ab47bb9d-844b-43f6-9149-9fc879adcdb3-wrong,3,CORRECT,"[317, 371]",correct_right_step,False,,,0.001931
+mr-acc70c93-8d8f-4d7a-acea-267622be6f7a-correct,,CONFIRM,,confirm_valid,False,,,0.000698
+mr-acee1ee5-d0f3-4360-bb33-c641e8ea61e4-wrong,2,CORRECT,"[162, 206]",correct_right_step,False,,number check,0.000766
+mr-acf11417-8124-49ff-8565-e1dea2181ad4-wrong,3,CORRECT,"[404, 419]",correct_right_step,False,,number check,0.000903
+mr-ad24d1c0-6b1c-4ec6-89bf-6ef92da3f6bc-wrong,4,CORRECT,"[383, 482]",correct_right_step,False,,number check,0.000999
+mr-ad639b82-84fb-4c06-8033-9cd23556e07d-wrong,5,CORRECT,"[321, 349]",correct_right_step,False,,model only,0.00146
+mr-ad87c8e2-9774-4fa9-837f-cd44dd42783e-wrong,0,CORRECT,"[58, 107]",correct_right_step,False,,number check,0.000972
+mr-ad9dc85d-e105-4fca-aeb7-92d52f929731-wrong,3,CORRECT,"[119, 155]",correct_wrong_step,False,,number check,0.00093
+mr-add51dd0-fdad-4334-9924-1dfb8beeb3d2-correct,,CONFIRM,,confirm_valid,False,,,0.000807
+mr-ae0403f0-4fa6-4d62-88d0-5ec9d6bef144-correct,,CONFIRM,,confirm_valid,False,,,0.000546
+mr-af7dd565-8cdd-4d58-a90e-4213cdb9d15c-wrong,0,CORRECT,"[40, 87]",correct_right_step,False,,number check,0.000887
+mr-afe7c3ad-7ace-408f-bb58-1421569b41cb-wrong,3,CORRECT,"[266, 287]",correct_right_step,False,,number check,0.000861
+mr-b0c6e237-e5f5-4fc1-b19b-b79ac8326e8e-wrong,0,CORRECT,"[0, 73]",correct_right_step,False,,model only,0.001481
+mr-b12f4eb9-e987-4cb6-9fbf-c98dc9a3424c-correct,,CONFIRM,,confirm_valid,False,,,0.000908
+mr-b1abc77a-fcde-4d8e-baa7-8f03eaf796b5-wrong,0,CORRECT,"[66, 109]",correct_right_step,False,,number check,0.000825
+mr-b22990ee-13d0-46eb-9e1c-d48e0a172a63-wrong,4,CORRECT,"[240, 247]",correct_right_step,False,,number check,0.001644
+mr-b2741d7c-7795-45ad-90a8-6ba9b6671076-wrong,3,CORRECT,"[296, 330]",correct_right_step,False,,model only,0.001209
+mr-b2923f4a-cd88-4d26-bf73-f7c021f99f14-correct,,CONFIRM,,confirm_valid,False,,,0.000933
+mr-b2d5d149-524e-4fd3-be39-d6dff622e31e-wrong,6,CORRECT,"[431, 509]",correct_right_step,False,,model only,0.001423
+mr-b3c13566-fa98-48f9-94b6-6b8a30424581-wrong,7,CORRECT,"[502, 581]",correct_right_step,False,,number check,0.001363
+mr-b43cf061-6edf-48d8-88c3-92e481e260ca-correct,,CONFIRM,,confirm_valid,False,,,0.000876
+mr-b485351a-2e01-4480-84cb-c9c70a60defe-correct,,CONFIRM,,confirm_valid,False,,,0.0009
+mr-b4a5a8e4-505b-4d65-825e-71fce9570a31-correct,,CONFIRM,,confirm_valid,False,,,0.000834
+mr-b4d5b023-4afc-4e6f-9b1b-d7769c42b602-wrong,2,CORRECT,"[270, 301]",correct_right_step,False,,number check,0.000747
+mr-b4f70ea8-3dd1-4651-8aea-5911cd040bd7-correct,,CONFIRM,,confirm_valid,False,,,0.000693
+mr-b52b6751-02f4-49ad-8ce8-3033df650471-correct,,CONFIRM,,confirm_valid,False,,,0.000659
+mr-b5d56d42-8ec7-4c25-b90e-e3e4d7d9d102-wrong,3,CORRECT,"[206, 232]",correct_right_step,False,,number check,0.000773
+mr-b6233703-eff5-407d-b15e-68a0d93d5da0-wrong,0,CORRECT,"[111, 151]",correct_right_step,False,,number check,0.00077
+mr-b67a42d4-0590-4472-a1e1-2284cc430994-wrong,0,CORRECT,"[45, 83]",correct_right_step,False,,number check,0.000482
+mr-b79041c4-7c98-431d-a96c-3d2755433cda-correct,,CONFIRM,,confirm_valid,False,,,0.000693
+mr-b7aea03b-0079-40d7-abd3-130c359d5ca9-wrong,0,CORRECT,"[474, 507]",correct_wrong_step,False,,model only,0.001984
+mr-b81d6c22-0278-4032-a11c-e7de8e541791-wrong,3,CORRECT,"[280, 341]",correct_right_step,False,,model only,0.001495
+mr-b91c9ea6-5342-4c79-8031-80dce03d456d-wrong,1,CORRECT,"[125, 175]",correct_right_step,False,,number check,0.001224
+mr-b9c9db43-921a-4191-b825-7ee939b39d98-wrong,3,CORRECT,"[130, 201]",correct_right_step,False,,number check,0.000955
+mr-b9d6ad5d-056c-4893-8fba-7d2bb5e1ab40-correct,,CONFIRM,,confirm_valid,False,,,0.000625
+mr-ba131e06-dc04-4da9-9def-6e4b7adf6677-wrong,4,CORRECT,"[172, 202]",correct_wrong_step,False,,model only,0.001179
+mr-ba30a255-e9c7-4dcd-bc97-160fc45c7a05-wrong,4,CORRECT,"[314, 331]",correct_right_step,False,,number check,0.000852
+mr-ba3ce992-76fc-4f8f-a6ae-e294fcf39304-correct,,CONFIRM,,confirm_valid,True,FAITHFUL,,0.001025
+mr-bac61803-c458-494b-af46-deaf55fb56da-correct,,CONFIRM,,confirm_valid,False,,,0.000987
+mr-baecdff8-e9ae-4833-ace3-7e9776751217-correct,,CONFIRM,,confirm_valid,False,,,0.000624
+mr-bafc1b6e-5a84-4e54-8235-8f127e214f33-correct,,CONFIRM,,confirm_valid,False,,,0.000759
+mr-bb587c94-1de1-4b18-ab1b-df078326f1ef-wrong,4,CORRECT,"[404, 428]",correct_right_step,False,,number check,0.001104
+mr-bc166220-a1be-4fe7-b7a0-616c523ba695-wrong,0,CORRECT,"[43, 76]",correct_right_step,False,,model only,0.001027
+mr-bcb790d7-59c0-4cee-ba1b-221ed3ef4c08-wrong,0,CORRECT,"[307, 334]",correct_wrong_step,False,,number check,0.001314
+mr-bd18eef2-dd90-438e-b645-01f65056937d-correct,,CONFIRM,,confirm_valid,False,,,0.000622
+mr-bd29bebd-0d3a-4700-90be-23c0c4c4e96c-wrong,0,CORRECT,"[116, 135]",correct_right_step,False,,number check,0.001023
+mr-bf9e0bc4-1e9d-489b-832c-182030bcc457-correct,,CONFIRM,,confirm_valid,False,,,0.000474
+mr-bfeec5a4-4805-4b0a-8710-a9e04644bec6-wrong,2,CORRECT,"[294, 313]",correct_wrong_step,False,,number check,0.000976
+mr-c0f95828-1ac7-4b18-a114-d1e858a987c4-correct,,CONFIRM,,confirm_valid,False,,,0.000604
+mr-c1cbe746-e672-4c2b-b73a-1838091720be-wrong,4,CORRECT,"[275, 329]",correct_right_step,False,,number check,0.000984
+mr-c2384f51-0540-4584-8e70-1938def6f3df-correct,,CONFIRM,,confirm_valid,False,,,0.000618
+mr-c2957b5d-6f0d-447a-8ff6-f4c11ff01bf1-correct,,CONFIRM,,confirm_valid,False,,,0.001568
+mr-c2faaf4d-ace0-4d84-9ef2-d611ecab293e-correct,,CONFIRM,,confirm_valid,False,,,0.000741
+mr-c308cb45-c67f-4db1-baa2-7cef10675aa6-correct,,CONFIRM,,confirm_valid,False,,,0.000652
+mr-c3d12772-cfa2-47ee-be7b-a8c0ec6b3d8b-wrong,4,CORRECT,"[436, 448]",correct_right_step,False,,number check,0.000736
+mr-c4607831-4156-4bf9-a23d-7c80ef78d0dc-correct,,CONFIRM,,confirm_valid,False,,,0.000739
+mr-c4a4e685-d3d9-4821-8f00-7258b7cadd76-correct,,CONFIRM,,confirm_valid,False,,,0.000896
+mr-c666c805-e3c8-42ec-9d49-36d8b2b75a9e-correct,,CONFIRM,,confirm_valid,False,,,0.001013
+mr-c67ed4b6-6173-4b75-8b34-1e7f39d7e7e0-wrong,2,CORRECT,"[316, 338]",correct_right_step,False,,number check,0.000745
+mr-c6b8499f-d3ab-4769-bd41-92b650591832-correct,,CORRECT,"[188, 199]",false_correct_valid,False,,model only,0.001201
+mr-c6e66f04-b5bb-4ad1-a034-d91b16368262-wrong,2,CORRECT,"[188, 211]",correct_right_step,False,,model only,0.000868
+mr-c7ee793e-b462-45f1-84b5-894697c6eeb5-correct,,CONFIRM,,confirm_valid,False,,,0.000733
+mr-c808dbe9-d4f6-4b20-8de4-6bdcef2d0f7b-wrong,1,CORRECT,"[247, 331]",correct_right_step,False,,model only,0.00157
+mr-c81c8cdb-fae6-4b6c-bcdd-03b33cbd908c-correct,,CONFIRM,,confirm_valid,False,,,0.00089
+mr-c86e6d44-9db1-410d-972d-b4948962b9db-wrong,2,CORRECT,"[100, 149]",correct_right_step,False,,model only,0.001476
+mr-c933a1c9-581d-46bf-842e-4ab9fb3ce18c-wrong,1,CORRECT,"[243, 301]",correct_wrong_step,False,,number check,0.000946
+mr-c94e83d9-3cfe-4aa6-8851-0f82a0e95fb1-wrong,6,CORRECT,"[374, 408]",correct_right_step,False,,number check,0.001149
+mr-cab38c7e-6b0d-4044-8a6c-b184b8154e4c-correct,,CONFIRM,,confirm_valid,False,,,0.000856
+mr-cb0d4525-d720-4707-9b58-96e7adc415b2-correct,,CONFIRM,,confirm_valid,False,,,0.00083
+mr-cb448504-14ce-4873-9882-9ec9571876ae-correct,,CONFIRM,,confirm_valid,False,,,0.000486
+mr-cc46d827-75dd-468b-82be-52dc83d1213e-correct,,CONFIRM,,confirm_valid,False,,,0.000546
+mr-cc7ce97b-24f6-4551-908f-c61ebe317581-correct,,CORRECT,"[577, 669]",false_correct_valid,False,,model only,0.002147
+mr-cce963e9-c9b9-4d7a-99d3-43ecc7c628b0-correct,,CONFIRM,,confirm_valid,False,,,0.000629
+mr-cd442e2d-1a92-487e-b7a1-b0cc5853e8f6-wrong,4,CORRECT,"[214, 261]",correct_right_step,False,,model only,0.001383
+mr-cd6c9b67-30ae-44f7-9a72-19f57d338107-correct,,CONFIRM,,confirm_valid,False,,,0.000908
+mr-ce433154-f701-4465-b738-1eaafa3c7224-correct,,CONFIRM,,confirm_valid,False,,,0.000767
+mr-cfa45d64-9ae6-4af8-b12d-9e64bfbf3de2-correct,,CONFIRM,,confirm_valid,False,,,0.000532
+mr-d06b2503-701b-40dd-b19e-bd030a93359e-correct,,CONFIRM,,confirm_valid,False,,,0.000856
+mr-d0c1cf85-8fa3-4b10-882e-88fd97d57bae-correct,,CONFIRM,,confirm_valid,False,,,0.000888
+mr-d1cea8ad-2dc4-4ad8-8bfe-810140f59b09-correct,,CONFIRM,,confirm_valid,False,,,0.000443
+mr-d2221437-455e-43a6-9476-43ddf2607705-correct,,CONFIRM,,confirm_valid,False,,,0.000449
+mr-d23e9f54-a5e3-4da4-b96b-345667a5d4c8-wrong,1,CORRECT,"[148, 174]",correct_right_step,False,,number check,0.00081
+mr-d2813aa9-ee3c-4947-9e87-0b1570b1439d-wrong,7,CORRECT,"[409, 445]",correct_right_step,False,,model only,0.001718
+mr-d35c94ff-20b7-4399-a479-0b7632376d2a-correct,,CONFIRM,,confirm_valid,False,,,0.000495
+mr-d3a52cdd-0937-4d09-83f8-b61aacc45340-correct,,CONFIRM,,confirm_valid,False,,,0.000881
+mr-d3e13545-392b-4e9c-addf-e6b603c8d62b-wrong,2,CORRECT,"[610, 626]",correct_right_step,False,,number check,0.001161
+mr-d3ec7674-9cfd-4d46-9169-ad80a9e66712-correct,,CONFIRM,,confirm_valid,False,,,0.000751
+mr-d47f2ab4-744a-4df8-a9ea-3cc911005baf-correct,,CONFIRM,,confirm_valid,False,,,0.000866
+mr-d4c22e47-1a67-4f90-9a95-08defda667ad-wrong,6,CORRECT,"[388, 470]",correct_wrong_step,False,,number check,0.001093
+mr-d584d4c6-cd3e-4cac-8994-5edee1fd1c21-correct,,CONFIRM,,confirm_valid,False,,,0.000412
+mr-d6075f89-1442-4715-bb7e-ab6b54ee9d25-correct,,CONFIRM,,confirm_valid,False,,,0.000562
+mr-d64bf52a-f0ef-44d6-b5de-9417b422bcc7-correct,,CONFIRM,,confirm_valid,False,,,0.000715
+mr-d7b52d1d-e54b-423c-8d32-3671130896a0-correct,,CONFIRM,,confirm_valid,False,,,0.000592
+mr-d84b83a0-b720-4b67-b21c-9cb2d80b0e61-wrong,2,CORRECT,"[277, 326]",correct_right_step,False,,model only,0.001429
+mr-d88bea19-75f7-43aa-9577-d0c740994a7d-correct,,CONFIRM,,confirm_valid,False,,,0.000556
+mr-d946840f-c683-48fb-ae25-3a5c491695be-correct,,CONFIRM,,confirm_valid,False,,,0.000592
+mr-d94c13be-5b90-4fa6-ae08-fcd0c0464326-wrong,3,CORRECT,"[228, 249]",correct_right_step,False,,number check,0.000671
+mr-da2571f9-68db-4faf-8905-7e3049e8e3df-wrong,1,CLARIFY,"[98, 131]",clarify_wrong,False,,,0.002068
+mr-da53a94c-5efa-452d-8400-b2f6d515585e-wrong,3,CORRECT,"[295, 412]",correct_right_step,False,,number check,0.000935
+mr-db5578f3-5018-46d5-91c8-ae99658dbdc4-correct,,CONFIRM,,confirm_valid,False,,,0.000798
+mr-dbd33861-badf-44f9-93cd-975f0a6a71f9-wrong,10,CORRECT,"[641, 649]",correct_wrong_step,False,,model only,0.002225
+mr-dcd9e357-4e6a-47df-9658-7df3ac4f22b7-wrong,3,CORRECT,"[194, 210]",correct_right_step,False,,number check,0.000585
+mr-dcfb6237-c73d-4945-ae62-4e5987fd34ad-wrong,1,CORRECT,"[461, 501]",correct_wrong_step,False,,model only,0.001584
+mr-dd259336-2f4e-4a36-aede-7f3e93600bb4-wrong,3,CORRECT,"[367, 386]",correct_right_step,False,,number check,0.001
+mr-dd611d6c-64b6-432c-b6e0-a4f1c69412f3-wrong,2,CORRECT,"[177, 188]",correct_right_step,False,,number check,0.001238
+mr-dd66ee10-f1d0-4a28-b036-a59c5c41315d-correct,,CONFIRM,,confirm_valid,False,,,0.000505
+mr-ddfa073f-4049-466a-966e-88eb857badaa-wrong,3,CORRECT,"[143, 158]",correct_right_step,False,,number check,0.000582
+mr-de31f645-012b-464e-b199-fe957695c90e-wrong,1,CORRECT,"[148, 160]",correct_right_step,False,,number check,0.000711
+mr-dfbe87e6-30e7-4975-a66c-b9f2ca5231aa-correct,,CONFIRM,,confirm_valid,False,,,0.00051
+mr-e03c0463-7898-46a5-a5c6-35c935170fb6-wrong,0,CORRECT,"[45, 70]",correct_right_step,False,,number check,0.000813
+mr-e0ea474c-4feb-4198-8daf-0e8dc7e06d70-correct,,CONFIRM,,confirm_valid,False,,,0.000666
+mr-e129c9d7-6164-41eb-8bc7-4866a9e7a9df-correct,,CONFIRM,,confirm_valid,False,,,0.000826
+mr-e1699c83-1194-458b-bbff-b89f06d9820b-wrong,6,CORRECT,"[399, 417]",correct_right_step,False,,model only,0.001434
+mr-e1a4eb98-5330-401d-820a-e386063e94f7-wrong,5,CORRECT,"[526, 540]",correct_right_step,False,,model only,0.001462
+mr-e1b68ca5-ffce-4f19-9f92-c09e738941c6-correct,,CONFIRM,,confirm_valid,False,,,0.000569
+mr-e1c3ba93-7ec0-4dac-a8ac-2b174a0dd6f7-correct,,CONFIRM,,confirm_valid,False,,,0.001228
+mr-e2b8136e-ecf0-4f7a-a5fc-ae353aaa8ac6-correct,,CONFIRM,,confirm_valid,False,,,0.000936
+mr-e2e5b550-724d-4c3b-9d60-4f3c6487ecf5-correct,,CONFIRM,,confirm_valid,False,,,0.000642
+mr-e3993ba3-bb25-4513-a562-48fa1ae8b821-correct,,CORRECT,"[112, 122]",false_correct_valid,False,,model only,0.001378
+mr-e3ef895b-d2ca-4609-8bd0-80577b285c6f-wrong,1,CORRECT,"[245, 345]",correct_wrong_step,False,,model only,0.001916
+mr-e4005ed8-71c1-4556-b531-a8ca303d144c-correct,,CONFIRM,,confirm_valid,False,,,0.000889
+mr-e4138c47-4424-4c2d-87da-84c3c00f3eef-wrong,0,CORRECT,"[50, 65]",correct_right_step,False,,number check,0.000608
+mr-e4407f99-a1c5-4f4e-b99c-e3e18d955e4f-correct,,CONFIRM,,confirm_valid,False,,,0.000746
+mr-e5f9fb69-fd0d-4d06-9542-bce3bd379994-wrong,5,CORRECT,"[250, 278]",correct_wrong_step,False,,number check,0.001276
+mr-e66bcbda-b2ee-45e7-baaa-2894a60bba9e-correct,,CONFIRM,,confirm_valid,False,,,0.000768
+mr-e71c595b-b62f-4a2d-b2d9-75f5ee40b69c-correct,,CONFIRM,,confirm_valid,False,,,0.00083
+mr-e78c3811-a38e-4457-b800-674325a78325-correct,,CONFIRM,,confirm_valid,False,,,0.000462
+mr-e78dbdc7-b432-43a9-b467-2574bb3ec252-wrong,2,CORRECT,"[209, 244]",correct_right_step,False,,number check,0.000589
+mr-e7ee513b-7407-4ee5-b048-385b1bb4354e-correct,,CONFIRM,,confirm_valid,False,,,0.000545
+mr-e86680fb-14a4-401a-a543-9417be2279de-correct,,CONFIRM,,confirm_valid,False,,,0.000615
+mr-e867b25e-922b-452d-8c64-90911e3574ed-wrong,1,CORRECT,"[287, 291]",correct_wrong_step,False,,number check,0.001151
+mr-e88dbd08-305f-47df-819b-dd8064b2aaf2-correct,,CONFIRM,,confirm_valid,False,,,0.000698
+mr-e9335ac6-cf78-4264-a293-4e887553dae7-correct,,CONFIRM,,confirm_valid,False,,,0.000569
+mr-e9e17025-82be-4acc-aadf-1a793301e8e3-correct,,CONFIRM,,confirm_valid,False,,,0.000658
+mr-e9fe693b-898f-4d81-bf64-c1e748e08cde-wrong,0,CORRECT,"[68, 84]",correct_right_step,False,,number check,0.000914
+mr-ea624fb2-d15a-4bb6-9002-603e539f33f6-correct,,CONFIRM,,confirm_valid,False,,,0.00061
+mr-ebcce3d6-e1bc-4da1-9a83-ab7f0119513b-correct,,CONFIRM,,confirm_valid,False,,,0.000779
+mr-ec24c63f-f9f6-462a-be62-a201471883d0-wrong,4,CORRECT,"[347, 368]",correct_right_step,False,,number check,0.00102
+mr-ec9c95fd-ed52-4a95-a130-15d5fc400a13-correct,,CONFIRM,,confirm_valid,False,,,0.000621
+mr-ecadb0f5-b04e-4851-af0f-8e1110ca982a-wrong,2,CORRECT,"[140, 153]",correct_right_step,False,,number check,0.000748
+mr-ecbc45ae-3730-4cdd-afa3-c91ce778c84b-correct,,CONFIRM,,confirm_valid,False,,,0.000635
+mr-ecee81bf-c331-42e6-a62a-5b83369cd34b-correct,,CONFIRM,,confirm_valid,False,,,0.000573
+mr-ed429244-8c23-4f36-a354-9569fd1fc1a3-correct,,CONFIRM,,confirm_valid,False,,,0.000536
+mr-ee7b00b2-686d-4790-8d6b-2f212e55c398-correct,,CONFIRM,,confirm_valid,False,,,0.000437
+mr-eeb8e7fa-f54d-4baa-aeef-126bf98b67c5-wrong,1,CORRECT,"[629, 647]",correct_wrong_step,False,,model only,0.001613
+mr-ef342e3d-f9b4-4d50-9c32-ebb4d4abc5dd-wrong,0,CORRECT,"[140, 152]",correct_right_step,False,,model only,0.001441
+mr-ef6e6c7d-79df-4e91-bc64-53ce63321ad3-wrong,0,CORRECT,"[23, 69]",correct_right_step,False,,4 of 5 readings,0.001541
+mr-f00f7fd5-33ab-4cc1-bb5d-8e68341f4f1b-wrong,2,CORRECT,"[79, 126]",correct_right_step,False,,number check,0.000834
+mr-f02121a0-a5ac-445b-9e4e-b3521579956b-wrong,3,CORRECT,"[245, 293]",correct_right_step,False,,model only,0.001094
+mr-f046b217-19a0-4bf1-b576-5fff0d4f4eae-wrong,0,CORRECT,"[73, 108]",correct_right_step,False,,number check,0.000812
+mr-f05c8253-701d-4117-a0a7-a4f5410bdd44-correct,,CONFIRM,,confirm_valid,False,,,0.000575
+mr-f0aaf0de-56bd-4a0d-babb-420c11d91c4d-correct,,CONFIRM,,confirm_valid,False,,,0.000563
+mr-f0b5037d-5b60-46bf-8cb8-277b9e3077f6-correct,,CONFIRM,,confirm_valid,False,,,0.001057
+mr-f0bfe6e1-d260-4a6c-a40d-1401b6edec0f-wrong,4,CORRECT,"[86, 150]",correct_wrong_step,False,,model only,0.001073
+mr-f1298abe-ca50-4be6-9c9e-e1ab7367ca41-wrong,2,CORRECT,"[33, 79]",correct_wrong_step,False,,number check,0.001318
+mr-f28181b0-99cc-4071-963c-2e7ef0df02b2-correct,,CONFIRM,,confirm_valid,False,,,0.000832
+mr-f35ce8df-3ad2-43d8-9d52-e6f8971b60d2-correct,,CONFIRM,,confirm_valid,False,,,0.000679
+mr-f42c2747-dbb5-4127-ba3f-7700c001624c-correct,,CONFIRM,,confirm_valid,False,,,0.000572
+mr-f43a7b0d-ba27-4ee0-8f24-c2ac5da18074-correct,,CONFIRM,,confirm_valid,False,,,0.000626
+mr-f4cda566-48f2-45b5-a6a9-8b632f769bd9-wrong,1,CORRECT,"[167, 194]",correct_right_step,False,,number check,0.000635
+mr-f5009362-9718-44d8-a952-b7ffe3a7f840-wrong,3,CORRECT,"[308, 362]",correct_right_step,False,,number check,0.00084
+mr-f593ca2c-5cfe-426e-b822-1591e396630b-wrong,2,CORRECT,"[133, 170]",correct_right_step,False,,model only,0.001833
+mr-f5b12f8e-5c37-46cd-aed6-abcdb960e0ab-correct,,CONFIRM,,confirm_valid,False,,,0.000929
+mr-f60dd8bf-f856-46d0-a961-bc10e595a164-wrong,3,CORRECT,"[261, 283]",correct_right_step,False,,number check,0.000845
+mr-f61dc078-e6be-475a-bde7-0157f284b4ab-wrong,2,CORRECT,"[368, 387]",correct_right_step,False,,model only,0.001315
+mr-f68f66fa-b7a7-4a45-ae9f-d5c2cffefb19-correct,,CORRECT,"[132, 183]",false_correct_valid,False,,model only,0.001113
+mr-f6e548c2-878e-46e0-9d69-5bce4410beb7-wrong,2,CORRECT,"[264, 284]",correct_right_step,False,,model only,0.001496
+mr-f6f82eb5-8d3b-44a1-bd34-ae9afeba9afd-wrong,0,CORRECT,"[116, 131]",correct_right_step,False,,number check,0.001374
+mr-f7161c0a-2ba6-4755-b116-c3946e6608f3-correct,,CONFIRM,,confirm_valid,False,,,0.000558
+mr-f7326250-fe22-4d9c-a852-edd4958aad66-wrong,4,CORRECT,"[262, 339]",correct_right_step,False,,number check,0.001142
+mr-f7f12bfd-51de-4560-b760-055e6ac74776-correct,,CONFIRM,,confirm_valid,False,,,0.00075
+mr-f821fa69-b13e-4108-ad78-6d9ffd06b497-wrong,1,CORRECT,"[431, 465]",correct_wrong_step,False,,number check,0.000938
+mr-f845263d-13b0-49d9-8463-7362d1438dea-correct,,CONFIRM,,confirm_valid,False,,,0.000458
+mr-f87db33f-1708-4602-ad65-721861607a62-correct,,CONFIRM,,confirm_valid,False,,,0.000512
+mr-f886c5a4-bf42-42a6-9dc5-f7d7b5a2f602-wrong,2,CORRECT,"[79, 119]",correct_right_step,False,,model only,0.00132
+mr-f9925b18-5a84-48bd-940f-351347db9be8-correct,,CONFIRM,,confirm_valid,False,,,0.000846
+mr-f9cb4218-c43a-4687-b206-174ab39d0872-correct,,CONFIRM,,confirm_valid,False,,,0.000597
+mr-f9e7ada6-7d7f-4fe9-9435-7e3c9184aa41-correct,,CONFIRM,,confirm_valid,False,,,0.00076
+mr-fa21c268-be6b-49f9-aeac-7c42f0c08857-correct,,CONFIRM,,confirm_valid,False,,,0.000575
+mr-fa57d5bc-5a44-439d-8099-647648784718-correct,,CONFIRM,,confirm_valid,False,,,0.000656
+mr-fa6ee25f-4597-4bb3-9c09-72b77d6db90c-correct,,CONFIRM,,confirm_valid,False,,,0.000806
+mr-fa74b20a-4cde-4a42-a7d9-ba44f5b354b4-correct,,CONFIRM,,confirm_valid,False,,,0.000825
+mr-fabf0cc4-9c05-42ae-9a99-001ede4911a5-correct,,CONFIRM,,confirm_valid,False,,,0.000911
+mr-fca99eb5-3d83-4b8f-9266-bbe271f26588-correct,,CONFIRM,,confirm_valid,False,,,0.000614
+mr-fcba35f8-caec-449a-a163-b6cb11fff23f-correct,,CONFIRM,,confirm_valid,False,,,0.000551
+mr-fd6164b8-45cc-4838-bdbb-a900ba164d4e-wrong,5,CORRECT,"[382, 447]",correct_wrong_step,False,,model only,0.001357
+mr-fd7ca875-9fa9-4a90-be09-7c421c4e110d-wrong,5,CONFIRM,,false_confirm_wrong,False,,model only,0.002012
+mr-fdc1a9d0-3517-489f-8997-af687d40ac51-wrong,2,CORRECT,"[227, 243]",correct_right_step,False,,model only,0.00166
+mr-fded3c7f-c791-42f5-b255-04dca8d582a0-correct,,CONFIRM,,confirm_valid,False,,,0.001207
+mr-fe2bc280-90c5-45d8-91f3-ab5eecd89295-wrong,1,CORRECT,"[163, 185]",correct_right_step,False,,model only,0.001658
+mr-febe48c7-62e8-4686-ad85-6adf72567224-wrong,2,CORRECT,"[390, 489]",correct_right_step,False,,number check,0.00104
+mr-fef1fb25-40f9-47b1-bfae-38df53740057-wrong,2,CORRECT,"[232, 250]",correct_right_step,False,,model only,0.001148
+mr-fef41a2d-6d7e-4b52-9f5a-676e2c50997e-wrong,6,CORRECT,"[465, 471]",correct_right_step,False,,model only,0.001855
+mr-ff6d5246-8383-455e-ae1c-e220d78c4c9e-correct,,CONFIRM,,confirm_valid,False,,,0.000609

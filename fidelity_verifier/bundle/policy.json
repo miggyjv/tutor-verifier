@@ -1,0 +1,75 @@
+{
+  "version": "fidelity-v4",
+  "evidence": "deterministic + judge",
+  "groups": [
+    "deterministic",
+    "judge"
+  ],
+  "combiner": "logistic, sign-constrained",
+  "features": [
+    "max_number_lost",
+    "max_number_invented",
+    "max_operation_swapped",
+    "max_n_numbers_lost",
+    "max_n_numbers_invented",
+    "max_numbers_added_from_context",
+    "max_negation_changed",
+    "max_scope_words_changed",
+    "max_deletion_only",
+    "max_deleted_tokens",
+    "max_inserted_tokens",
+    "max_inserted_content_words",
+    "max_length_ratio",
+    "max_token_similarity",
+    "min_length_ratio",
+    "min_token_similarity",
+    "n_changed",
+    "max_diff_share",
+    "max_type_number",
+    "max_type_operation",
+    "max_type_reference",
+    "max_type_condition",
+    "max_type_omission",
+    "max_type_addition",
+    "max_type_repair",
+    "max_type_other",
+    "mean_diff_share",
+    "judge_unanimous_same",
+    "judge_ok"
+  ],
+  "enabled_rules": [
+    "number_invented",
+    "operation_swapped"
+  ],
+  "approve_threshold": 0.8863209881234979,
+  "reject_threshold": 0.23591280735135722,
+  "policy": "marginal",
+  "target_precision": 0.8,
+  "uses_judge": true,
+  "uses_code": false,
+  "uses_nli": false,
+  "judge_readings": 3,
+  "judge": {
+    "backend": "openrouter",
+    "model": "qwen/qwen3.8-27b",
+    "openrouter_model": "qwen/qwen3.8-27b"
+  },
+  "translator": {
+    "backend": "openrouter",
+    "model": "qwen/qwen3.5-9b",
+    "openrouter_model": "qwen/qwen3.5-9b"
+  },
+  "vllm_kwargs": {},
+  "run_signature": "b66a1f7e3a36be94",
+  "test_summary": {
+    "faithful": "72/110",
+    "unfaithful": "7/494",
+    "recall": 0.6545454545454545,
+    "false_approval": 0.01417004048582996,
+    "precision": 0.9113924050632911,
+    "f05": 0.8450704225352111
+  },
+  "judge_veto": true,
+  "monotone_in_judge": true,
+  "fix_of_run": "b66a1f7e3a36be94"
+}

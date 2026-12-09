@@ -1,0 +1,275 @@
+{
+  "test": {
+    "diff_category": {
+      "number changed or removed": {
+        "edits": 310,
+        "faithful": 32,
+        "new_false_approvals": 10,
+        "new_false_rejections": 6
+      },
+      "rewording, numbers intact": {
+        "edits": 133,
+        "faithful": 30,
+        "new_false_approvals": 10,
+        "new_false_rejections": 4
+      },
+      "number added": {
+        "edits": 88,
+        "faithful": 27,
+        "new_false_approvals": 12,
+        "new_false_rejections": 3
+      },
+      "scope or quantity word changed": {
+        "edits": 44,
+        "faithful": 9,
+        "new_false_approvals": 7,
+        "new_false_rejections": 1
+      },
+      "text deleted, nothing added": {
+        "edits": 22,
+        "faithful": 12,
+        "new_false_approvals": 1,
+        "new_false_rejections": 0
+      },
+      "operation changed": {
+        "edits": 5,
+        "faithful": 0,
+        "new_false_approvals": 0,
+        "new_false_rejections": 0
+      },
+      "negation changed": {
+        "edits": 2,
+        "faithful": 0,
+        "new_false_approvals": 0,
+        "new_false_rejections": 0
+      }
+    },
+    "mechanism_category": {
+      "attachment or role": {
+        "edits": 370,
+        "faithful": 72,
+        "new_false_approvals": 24,
+        "new_false_rejections": 7
+      },
+      "other": {
+        "edits": 64,
+        "faithful": 11,
+        "new_false_approvals": 4,
+        "new_false_rejections": 0
+      },
+      "silent repair": {
+        "edits": 53,
+        "faithful": 4,
+        "new_false_approvals": 5,
+        "new_false_rejections": 1
+      },
+      "operation": {
+        "edits": 50,
+        "faithful": 10,
+        "new_false_approvals": 2,
+        "new_false_rejections": 3
+      },
+      "entity or reference": {
+        "edits": 36,
+        "faithful": 3,
+        "new_false_approvals": 4,
+        "new_false_rejections": 1
+      },
+      "condition or scope": {
+        "edits": 21,
+        "faithful": 7,
+        "new_false_approvals": 0,
+        "new_false_rejections": 2
+      },
+      "inference added": {
+        "edits": 6,
+        "faithful": 2,
+        "new_false_approvals": 0,
+        "new_false_rejections": 0
+      },
+      "omission": {
+        "edits": 4,
+        "faithful": 1,
+        "new_false_approvals": 1,
+        "new_false_rejections": 0
+      }
+    },
+    "kind": {
+      "llm_error_1": {
+        "edits": 152,
+        "faithful": 36,
+        "new_false_approvals": 12,
+        "new_false_rejections": 4
+      },
+      "llm_error_2": {
+        "edits": 151,
+        "faithful": 29,
+        "new_false_approvals": 10,
+        "new_false_rejections": 4
+      },
+      "llm_error_4": {
+        "edits": 151,
+        "faithful": 26,
+        "new_false_approvals": 5,
+        "new_false_rejections": 4
+      },
+      "llm_error_3": {
+        "edits": 150,
+        "faithful": 19,
+        "new_false_approvals": 13,
+        "new_false_rejections": 2
+      }
+    },
+    "source": {
+      "stepverify_model_correct": {
+        "edits": 366,
+        "faithful": 70,
+        "new_false_approvals": 23,
+        "new_false_rejections": 7
+      },
+      "mathdial": {
+        "edits": 238,
+        "faithful": 40,
+        "new_false_approvals": 17,
+        "new_false_rejections": 7
+      }
+    }
+  },
+  "train_dev_out_of_fold": {
+    "diff_category": {
+      "number changed or removed": {
+        "edits": 500,
+        "faithful": 39,
+        "new_false_approvals": 8,
+        "new_false_rejections": 15
+      },
+      "rewording, numbers intact": {
+        "edits": 229,
+        "faithful": 70,
+        "new_false_approvals": 8,
+        "new_false_rejections": 5
+      },
+      "number added": {
+        "edits": 146,
+        "faithful": 31,
+        "new_false_approvals": 12,
+        "new_false_rejections": 11
+      },
+      "scope or quantity word changed": {
+        "edits": 66,
+        "faithful": 19,
+        "new_false_approvals": 5,
+        "new_false_rejections": 7
+      },
+      "text deleted, nothing added": {
+        "edits": 31,
+        "faithful": 24,
+        "new_false_approvals": 1,
+        "new_false_rejections": 1
+      },
+      "negation changed": {
+        "edits": 9,
+        "faithful": 2,
+        "new_false_approvals": 2,
+        "new_false_rejections": 2
+      },
+      "operation changed": {
+        "edits": 9,
+        "faithful": 0,
+        "new_false_approvals": 0,
+        "new_false_rejections": 0
+      }
+    },
+    "mechanism_category": {
+      "attachment or role": {
+        "edits": 591,
+        "faithful": 112,
+        "new_false_approvals": 27,
+        "new_false_rejections": 22
+      },
+      "other": {
+        "edits": 126,
+        "faithful": 25,
+        "new_false_approvals": 3,
+        "new_false_rejections": 2
+      },
+      "silent repair": {
+        "edits": 98,
+        "faithful": 18,
+        "new_false_approvals": 3,
+        "new_false_rejections": 8
+      },
+      "operation": {
+        "edits": 70,
+        "faithful": 7,
+        "new_false_approvals": 1,
+        "new_false_rejections": 1
+      },
+      "entity or reference": {
+        "edits": 45,
+        "faithful": 4,
+        "new_false_approvals": 1,
+        "new_false_rejections": 2
+      },
+      "condition or scope": {
+        "edits": 37,
+        "faithful": 11,
+        "new_false_approvals": 1,
+        "new_false_rejections": 3
+      },
+      "inference added": {
+        "edits": 15,
+        "faithful": 4,
+        "new_false_approvals": 0,
+        "new_false_rejections": 2
+      },
+      "omission": {
+        "edits": 8,
+        "faithful": 4,
+        "new_false_approvals": 0,
+        "new_false_rejections": 1
+      }
+    },
+    "kind": {
+      "llm_error_1": {
+        "edits": 248,
+        "faithful": 59,
+        "new_false_approvals": 12,
+        "new_false_rejections": 11
+      },
+      "llm_error_2": {
+        "edits": 248,
+        "faithful": 44,
+        "new_false_approvals": 9,
+        "new_false_rejections": 8
+      },
+      "llm_error_3": {
+        "edits": 248,
+        "faithful": 36,
+        "new_false_approvals": 6,
+        "new_false_rejections": 7
+      },
+      "llm_error_4": {
+        "edits": 246,
+        "faithful": 46,
+        "new_false_approvals": 9,
+        "new_false_rejections": 15
+      }
+    },
+    "source": {
+      "mathdial": {
+        "edits": 559,
+        "faithful": 99,
+        "new_false_approvals": 29,
+        "new_false_rejections": 22
+      },
+      "stepverify_model_correct": {
+        "edits": 431,
+        "faithful": 86,
+        "new_false_approvals": 7,
+        "new_false_rejections": 19
+      }
+    }
+  },
+  "note": "diff_category comes from the deterministic comparison of the riskiest changed step; mechanism_category is a keyword reading of the generator's stated mechanism, when available. Incumbent columns are test only."
+}

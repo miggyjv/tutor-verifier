@@ -1,0 +1,13 @@
+combiner,threshold,veto,t,OOF faithful,OOF unfaithful,OOF precision,OOF F0.5,OOF vs unanimous,test faithful,test unfaithful,test precision,test vs unanimous,chosen
+logistic (deployed),cumulative (deployed),off,0.654,144/185,36/805,0.8,0.796,29,96/110,40/494,0.706,33,
+logistic (deployed),cumulative (deployed),on,0.654,133/185,18/805,0.881,0.843,0,86/110,17/494,0.835,0,
+logistic (deployed),marginal,off,0.904,119/185,12/805,0.908,0.839,1,73/110,8/494,0.901,2,
+logistic (deployed),marginal,on,0.904,119/185,11/805,0.915,0.844,0,71/110,8/494,0.899,0,
+"logistic, sign-constrained",cumulative (deployed),off,0.649,143/185,35/805,0.803,0.797,27,95/110,39/494,0.709,31,
+"logistic, sign-constrained",cumulative (deployed),on,0.649,133/185,18/805,0.881,0.843,0,86/110,17/494,0.835,0,
+"logistic, sign-constrained",marginal,off,0.886,122/185,13/805,0.904,0.841,2,76/110,7/494,0.916,4,
+"logistic, sign-constrained",marginal,on,0.886,122/185,11/805,0.917,0.851,0,72/110,7/494,0.911,0,<--
+"boosted trees, monotone",cumulative (deployed),off,0.608,143/185,35/805,0.803,0.797,26,92/110,30/494,0.754,18,
+"boosted trees, monotone",cumulative (deployed),on,0.608,134/185,18/805,0.882,0.845,0,88/110,16/494,0.846,0,
+"boosted trees, monotone",marginal,off,0.929,109/185,7/805,0.94,0.84,0,69/110,6/494,0.92,0,
+"boosted trees, monotone",marginal,on,0.929,109/185,7/805,0.94,0.84,0,69/110,6/494,0.92,0,

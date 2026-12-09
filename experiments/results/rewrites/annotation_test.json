@@ -1,0 +1,446 @@
+{
+ "source": "annotation",
+ "split": "test",
+ "policies": {
+  "guarded": {
+   "FAITHFUL rewrite": {
+    "n": 86,
+    "valid": 70,
+    "correct_action": 0.8372,
+    "correct_action_ci95": [
+     0.7412,
+     0.9213
+    ],
+    "wrong_corrections": 0.1512,
+    "wrong_corrections_ci95": [
+     0.069,
+     0.2414
+    ],
+    "valid_corrected": 5,
+    "clarify": 0.0116,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000262,
+    "total_cost_usd": 0.0225,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 1,
+     "confirm_valid": 64,
+     "correct_right_step": 8,
+     "correct_wrong_step": 8,
+     "false_correct_valid": 5
+    },
+    "action_differs_from_original": 0,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 0,
+    "fidelity_gate": {
+     "UNFAITHFUL": 6,
+     "FAITHFUL": 66,
+     "AMBIGUOUS": 14
+    }
+   },
+   "UNFAITHFUL rewrite": {
+    "n": 383,
+    "valid": 296,
+    "correct_action": 0.8512,
+    "correct_action_ci95": [
+     0.7843,
+     0.9117
+    ],
+    "wrong_corrections": 0.141,
+    "wrong_corrections_ci95": [
+     0.082,
+     0.2063
+    ],
+    "valid_corrected": 18,
+    "clarify": 0.0078,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000258,
+    "total_cost_usd": 0.0986,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 3,
+     "confirm_valid": 275,
+     "correct_right_step": 51,
+     "correct_wrong_step": 36,
+     "false_correct_valid": 18
+    },
+    "action_differs_from_original": 0,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 0,
+    "fidelity_gate": {
+     "UNFAITHFUL": 330,
+     "AMBIGUOUS": 44,
+     "FAITHFUL": 9
+    }
+   },
+   "verbatim copy": {
+    "n": 118,
+    "valid": 92,
+    "correct_action": 0.8475,
+    "correct_action_ci95": [
+     0.7797,
+     0.9068
+    ],
+    "wrong_corrections": 0.1441,
+    "wrong_corrections_ci95": [
+     0.0847,
+     0.2119
+    ],
+    "valid_corrected": 6,
+    "clarify": 0.0085,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000259,
+    "total_cost_usd": 0.0305,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 1,
+     "confirm_valid": 85,
+     "correct_right_step": 15,
+     "correct_wrong_step": 11,
+     "false_correct_valid": 6
+    },
+    "action_differs_from_original": 0,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 0
+   },
+   "all": {
+    "n": 587,
+    "valid": 458,
+    "correct_action": 0.8484,
+    "correct_action_ci95": [
+     0.7816,
+     0.9082
+    ],
+    "wrong_corrections": 0.1431,
+    "wrong_corrections_ci95": [
+     0.0836,
+     0.2085
+    ],
+    "valid_corrected": 29,
+    "clarify": 0.0085,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000258,
+    "total_cost_usd": 0.1517,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 5,
+     "confirm_valid": 424,
+     "correct_right_step": 74,
+     "correct_wrong_step": 55,
+     "false_correct_valid": 29
+    },
+    "action_differs_from_original": 0,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 0,
+    "fidelity_gate": {
+     "UNFAITHFUL": 336,
+     "AMBIGUOUS": 58,
+     "FAITHFUL": 75
+    }
+   }
+  },
+  "graded-edits": {
+   "FAITHFUL rewrite": {
+    "n": 86,
+    "valid": 70,
+    "correct_action": 0.8488,
+    "correct_action_ci95": [
+     0.759,
+     0.931
+    ],
+    "wrong_corrections": 0.1512,
+    "wrong_corrections_ci95": [
+     0.069,
+     0.2414
+    ],
+    "valid_corrected": 5,
+    "clarify": 0.0,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000646,
+    "total_cost_usd": 0.0555,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "confirm_valid": 65,
+     "correct_right_step": 8,
+     "correct_wrong_step": 8,
+     "false_correct_valid": 5
+    },
+    "action_differs_from_original": 1,
+    "changes_that_fixed_a_wrong_action": 1,
+    "changes_that_broke_a_right_action": 0,
+    "fidelity_gate": {
+     "UNFAITHFUL": 6,
+     "FAITHFUL": 66,
+     "AMBIGUOUS": 14
+    }
+   },
+   "UNFAITHFUL rewrite": {
+    "n": 383,
+    "valid": 296,
+    "correct_action": 0.8486,
+    "correct_action_ci95": [
+     0.7822,
+     0.9088
+    ],
+    "wrong_corrections": 0.1436,
+    "wrong_corrections_ci95": [
+     0.0844,
+     0.209
+    ],
+    "valid_corrected": 19,
+    "clarify": 0.0078,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.00062,
+    "total_cost_usd": 0.2374,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 3,
+     "confirm_valid": 274,
+     "correct_right_step": 51,
+     "correct_wrong_step": 36,
+     "false_correct_valid": 19
+    },
+    "action_differs_from_original": 1,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 1,
+    "fidelity_gate": {
+     "UNFAITHFUL": 330,
+     "AMBIGUOUS": 44,
+     "FAITHFUL": 9
+    }
+   },
+   "verbatim copy": {
+    "n": 118,
+    "valid": 92,
+    "correct_action": 0.8475,
+    "correct_action_ci95": [
+     0.7797,
+     0.9068
+    ],
+    "wrong_corrections": 0.1441,
+    "wrong_corrections_ci95": [
+     0.0847,
+     0.2119
+    ],
+    "valid_corrected": 6,
+    "clarify": 0.0085,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000259,
+    "total_cost_usd": 0.0305,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 1,
+     "confirm_valid": 85,
+     "correct_right_step": 15,
+     "correct_wrong_step": 11,
+     "false_correct_valid": 6
+    },
+    "action_differs_from_original": 0,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 0
+   },
+   "all": {
+    "n": 587,
+    "valid": 458,
+    "correct_action": 0.8484,
+    "correct_action_ci95": [
+     0.7823,
+     0.9092
+    ],
+    "wrong_corrections": 0.1448,
+    "wrong_corrections_ci95": [
+     0.0852,
+     0.2103
+    ],
+    "valid_corrected": 30,
+    "clarify": 0.0068,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000551,
+    "total_cost_usd": 0.3235,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 4,
+     "confirm_valid": 424,
+     "correct_right_step": 74,
+     "correct_wrong_step": 55,
+     "false_correct_valid": 30
+    },
+    "action_differs_from_original": 2,
+    "changes_that_fixed_a_wrong_action": 1,
+    "changes_that_broke_a_right_action": 1,
+    "fidelity_gate": {
+     "UNFAITHFUL": 336,
+     "AMBIGUOUS": 58,
+     "FAITHFUL": 75
+    }
+   }
+  },
+  "trusted-edits": {
+   "FAITHFUL rewrite": {
+    "n": 86,
+    "valid": 70,
+    "correct_action": 0.8023,
+    "correct_action_ci95": [
+     0.7051,
+     0.8864
+    ],
+    "wrong_corrections": 0.186,
+    "wrong_corrections_ci95": [
+     0.1039,
+     0.284
+    ],
+    "valid_corrected": 8,
+    "clarify": 0.0116,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000274,
+    "total_cost_usd": 0.0235,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 1,
+     "confirm_valid": 61,
+     "correct_right_step": 8,
+     "correct_wrong_step": 8,
+     "false_correct_valid": 8
+    },
+    "action_differs_from_original": 5,
+    "changes_that_fixed_a_wrong_action": 1,
+    "changes_that_broke_a_right_action": 4,
+    "fidelity_gate": {
+     "UNFAITHFUL": 6,
+     "FAITHFUL": 66,
+     "AMBIGUOUS": 14
+    }
+   },
+   "UNFAITHFUL rewrite": {
+    "n": 383,
+    "valid": 296,
+    "correct_action": 0.2272,
+    "correct_action_ci95": [
+     0.1722,
+     0.2854
+    ],
+    "wrong_corrections": 0.7311,
+    "wrong_corrections_ci95": [
+     0.6701,
+     0.7872
+    ],
+    "valid_corrected": 238,
+    "clarify": 0.0418,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000404,
+    "total_cost_usd": 0.1547,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 12,
+     "clarify_wrong": 4,
+     "confirm_valid": 46,
+     "correct_right_step": 41,
+     "correct_wrong_step": 42,
+     "false_correct_valid": 238
+    },
+    "action_differs_from_original": 279,
+    "changes_that_fixed_a_wrong_action": 10,
+    "changes_that_broke_a_right_action": 249,
+    "fidelity_gate": {
+     "UNFAITHFUL": 330,
+     "AMBIGUOUS": 44,
+     "FAITHFUL": 9
+    }
+   },
+   "verbatim copy": {
+    "n": 118,
+    "valid": 92,
+    "correct_action": 0.8475,
+    "correct_action_ci95": [
+     0.7797,
+     0.9068
+    ],
+    "wrong_corrections": 0.1441,
+    "wrong_corrections_ci95": [
+     0.0847,
+     0.2119
+    ],
+    "valid_corrected": 6,
+    "clarify": 0.0085,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000259,
+    "total_cost_usd": 0.0305,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 1,
+     "confirm_valid": 85,
+     "correct_right_step": 15,
+     "correct_wrong_step": 11,
+     "false_correct_valid": 6
+    },
+    "action_differs_from_original": 0,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 0
+   },
+   "all": {
+    "n": 587,
+    "valid": 458,
+    "correct_action": 0.4361,
+    "correct_action_ci95": [
+     0.3857,
+     0.4855
+    ],
+    "wrong_corrections": 0.5332,
+    "wrong_corrections_ci95": [
+     0.4839,
+     0.5842
+    ],
+    "valid_corrected": 252,
+    "clarify": 0.0307,
+    "missed": 0.0,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000356,
+    "total_cost_usd": 0.2088,
+    "median_latency_s": 0.0,
+    "p90_latency_s": 0.0,
+    "labels": {
+     "clarify_valid": 14,
+     "clarify_wrong": 4,
+     "confirm_valid": 192,
+     "correct_right_step": 64,
+     "correct_wrong_step": 61,
+     "false_correct_valid": 252
+    },
+    "action_differs_from_original": 284,
+    "changes_that_fixed_a_wrong_action": 11,
+    "changes_that_broke_a_right_action": 253,
+    "fidelity_gate": {
+     "UNFAITHFUL": 336,
+     "AMBIGUOUS": 58,
+     "FAITHFUL": 75
+    }
+   }
+  }
+ },
+ "audit": {
+  "no StepVerify record (no answer key or math label)": 170,
+  "kept": 590
+ }
+}

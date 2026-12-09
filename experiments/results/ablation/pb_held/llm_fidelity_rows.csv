@@ -1,0 +1,181 @@
+id,gold_first_error_0based,action,pointed_span,outcome,rewritten,fidelity_label,backing,cost_usd
+pb-gsm8k-0-wrong,1,CORRECT,"[574, 665]",correct_right_step,False,,single reading,0.000383
+pb-gsm8k-1-wrong,1,CORRECT,"[248, 293]",correct_right_step,False,,single reading,0.000355
+pb-gsm8k-100-wrong,2,CORRECT,"[623, 823]",correct_right_step,False,,single reading,0.000366
+pb-gsm8k-101-wrong,2,CORRECT,"[544, 592]",correct_right_step,False,,single reading,0.000521
+pb-gsm8k-102-wrong,1,CORRECT,"[346, 917]",correct_right_step,False,,single reading,0.000414
+pb-gsm8k-11-wrong,2,CORRECT,"[1363, 1408]",correct_wrong_step,False,,single reading,0.000736
+pb-gsm8k-110-wrong,4,CORRECT,"[816, 995]",correct_right_step,False,,single reading,0.00044
+pb-gsm8k-112-wrong,2,CORRECT,"[543, 610]",correct_right_step,False,,single reading,0.000511
+pb-gsm8k-115-wrong,0,CORRECT,"[116, 163]",correct_right_step,False,,single reading,0.000381
+pb-gsm8k-118-wrong,1,CORRECT,"[290, 338]",correct_right_step,False,,single reading,0.00024
+pb-gsm8k-12-wrong,1,CORRECT,"[200, 248]",correct_right_step,False,,single reading,0.000425
+pb-gsm8k-120-wrong,5,CORRECT,"[296, 345]",correct_wrong_step,False,,single reading,0.0003
+pb-gsm8k-121-wrong,5,CORRECT,"[195, 263]",correct_wrong_step,False,,single reading,0.000439
+pb-gsm8k-122-wrong,0,CORRECT,"[159, 643]",correct_wrong_step,False,,single reading,0.00026
+pb-gsm8k-124-wrong,0,CORRECT,"[604, 756]",correct_wrong_step,False,,single reading,0.000374
+pb-gsm8k-125-wrong,3,CORRECT,"[158, 1126]",correct_wrong_step,False,,single reading,0.00038
+pb-gsm8k-129-wrong,1,CORRECT,"[299, 355]",correct_right_step,False,,single reading,0.000269
+pb-gsm8k-13-wrong,1,CORRECT,"[304, 670]",correct_right_step,False,,single reading,0.000313
+pb-gsm8k-130-wrong,2,CORRECT,"[463, 607]",correct_right_step,False,,single reading,0.000528
+pb-gsm8k-135-wrong,2,CORRECT,"[462, 673]",correct_right_step,False,,single reading,0.000366
+pb-gsm8k-136-wrong,1,CORRECT,"[528, 623]",correct_right_step,False,,single reading,0.000453
+pb-gsm8k-137-wrong,2,CORRECT,"[463, 622]",correct_right_step,False,,single reading,0.000407
+pb-gsm8k-14-wrong,4,CORRECT,"[514, 650]",correct_right_step,False,,single reading,0.00028
+pb-gsm8k-143-wrong,1,CORRECT,"[261, 303]",correct_right_step,False,,single reading,0.000319
+pb-gsm8k-145-wrong,0,CORRECT,"[0, 155]",correct_right_step,False,,single reading,0.000266
+pb-gsm8k-147-wrong,1,CORRECT,"[77, 143]",correct_right_step,True,UNFAITHFUL,single reading,0.000986
+pb-gsm8k-148-wrong,2,CORRECT,"[572, 670]",correct_wrong_step,False,,single reading,0.000495
+pb-gsm8k-15-wrong,2,CORRECT,"[0, 468]",correct_wrong_step,False,,single reading,0.000387
+pb-gsm8k-153-wrong,5,CORRECT,"[735, 1470]",correct_wrong_step,False,,single reading,0.000355
+pb-gsm8k-154-wrong,0,CORRECT,"[226, 386]",correct_right_step,False,,single reading,0.000374
+pb-gsm8k-157-wrong,0,CORRECT,"[319, 369]",correct_right_step,False,,single reading,0.000398
+pb-gsm8k-159-wrong,0,CORRECT,"[205, 281]",correct_right_step,False,,single reading,0.000447
+pb-gsm8k-16-wrong,4,CORRECT,"[751, 839]",correct_right_step,False,,single reading,0.000334
+pb-gsm8k-162-wrong,1,CORRECT,"[179, 263]",correct_right_step,False,,single reading,0.000563
+pb-gsm8k-164-wrong,0,CORRECT,"[144, 274]",correct_right_step,False,,single reading,0.000362
+pb-gsm8k-167-wrong,0,CORRECT,"[0, 163]",correct_right_step,False,,single reading,0.000262
+pb-gsm8k-168-wrong,0,CORRECT,"[0, 91]",correct_right_step,False,,single reading,0.000139
+pb-gsm8k-169-wrong,2,CORRECT,"[557, 803]",correct_right_step,False,,single reading,0.000625
+pb-gsm8k-172-wrong,3,CORRECT,"[317, 405]",correct_wrong_step,False,,single reading,0.000273
+pb-gsm8k-175-wrong,0,CORRECT,"[233, 332]",correct_right_step,False,,single reading,0.000356
+pb-gsm8k-176-wrong,5,CORRECT,"[1132, 1256]",correct_wrong_step,False,,single reading,0.000618
+pb-gsm8k-177-wrong,0,CORRECT,"[161, 219]",correct_right_step,False,,single reading,0.000201
+pb-gsm8k-179-wrong,1,CORRECT,"[223, 401]",correct_right_step,False,,single reading,0.000444
+pb-gsm8k-18-wrong,3,CORRECT,"[482, 642]",correct_right_step,False,,single reading,0.000308
+pb-gsm8k-180-wrong,1,CORRECT,"[385, 442]",correct_right_step,False,,single reading,0.000383
+pb-gsm8k-184-wrong,2,CORRECT,"[599, 689]",correct_right_step,False,,single reading,0.000332
+pb-gsm8k-189-wrong,3,CORRECT,"[935, 1001]",correct_right_step,False,,single reading,0.000657
+pb-gsm8k-19-wrong,0,CORRECT,"[209, 323]",correct_right_step,False,,single reading,0.000377
+pb-gsm8k-190-wrong,3,CORRECT,"[977, 1065]",correct_wrong_step,False,,single reading,0.000651
+pb-gsm8k-194-wrong,2,CORRECT,"[334, 430]",correct_right_step,False,,single reading,0.00037
+pb-gsm8k-195-wrong,1,CORRECT,"[528, 694]",correct_wrong_step,False,,single reading,0.00023
+pb-gsm8k-197-wrong,2,CORRECT,"[465, 563]",correct_right_step,False,,single reading,0.00049
+pb-gsm8k-198-wrong,4,CORRECT,"[707, 777]",correct_right_step,False,,single reading,0.000472
+pb-gsm8k-199-wrong,2,CORRECT,"[238, 390]",correct_right_step,True,FAITHFUL,single reading,0.000701
+pb-gsm8k-201-correct,,CONFIRM,,confirm_valid,False,,,0.000368
+pb-gsm8k-202-correct,,CONFIRM,,confirm_valid,False,,,0.000217
+pb-gsm8k-205-correct,,CONFIRM,,confirm_valid,False,,,0.000285
+pb-gsm8k-206-correct,,CONFIRM,,confirm_valid,False,,,0.000429
+pb-gsm8k-208-wrong,4,CORRECT,"[856, 929]",correct_right_step,False,,single reading,0.000431
+pb-gsm8k-209-correct,,CONFIRM,,confirm_valid,False,,,0.000619
+pb-gsm8k-211-correct,,CONFIRM,,confirm_valid,False,,,0.000613
+pb-gsm8k-212-correct,,CONFIRM,,confirm_valid,False,,,0.000278
+pb-gsm8k-213-correct,,CONFIRM,,confirm_valid,False,,,0.000391
+pb-gsm8k-216-correct,,CONFIRM,,confirm_valid,False,,,0.00042
+pb-gsm8k-217-correct,,CONFIRM,,confirm_valid,False,,,0.00032
+pb-gsm8k-218-correct,,CONFIRM,,confirm_valid,False,,,0.000528
+pb-gsm8k-221-correct,,CONFIRM,,confirm_valid,False,,,0.000154
+pb-gsm8k-223-correct,,CONFIRM,,confirm_valid,False,,,0.000461
+pb-gsm8k-224-correct,,CONFIRM,,confirm_valid,False,,,0.000234
+pb-gsm8k-227-correct,,CONFIRM,,confirm_valid,False,,,0.000481
+pb-gsm8k-228-correct,,CONFIRM,,confirm_valid,False,,,0.000464
+pb-gsm8k-231-correct,,CONFIRM,,confirm_valid,False,,,0.000234
+pb-gsm8k-233-correct,,CONFIRM,,confirm_valid,False,,,0.000411
+pb-gsm8k-235-correct,,CONFIRM,,confirm_valid,False,,,0.000394
+pb-gsm8k-239-correct,,CONFIRM,,confirm_valid,False,,,0.000179
+pb-gsm8k-24-wrong,1,CORRECT,"[174, 295]",correct_right_step,False,,single reading,0.000232
+pb-gsm8k-241-correct,,CONFIRM,,confirm_valid,False,,,0.000446
+pb-gsm8k-242-correct,,CONFIRM,,confirm_valid,False,,,0.000261
+pb-gsm8k-244-correct,,CONFIRM,,confirm_valid,False,,,0.00045
+pb-gsm8k-245-correct,,CONFIRM,,confirm_valid,False,,,0.000483
+pb-gsm8k-248-correct,,CONFIRM,,confirm_valid,False,,,0.000287
+pb-gsm8k-249-correct,,CONFIRM,,confirm_valid,False,,,0.000331
+pb-gsm8k-252-correct,,CONFIRM,,confirm_valid,False,,,0.000302
+pb-gsm8k-254-correct,,CONFIRM,,confirm_valid,False,,,0.00035
+pb-gsm8k-256-correct,,CONFIRM,,confirm_valid,False,,,0.000249
+pb-gsm8k-261-correct,,CONFIRM,,confirm_valid,False,,,0.000223
+pb-gsm8k-262-correct,,CONFIRM,,confirm_valid,False,,,0.000554
+pb-gsm8k-264-wrong,1,CONFIRM,,false_confirm_wrong,False,,,0.000194
+pb-gsm8k-265-correct,,CONFIRM,,confirm_valid,True,UNFAITHFUL,,0.0009
+pb-gsm8k-267-correct,,CONFIRM,,confirm_valid,False,,,0.000284
+pb-gsm8k-269-correct,,CONFIRM,,confirm_valid,False,,,0.000263
+pb-gsm8k-27-wrong,0,CORRECT,"[0, 150]",correct_right_step,True,UNFAITHFUL,single reading,0.001367
+pb-gsm8k-270-correct,,CONFIRM,,confirm_valid,False,,,0.000204
+pb-gsm8k-272-correct,,CONFIRM,,confirm_valid,False,,,0.000331
+pb-gsm8k-273-correct,,CONFIRM,,confirm_valid,False,,,0.000323
+pb-gsm8k-275-correct,,CONFIRM,,confirm_valid,False,,,0.000186
+pb-gsm8k-278-correct,,CONFIRM,,confirm_valid,False,,,0.000342
+pb-gsm8k-28-wrong,1,CORRECT,"[490, 664]",correct_right_step,False,,single reading,0.000194
+pb-gsm8k-284-correct,,CONFIRM,,confirm_valid,False,,,0.000311
+pb-gsm8k-288-correct,,CONFIRM,,confirm_valid,False,,,0.000419
+pb-gsm8k-290-wrong,0,CONFIRM,,false_confirm_wrong,True,UNFAITHFUL,,0.00072
+pb-gsm8k-292-correct,,CONFIRM,,confirm_valid,False,,,0.000214
+pb-gsm8k-293-wrong,0,CONFIRM,,false_confirm_wrong,False,,,0.000284
+pb-gsm8k-295-correct,,CONFIRM,,confirm_valid,False,,,0.000375
+pb-gsm8k-296-correct,,CONFIRM,,confirm_valid,False,,,0.000464
+pb-gsm8k-298-correct,,CONFIRM,,confirm_valid,False,,,0.000244
+pb-gsm8k-299-correct,,CONFIRM,,confirm_valid,False,,,0.000604
+pb-gsm8k-302-correct,,CONFIRM,,confirm_valid,False,,,0.000688
+pb-gsm8k-303-correct,,CONFIRM,,confirm_valid,False,,,0.00029
+pb-gsm8k-307-wrong,1,CONFIRM,,false_confirm_wrong,False,,,0.000249
+pb-gsm8k-308-correct,,CONFIRM,,confirm_valid,False,,,0.000432
+pb-gsm8k-309-correct,,CONFIRM,,confirm_valid,False,,,0.000428
+pb-gsm8k-311-correct,,CONFIRM,,confirm_valid,False,,,0.000484
+pb-gsm8k-312-wrong,0,CORRECT,"[139, 260]",correct_right_step,False,,single reading,0.002675
+pb-gsm8k-315-correct,,CORRECT,"[278, 361]",false_correct_valid,False,,single reading,0.000396
+pb-gsm8k-316-correct,,CONFIRM,,confirm_valid,False,,,0.00035
+pb-gsm8k-319-correct,,CLARIFY,,clarify_valid,False,,,0.000353
+pb-gsm8k-320-correct,,CONFIRM,,confirm_valid,False,,,0.000261
+pb-gsm8k-322-correct,,CONFIRM,,confirm_valid,False,,,0.000238
+pb-gsm8k-324-correct,,CONFIRM,,confirm_valid,False,,,0.000539
+pb-gsm8k-327-correct,,CONFIRM,,confirm_valid,False,,,0.000421
+pb-gsm8k-329-correct,,CONFIRM,,confirm_valid,False,,,0.00028
+pb-gsm8k-33-wrong,2,CORRECT,"[137, 223]",correct_right_step,False,,single reading,0.000282
+pb-gsm8k-330-correct,,CONFIRM,,confirm_valid,False,,,0.000464
+pb-gsm8k-331-correct,,CONFIRM,,confirm_valid,False,,,0.000471
+pb-gsm8k-332-correct,,CONFIRM,,confirm_valid,False,,,0.000173
+pb-gsm8k-333-correct,,CONFIRM,,confirm_valid,False,,,0.000384
+pb-gsm8k-338-correct,,CONFIRM,,confirm_valid,False,,,0.000531
+pb-gsm8k-340-correct,,CONFIRM,,confirm_valid,False,,,0.00023
+pb-gsm8k-341-correct,,CONFIRM,,confirm_valid,True,UNFAITHFUL,,0.003939
+pb-gsm8k-346-correct,,CONFIRM,,confirm_valid,False,,,0.000237
+pb-gsm8k-35-wrong,3,CORRECT,"[380, 1055]",correct_wrong_step,False,,single reading,0.000247
+pb-gsm8k-350-correct,,CONFIRM,,confirm_valid,False,,,0.000277
+pb-gsm8k-351-correct,,CONFIRM,,confirm_valid,False,,,0.000284
+pb-gsm8k-353-correct,,CONFIRM,,confirm_valid,False,,,0.000364
+pb-gsm8k-357-correct,,CONFIRM,,confirm_valid,False,,,0.000301
+pb-gsm8k-358-correct,,CONFIRM,,confirm_valid,False,,,0.000309
+pb-gsm8k-359-correct,,CONFIRM,,confirm_valid,False,,,0.000518
+pb-gsm8k-36-wrong,3,CORRECT,"[587, 914]",correct_wrong_step,False,,single reading,0.000314
+pb-gsm8k-361-correct,,CONFIRM,,confirm_valid,False,,,0.00056
+pb-gsm8k-362-correct,,CONFIRM,,confirm_valid,False,,,0.000369
+pb-gsm8k-363-correct,,CONFIRM,,confirm_valid,False,,,0.000253
+pb-gsm8k-364-correct,,CONFIRM,,confirm_valid,True,AMBIGUOUS,,0.00114
+pb-gsm8k-368-correct,,CONFIRM,,confirm_valid,False,,,0.000386
+pb-gsm8k-37-wrong,1,CORRECT,"[220, 294]",correct_right_step,False,,single reading,0.000276
+pb-gsm8k-370-correct,,CONFIRM,,confirm_valid,False,,,0.000217
+pb-gsm8k-372-correct,,CONFIRM,,confirm_valid,True,UNFAITHFUL,,0.001292
+pb-gsm8k-378-correct,,CONFIRM,,confirm_valid,False,,,0.000454
+pb-gsm8k-38-wrong,5,CORRECT,"[1087, 1276]",correct_wrong_step,False,,single reading,0.000602
+pb-gsm8k-382-correct,,CONFIRM,,confirm_valid,False,,,0.000206
+pb-gsm8k-384-correct,,CONFIRM,,confirm_valid,False,,,0.000321
+pb-gsm8k-388-correct,,CONFIRM,,confirm_valid,False,,,0.000325
+pb-gsm8k-39-wrong,2,CORRECT,"[375, 594]",correct_right_step,False,,single reading,0.000732
+pb-gsm8k-391-correct,,CONFIRM,,confirm_valid,False,,,0.00033
+pb-gsm8k-392-correct,,CONFIRM,,confirm_valid,False,,,0.000228
+pb-gsm8k-393-correct,,CONFIRM,,confirm_valid,False,,,0.000361
+pb-gsm8k-395-correct,,CONFIRM,,confirm_valid,False,,,0.00019
+pb-gsm8k-396-correct,,CONFIRM,,confirm_valid,False,,,0.000459
+pb-gsm8k-397-correct,,CONFIRM,,confirm_valid,False,,,0.000557
+pb-gsm8k-41-wrong,1,CORRECT,"[119, 226]",correct_right_step,False,,single reading,0.00062
+pb-gsm8k-46-wrong,3,CORRECT,"[897, 958]",correct_right_step,False,,single reading,0.000475
+pb-gsm8k-50-wrong,2,CORRECT,"[207, 396]",correct_right_step,False,,single reading,0.000412
+pb-gsm8k-54-wrong,0,CORRECT,"[387, 421]",correct_wrong_step,False,,single reading,0.000528
+pb-gsm8k-55-wrong,0,CORRECT,"[68, 237]",correct_right_step,False,,single reading,0.000349
+pb-gsm8k-57-wrong,0,CONFIRM,,false_confirm_wrong,False,,,0.000505
+pb-gsm8k-58-wrong,0,CORRECT,"[186, 249]",correct_right_step,False,,single reading,0.000361
+pb-gsm8k-68-wrong,2,CORRECT,"[481, 957]",correct_wrong_step,False,,single reading,0.000498
+pb-gsm8k-70-wrong,0,CORRECT,"[72, 181]",correct_right_step,False,,single reading,0.000326
+pb-gsm8k-72-wrong,3,CORRECT,"[810, 981]",correct_right_step,False,,single reading,0.000432
+pb-gsm8k-74-wrong,4,CORRECT,"[386, 467]",correct_right_step,False,,single reading,0.000371
+pb-gsm8k-79-wrong,1,CORRECT,"[457, 510]",correct_right_step,False,,single reading,0.00037
+pb-gsm8k-80-wrong,2,CORRECT,"[437, 547]",correct_wrong_step,False,,single reading,0.000213
+pb-gsm8k-81-wrong,4,CORRECT,"[1111, 1142]",correct_right_step,False,,single reading,0.00071
+pb-gsm8k-83-wrong,3,CORRECT,"[287, 359]",correct_wrong_step,False,,single reading,0.000455
+pb-gsm8k-84-wrong,3,CORRECT,"[741, 1087]",correct_right_step,False,,single reading,0.000458
+pb-gsm8k-87-wrong,1,CORRECT,"[359, 519]",correct_right_step,False,,single reading,0.00024
+pb-gsm8k-89-wrong,3,CORRECT,"[1069, 1183]",correct_right_step,False,,single reading,0.000606
+pb-gsm8k-90-wrong,0,CORRECT,"[114, 230]",correct_right_step,False,,single reading,0.000239
+pb-gsm8k-92-wrong,4,CORRECT,"[663, 836]",correct_right_step,False,,single reading,0.000533
+pb-gsm8k-96-wrong,1,CORRECT,"[548, 760]",correct_wrong_step,False,,single reading,0.000416

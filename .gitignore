@@ -1,9 +1,15 @@
-# Dataset cache: records involve minors, never commit
-data/cache/
+# Data that comes from elsewhere: download with `python -m data.download`, or copy from Drive (data/fidelity/README.md)
 data/raw/
-*.jsonl
-*.parquet
-!data/splits/*.json
+data/fidelity/raw/
+data/eval/
+
+# Local runs and per-turn outputs (they can contain student text)
+fidelity_verifier/runs/
+experiments/outputs/
+outputs/
+
+# Secrets
+.env
 
 # Python
 .venv/
@@ -11,15 +17,11 @@ __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
-
-# Secrets
-.env
+build/
+dist/
 
 # Editors / OS
 .DS_Store
 .vscode/
 .idea/
-
-# LLM outputs (regenerable, may contain transcript text)
-outputs/
-
+logs/

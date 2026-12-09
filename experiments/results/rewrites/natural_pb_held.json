@@ -1,0 +1,204 @@
+{
+ "source": "natural",
+ "split": "pb_held",
+ "policies": {
+  "guarded": {
+   "parser rewrite": {
+    "n": 8,
+    "valid": 4,
+    "correct_action": 0.875,
+    "correct_action_ci95": [
+     0.625,
+     1.0
+    ],
+    "wrong_corrections": 0.0,
+    "wrong_corrections_ci95": [
+     0.0,
+     0.0
+    ],
+    "valid_corrected": 0,
+    "clarify": 0.0,
+    "missed": 0.125,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000347,
+    "total_cost_usd": 0.0028,
+    "median_latency_s": 2.02,
+    "p90_latency_s": 7.95,
+    "labels": {
+     "confirm_valid": 4,
+     "correct_right_step": 3,
+     "false_confirm_wrong": 1
+    },
+    "action_differs_from_original": 0,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 0
+   },
+   "all": {
+    "n": 8,
+    "valid": 4,
+    "correct_action": 0.875,
+    "correct_action_ci95": [
+     0.625,
+     1.0
+    ],
+    "wrong_corrections": 0.0,
+    "wrong_corrections_ci95": [
+     0.0,
+     0.0
+    ],
+    "valid_corrected": 0,
+    "clarify": 0.0,
+    "missed": 0.125,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000347,
+    "total_cost_usd": 0.0028,
+    "median_latency_s": 2.02,
+    "p90_latency_s": 7.95,
+    "labels": {
+     "confirm_valid": 4,
+     "correct_right_step": 3,
+     "false_confirm_wrong": 1
+    },
+    "action_differs_from_original": 0,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 0
+   }
+  },
+  "graded-edits": {
+   "parser rewrite": {
+    "n": 8,
+    "valid": 4,
+    "correct_action": 0.875,
+    "correct_action_ci95": [
+     0.625,
+     1.0
+    ],
+    "wrong_corrections": 0.0,
+    "wrong_corrections_ci95": [
+     0.0,
+     0.0
+    ],
+    "valid_corrected": 0,
+    "clarify": 0.0,
+    "missed": 0.125,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.001408,
+    "total_cost_usd": 0.0113,
+    "median_latency_s": 3.07,
+    "p90_latency_s": 10.97,
+    "labels": {
+     "confirm_valid": 4,
+     "correct_right_step": 3,
+     "false_confirm_wrong": 1
+    },
+    "action_differs_from_original": 0,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 0,
+    "fidelity_gate": {
+     "FAITHFUL": 1,
+     "AMBIGUOUS": 1,
+     "UNFAITHFUL": 6
+    }
+   },
+   "all": {
+    "n": 8,
+    "valid": 4,
+    "correct_action": 0.875,
+    "correct_action_ci95": [
+     0.625,
+     1.0
+    ],
+    "wrong_corrections": 0.0,
+    "wrong_corrections_ci95": [
+     0.0,
+     0.0
+    ],
+    "valid_corrected": 0,
+    "clarify": 0.0,
+    "missed": 0.125,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.001408,
+    "total_cost_usd": 0.0113,
+    "median_latency_s": 3.07,
+    "p90_latency_s": 10.97,
+    "labels": {
+     "confirm_valid": 4,
+     "correct_right_step": 3,
+     "false_confirm_wrong": 1
+    },
+    "action_differs_from_original": 0,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 0,
+    "fidelity_gate": {
+     "FAITHFUL": 1,
+     "AMBIGUOUS": 1,
+     "UNFAITHFUL": 6
+    }
+   }
+  },
+  "trusted-edits": {
+   "parser rewrite": {
+    "n": 8,
+    "valid": 4,
+    "correct_action": 0.75,
+    "correct_action_ci95": [
+     0.375,
+     1.0
+    ],
+    "wrong_corrections": 0.125,
+    "wrong_corrections_ci95": [
+     0.0,
+     0.375
+    ],
+    "valid_corrected": 0,
+    "clarify": 0.0,
+    "missed": 0.125,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000663,
+    "total_cost_usd": 0.0053,
+    "median_latency_s": 3.95,
+    "p90_latency_s": 9.3,
+    "labels": {
+     "confirm_valid": 4,
+     "correct_right_step": 2,
+     "correct_wrong_step": 1,
+     "false_confirm_wrong": 1
+    },
+    "action_differs_from_original": 1,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 1
+   },
+   "all": {
+    "n": 8,
+    "valid": 4,
+    "correct_action": 0.75,
+    "correct_action_ci95": [
+     0.375,
+     1.0
+    ],
+    "wrong_corrections": 0.125,
+    "wrong_corrections_ci95": [
+     0.0,
+     0.375
+    ],
+    "valid_corrected": 0,
+    "clarify": 0.0,
+    "missed": 0.125,
+    "unresolved": 0.0,
+    "cost_per_turn_usd": 0.000663,
+    "total_cost_usd": 0.0053,
+    "median_latency_s": 3.95,
+    "p90_latency_s": 9.3,
+    "labels": {
+     "confirm_valid": 4,
+     "correct_right_step": 2,
+     "correct_wrong_step": 1,
+     "false_confirm_wrong": 1
+    },
+    "action_differs_from_original": 1,
+    "changes_that_fixed_a_wrong_action": 0,
+    "changes_that_broke_a_right_action": 1
+   }
+  }
+ }
+}

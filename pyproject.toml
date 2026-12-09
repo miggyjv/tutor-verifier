@@ -1,22 +1,42 @@
 [project]
-name = "tutor-verifier"
-version = "0.1.0"
-description = "Answer-key math step verifier for an evidence-aware math tutor (CS224V, Stanford, Fall 2026)"
+name = "evidence-aware-math-tutor"
+version = "1.0.0"
+description = "An evidence-aware math tutor: anchored step extraction, a fidelity verifier, an answer-key math verifier, and a controller that points at a step only when it is sure."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Miguel Villanueva" }, { name = "Upamanyu Dass-Vattam" }]
 requires-python = ">=3.11"
 dependencies = [
-  "anthropic==0.69.0",
-  "httpx==0.28.1",
-  "openpyxl==3.1.5",
-  "pytest==8.4.1",
-  "python-dotenv==1.1.1",
+  "anthropic>=0.69",
+  "httpx>=0.28",
+  "python-dotenv>=1.1",
+  "sympy>=1.13",
+  "numpy>=1.26",
+  "scikit-learn==1.6.1",      # the shipped fidelity combiner is a scikit-learn 1.6.1 pickle
+  "joblib>=1.3",
+  "scipy>=1.11",
 ]
+
+[project.optional-dependencies]
+deploy = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+data = ["datasets>=2.19", "openpyxl>=3.1"]
+experiments = ["pandas>=2.0"]
+train = ["datasets>=2.19", "openpyxl>=3.1", "pandas>=2.0", "transformers>=4.44", "sentencepiece", "protobuf"]
+dev = ["pytest>=8", "fastapi>=0.110", "httpx>=0.28"]
+
+[project.scripts]
+tutor = "controller.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+include = ["controller*", "extractor*", "math_verifier*", "fidelity_verifier*", "data*", "experiments*", "deployment*"]
+
+[tool.setuptools.package-data]
+fidelity_verifier = ["bundle/*"]
+data = ["splits/*.json", "fidelity/labels.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

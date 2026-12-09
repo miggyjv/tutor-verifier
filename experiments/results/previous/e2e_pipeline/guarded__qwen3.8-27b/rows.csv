@@ -1,0 +1,363 @@
+id,gold_first_error_0based,action,pointed_span,strict_hit,n_steps_used,parser_failed,verdict,first_error_step_1based,step_confirmed
+sv0009-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0009-wrong,1,CLARIFY,"[87, 146]",False,6,False,HAS_ERROR,3,False
+sv0017-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0017-wrong,1,CLARIFY,"[227, 279]",False,4,False,HAS_ERROR,3,False
+sv0019-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0019-wrong,0,CLARIFY,"[269, 280]",False,8,False,HAS_ERROR,4,False
+sv0029-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0029-wrong,1,CLARIFY,"[228, 309]",True,4,False,HAS_ERROR,3,False
+sv0030-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0030-wrong,1,CLARIFY,"[0, 135]",True,8,False,HAS_ERROR,1,False
+sv0038-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0038-wrong,2,CLARIFY,"[202, 266]",True,4,False,HAS_ERROR,3,False
+sv0049-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0049-wrong,3,CORRECT,"[126, 175]",True,6,False,HAS_ERROR,4,True
+sv0058-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0058-wrong,1,CLARIFY,"[37, 91]",True,6,False,HAS_ERROR,2,False
+sv0061-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0061-wrong,1,CORRECT,"[195, 326]",True,3,False,HAS_ERROR,2,True
+sv0067-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0067-wrong,3,CLARIFY,"[131, 255]",False,6,False,HAS_ERROR,3,False
+sv0068-correct,,CLARIFY,"[0, 73]",False,4,False,HAS_ERROR,1,False
+sv0068-wrong,3,CLARIFY,"[99, 128]",True,8,False,HAS_ERROR,3,False
+sv0075-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0075-wrong,1,CLARIFY,"[227, 279]",False,4,False,HAS_ERROR,3,False
+sv0079-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0079-wrong,1,CLARIFY,"[59, 127]",True,6,False,HAS_ERROR,2,False
+sv0092-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0092-wrong,0,CLARIFY,"[228, 337]",False,5,False,HAS_ERROR,4,False
+sv0096-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0096-wrong,0,CLARIFY,"[178, 270]",False,11,False,HAS_ERROR,5,False
+sv0104-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0104-wrong,1,CLARIFY,"[69, 184]",True,5,False,HAS_ERROR,2,False
+sv0108-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0108-wrong,2,CLARIFY,"[77, 146]",True,7,False,HAS_ERROR,2,False
+sv0116-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0116-wrong,4,CLARIFY,"[122, 230]",False,6,False,HAS_ERROR,3,False
+sv0117-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0117-wrong,3,CLARIFY,"[152, 189]",False,9,False,HAS_ERROR,5,False
+sv0118-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0118-wrong,3,CORRECT,"[181, 271]",True,5,False,HAS_ERROR,4,True
+sv0120-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0120-wrong,2,CORRECT,"[185, 280]",True,5,False,HAS_ERROR,3,True
+sv0121-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0121-wrong,0,CORRECT,"[0, 115]",True,5,False,HAS_ERROR,1,True
+sv0123-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0123-wrong,2,CLARIFY,"[163, 249]",True,5,False,HAS_ERROR,3,False
+sv0124-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0124-wrong,0,CORRECT,"[0, 40]",True,7,False,HAS_ERROR,1,True
+sv0126-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0126-wrong,4,CLARIFY,"[122, 230]",False,6,False,HAS_ERROR,3,False
+sv0128-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0128-wrong,2,CLARIFY,"[148, 210]",True,6,False,HAS_ERROR,3,False
+sv0137-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0137-wrong,0,CLARIFY,"[120, 149]",False,8,False,HAS_ERROR,3,False
+sv0143-correct,,CONFIRM,,False,6,False,NO_ERROR,,False
+sv0143-wrong,4,CORRECT,"[209, 298]",True,6,False,HAS_ERROR,5,True
+sv0148-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0148-wrong,3,CORRECT,"[0, 110]",False,6,False,HAS_ERROR,1,True
+sv0163-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0163-wrong,0,CLARIFY,"[49, 148]",True,6,False,HAS_ERROR,2,False
+sv0165-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0165-wrong,2,CORRECT,"[179, 312]",True,5,False,HAS_ERROR,3,True
+sv0167-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0167-wrong,0,CORRECT,"[0, 53]",True,5,False,HAS_ERROR,1,True
+sv0171-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0171-wrong,1,CORRECT,"[168, 266]",True,5,False,HAS_ERROR,3,True
+sv0172-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0172-wrong,1,CLARIFY,"[55, 100]",True,6,False,HAS_ERROR,2,False
+sv0179-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0179-wrong,3,CORRECT,"[217, 276]",True,5,False,HAS_ERROR,4,True
+sv0180-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0180-wrong,1,CORRECT,"[88, 243]",True,4,False,HAS_ERROR,2,True
+sv0195-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0195-wrong,2,CLARIFY,"[174, 234]",True,5,False,HAS_ERROR,3,False
+sv0199-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0199-wrong,1,CORRECT,"[215, 294]",True,5,False,HAS_ERROR,4,True
+sv0208-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0208-wrong,3,CLARIFY,"[155, 272]",False,4,False,HAS_ERROR,3,False
+sv0219-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0219-wrong,2,CLARIFY,"[0, 341]",False,1,True,HAS_ERROR,1,False
+sv0227-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0227-wrong,2,CLARIFY,"[0, 100]",False,5,False,HAS_ERROR,1,False
+sv0230-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0230-wrong,1,CORRECT,"[77, 202]",True,5,False,HAS_ERROR,2,True
+sv0231-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0231-wrong,2,CLARIFY,"[95, 137]",False,10,False,HAS_ERROR,4,False
+sv0233-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0233-wrong,2,CORRECT,"[185, 280]",True,5,False,HAS_ERROR,3,True
+sv0239-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0239-wrong,0,CLARIFY,"[0, 81]",True,7,False,HAS_ERROR,1,False
+sv0240-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0240-wrong,2,CLARIFY,"[246, 310]",False,5,False,HAS_ERROR,4,False
+sv0241-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0241-wrong,1,CORRECT,"[201, 275]",False,5,False,HAS_ERROR,3,True
+sv0243-wrong,3,CLARIFY,"[95, 137]",True,10,False,HAS_ERROR,4,False
+sv0244-correct,,CLARIFY,"[0, 62]",False,4,False,HAS_ERROR,1,False
+sv0244-wrong,2,CLARIFY,"[181, 259]",True,4,False,HAS_ERROR,2,False
+sv0255-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0255-wrong,1,CLARIFY,"[112, 264]",False,3,False,HAS_ERROR,2,False
+sv0259-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0259-wrong,3,CLARIFY,"[280, 356]",True,5,False,HAS_ERROR,4,False
+sv0260-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0260-wrong,1,CLARIFY,"[81, 149]",True,5,False,HAS_ERROR,2,False
+sv0262-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0262-wrong,0,CORRECT,"[0, 97]",True,5,False,HAS_ERROR,1,True
+sv0265-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0265-wrong,3,CLARIFY,"[274, 332]",True,5,False,HAS_ERROR,4,False
+sv0266-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0266-wrong,0,CORRECT,"[0, 108]",True,4,False,HAS_ERROR,1,True
+sv0271-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0271-wrong,3,CORRECT,"[181, 257]",True,5,False,HAS_ERROR,4,True
+sv0276-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0276-wrong,2,CLARIFY,"[209, 297]",False,5,False,HAS_ERROR,4,False
+sv0282-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0282-wrong,2,CLARIFY,"[109, 155]",True,7,False,HAS_ERROR,3,False
+sv0293-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0293-wrong,1,CLARIFY,"[46, 95]",True,6,False,HAS_ERROR,2,False
+sv0302-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0302-wrong,1,CORRECT,"[96, 170]",True,5,False,HAS_ERROR,2,True
+sv0306-correct,,CONFIRM,,False,1,True,NO_ERROR,,False
+sv0306-wrong,1,CLARIFY,"[93, 196]",True,4,False,HAS_ERROR,2,False
+sv0313-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0313-wrong,2,CORRECT,"[0, 85]",False,4,False,HAS_ERROR,1,True
+sv0332-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0332-wrong,1,CORRECT,"[168, 266]",True,5,False,HAS_ERROR,3,True
+sv0333-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0333-wrong,2,CLARIFY,"[240, 331]",True,5,False,HAS_ERROR,3,False
+sv0341-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0341-wrong,3,CLARIFY,"[255, 345]",True,5,False,HAS_ERROR,4,False
+sv0343-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0343-wrong,2,CLARIFY,"[240, 331]",True,4,False,HAS_ERROR,3,False
+sv0356-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0356-wrong,1,CLARIFY,"[46, 116]",True,7,False,HAS_ERROR,2,False
+sv0357-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0357-wrong,3,CLARIFY,"[356, 358]",False,5,False,HAS_ERROR,5,False
+sv0361-correct,,CLARIFY,"[130, 199]",False,4,False,NOT_SURE,2,False
+sv0361-wrong,3,CORRECT,"[216, 293]",True,6,False,HAS_ERROR,4,True
+sv0362-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0362-wrong,1,CLARIFY,"[0, 73]",False,5,False,HAS_ERROR,1,False
+sv0363-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0363-wrong,6,CLARIFY,"[217, 247]",False,9,False,HAS_ERROR,6,False
+sv0365-correct,,CLARIFY,"[324, 478]",False,4,False,HAS_ERROR,4,False
+sv0365-wrong,3,CORRECT,"[253, 324]",True,4,False,HAS_ERROR,4,True
+sv0368-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0368-wrong,2,CORRECT,"[105, 207]",True,5,False,HAS_ERROR,3,True
+sv0369-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0369-wrong,0,CLARIFY,"[0, 129]",True,4,False,HAS_ERROR,1,False
+sv0370-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0370-wrong,1,CLARIFY,"[46, 95]",True,6,False,HAS_ERROR,2,False
+sv0379-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0379-wrong,1,CORRECT,"[195, 326]",True,3,False,HAS_ERROR,2,True
+sv0384-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0384-wrong,3,CORRECT,"[0, 40]",False,7,False,HAS_ERROR,1,True
+sv0385-correct,,CLARIFY,"[87, 188]",False,5,False,NOT_SURE,2,False
+sv0385-wrong,0,CORRECT,"[0, 77]",True,4,False,HAS_ERROR,1,True
+sv0390-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0390-wrong,2,CLARIFY,"[81, 188]",False,5,False,HAS_ERROR,2,False
+sv0391-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0391-wrong,3,CORRECT,"[225, 310]",False,5,False,HAS_ERROR,3,True
+sv0397-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0397-wrong,2,CORRECT,"[110, 174]",True,6,False,HAS_ERROR,3,True
+sv0398-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0398-wrong,1,CORRECT,"[173, 270]",False,6,False,HAS_ERROR,4,True
+sv0403-wrong,0,CORRECT,"[0, 115]",True,5,False,HAS_ERROR,1,True
+sv0407-correct,,CONFIRM,,False,1,True,NO_ERROR,,False
+sv0407-wrong,2,CORRECT,"[225, 310]",True,5,False,HAS_ERROR,3,True
+sv0413-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0413-wrong,2,CLARIFY,"[142, 173]",False,10,False,HAS_ERROR,4,False
+sv0423-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0423-wrong,6,CLARIFY,"[367, 463]",False,5,False,HAS_ERROR,4,False
+sv0427-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0427-wrong,0,CORRECT,"[0, 82]",True,6,False,HAS_ERROR,1,True
+sv0435-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0435-wrong,1,CORRECT,"[0, 82]",False,6,False,HAS_ERROR,1,True
+sv0438-correct,,CLARIFY,"[144, 319]",False,3,False,NOT_SURE,2,False
+sv0438-wrong,0,CLARIFY,"[222, 345]",False,5,False,HAS_ERROR,3,False
+sv0439-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0439-wrong,3,CLARIFY,"[129, 256]",False,5,False,HAS_ERROR,3,False
+sv0441-wrong,7,CLARIFY,"[367, 463]",True,5,False,HAS_ERROR,4,False
+sv0443-correct,,CLARIFY,"[83, 176]",False,5,False,HAS_ERROR,2,False
+sv0443-wrong,1,CORRECT,"[107, 197]",True,4,False,HAS_ERROR,2,True
+sv0446-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0446-wrong,1,CLARIFY,"[164, 305]",False,4,False,HAS_ERROR,3,False
+sv0448-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0448-wrong,0,CLARIFY,"[222, 345]",False,5,False,HAS_ERROR,3,False
+sv0449-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0449-wrong,0,CLARIFY,"[177, 250]",False,4,False,HAS_ERROR,2,False
+sv0459-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0459-wrong,2,CLARIFY,"[177, 250]",False,4,False,HAS_ERROR,2,False
+sv0461-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0461-wrong,4,CLARIFY,"[284, 338]",True,6,False,HAS_ERROR,5,False
+sv0463-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0463-wrong,0,CLARIFY,"[251, 317]",False,4,False,HAS_ERROR,3,False
+sv0475-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0475-wrong,1,CORRECT,"[107, 197]",True,4,False,HAS_ERROR,2,True
+sv0480-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0480-wrong,0,CLARIFY,"[251, 317]",False,4,False,HAS_ERROR,3,False
+sv0483-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0483-wrong,4,CLARIFY,"[284, 338]",True,6,False,HAS_ERROR,5,False
+sv0485-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0485-wrong,1,CLARIFY,"[164, 305]",False,4,False,HAS_ERROR,3,False
+sv0489-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0489-wrong,1,CLARIFY,"[164, 305]",False,4,False,HAS_ERROR,3,False
+sv0494-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0494-wrong,3,CLARIFY,"[367, 463]",False,5,False,HAS_ERROR,4,False
+sv0496-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0496-wrong,1,CORRECT,"[107, 197]",True,4,False,HAS_ERROR,2,True
+sv0497-wrong,0,CLARIFY,"[177, 250]",False,4,False,HAS_ERROR,2,False
+sv0502-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0502-wrong,1,CLARIFY,"[164, 305]",False,4,False,HAS_ERROR,3,False
+sv0503-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0503-wrong,1,CLARIFY,"[222, 345]",True,5,False,HAS_ERROR,3,False
+sv0507-wrong,1,CLARIFY,"[222, 345]",True,5,False,HAS_ERROR,3,False
+sv0515-wrong,1,CORRECT,"[107, 197]",True,4,False,HAS_ERROR,2,True
+sv0524-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0524-wrong,0,CORRECT,"[0, 64]",True,5,False,HAS_ERROR,1,True
+sv0547-correct,,CLARIFY,"[295, 344]",False,5,False,NOT_SURE,4,False
+sv0547-wrong,0,CORRECT,"[0, 82]",True,6,False,HAS_ERROR,1,True
+sv0551-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0551-wrong,1,CORRECT,"[0, 64]",False,5,False,HAS_ERROR,1,True
+sv0552-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0552-wrong,0,CORRECT,"[0, 82]",True,6,False,HAS_ERROR,1,True
+sv0570-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0570-wrong,5,CLARIFY,"[178, 270]",False,11,False,HAS_ERROR,5,False
+sv0574-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0574-wrong,2,CLARIFY,"[119, 197]",True,5,False,HAS_ERROR,3,False
+sv0595-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0595-wrong,0,CORRECT,"[0, 58]",True,5,False,HAS_ERROR,1,True
+sv0597-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0597-wrong,2,CLARIFY,"[163, 249]",True,5,False,HAS_ERROR,3,False
+sv0601-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0601-wrong,3,CLARIFY,"[240, 285]",True,8,False,HAS_ERROR,4,False
+sv0602-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0602-wrong,1,CLARIFY,"[47, 99]",True,7,False,HAS_ERROR,2,False
+sv0611-correct,,CLARIFY,"[87, 188]",False,5,False,NOT_SURE,2,False
+sv0611-wrong,0,CORRECT,"[0, 77]",True,4,False,HAS_ERROR,1,True
+sv0612-correct,,CONFIRM,,False,6,False,NO_ERROR,,False
+sv0612-wrong,0,CLARIFY,"[153, 369]",False,3,False,HAS_ERROR,2,False
+sv0613-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0613-wrong,1,CORRECT,"[52, 117]",True,5,False,HAS_ERROR,2,True
+sv0624-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0624-wrong,2,CLARIFY,"[119, 197]",True,5,False,HAS_ERROR,3,False
+sv0629-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0629-wrong,1,CLARIFY,"[98, 161]",False,6,False,HAS_ERROR,3,False
+sv0634-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0634-wrong,1,CLARIFY,"[49, 148]",False,6,False,HAS_ERROR,2,False
+sv0635-correct,,CLARIFY,"[57, 126]",False,3,False,HAS_ERROR,2,False
+sv0635-wrong,1,CORRECT,"[111, 234]",True,4,False,HAS_ERROR,2,True
+sv0640-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0640-wrong,2,CLARIFY,"[139, 271]",False,4,False,HAS_ERROR,2,False
+sv0646-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0646-wrong,3,CORRECT,"[0, 40]",False,7,False,HAS_ERROR,1,True
+sv0654-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0654-wrong,3,CORRECT,"[181, 271]",True,5,False,HAS_ERROR,4,True
+sv0656-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0656-wrong,3,CLARIFY,"[216, 297]",True,5,False,HAS_ERROR,4,False
+sv0658-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0658-wrong,2,CORRECT,"[201, 275]",True,5,False,HAS_ERROR,3,True
+sv0666-wrong,2,CLARIFY,"[142, 173]",False,10,False,HAS_ERROR,4,False
+sv0677-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0677-wrong,0,CLARIFY,"[258, 326]",False,6,False,HAS_ERROR,4,False
+sv0682-correct,,CLARIFY,"[30, 111]",False,4,False,NOT_SURE,2,False
+sv0682-wrong,4,CLARIFY,"[172, 264]",True,5,False,HAS_ERROR,3,False
+sv0703-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0703-wrong,2,CORRECT,"[98, 146]",True,6,False,HAS_ERROR,3,True
+sv0708-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0708-wrong,3,CLARIFY,"[120, 198]",False,8,False,HAS_ERROR,3,False
+sv0716-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0716-wrong,2,CORRECT,"[102, 211]",True,9,False,HAS_ERROR,3,True
+sv0722-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0722-wrong,3,CORRECT,"[157, 248]",True,5,False,HAS_ERROR,4,True
+sv0725-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0725-wrong,1,CORRECT,"[125, 225]",True,5,False,HAS_ERROR,2,True
+sv0726-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0726-wrong,1,CORRECT,"[86, 196]",True,4,False,HAS_ERROR,2,True
+sv0759-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0759-wrong,2,CLARIFY,"[203, 330]",True,4,False,HAS_ERROR,3,False
+sv0761-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0761-wrong,1,CORRECT,"[114, 187]",True,5,False,HAS_ERROR,2,True
+sv0763-wrong,1,CLARIFY,"[98, 161]",False,6,False,HAS_ERROR,3,False
+sv0772-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0772-wrong,1,CLARIFY,"[67, 149]",True,6,False,HAS_ERROR,2,False
+sv0777-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0777-wrong,0,CLARIFY,"[0, 100]",True,5,False,HAS_ERROR,1,False
+sv0783-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0783-wrong,0,CORRECT,"[0, 85]",True,4,False,HAS_ERROR,1,True
+sv0788-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0788-wrong,3,CLARIFY,"[136, 229]",False,5,False,HAS_ERROR,3,False
+sv0812-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0812-wrong,2,CLARIFY,"[67, 111]",True,6,False,HAS_ERROR,3,False
+sv0822-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0822-wrong,3,CLARIFY,"[182, 249]",True,6,False,HAS_ERROR,4,False
+sv0823-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0823-wrong,3,CORRECT,"[0, 90]",False,5,False,HAS_ERROR,1,True
+sv0824-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0824-wrong,1,CORRECT,"[43, 119]",True,5,False,HAS_ERROR,2,True
+sv0830-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0830-wrong,3,CLARIFY,"[171, 255]",True,5,False,HAS_ERROR,4,False
+sv0839-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0839-wrong,4,CLARIFY,"[152, 189]",True,9,False,HAS_ERROR,5,False
+sv0844-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0844-wrong,2,CLARIFY,"[189, 246]",True,5,False,HAS_ERROR,3,False
+sv0845-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0845-wrong,3,CLARIFY,"[180, 238]",True,7,False,HAS_ERROR,4,False
+sv0848-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0848-wrong,2,CLARIFY,"[0, 82]",False,6,False,HAS_ERROR,1,False
+sv0854-correct,,CONFIRM,,False,1,True,NO_ERROR,,False
+sv0854-wrong,2,CORRECT,"[140, 232]",True,5,False,HAS_ERROR,3,True
+sv0855-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0855-wrong,0,CORRECT,"[0, 66]",True,6,False,HAS_ERROR,1,True
+sv0862-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0862-wrong,5,CLARIFY,"[367, 463]",False,5,False,HAS_ERROR,4,False
+sv0866-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0866-wrong,0,CORRECT,"[107, 197]",False,4,False,HAS_ERROR,2,True
+sv0870-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0870-wrong,4,CLARIFY,"[284, 338]",True,6,False,HAS_ERROR,5,False
+sv0885-wrong,8,CLARIFY,"[367, 463]",False,5,False,HAS_ERROR,4,False
+sv0900-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0900-wrong,0,CORRECT,"[0, 64]",True,5,False,HAS_ERROR,1,True
+sv0901-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0901-wrong,6,CLARIFY,"[367, 463]",False,5,False,HAS_ERROR,4,False
+sv0903-correct,,CONFIRM,,False,5,False,NO_ERROR,,False
+sv0903-wrong,1,CORRECT,"[107, 197]",True,4,False,HAS_ERROR,2,True
+sv0904-wrong,1,CLARIFY,"[222, 345]",True,5,False,HAS_ERROR,3,False
+sv0910-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0910-wrong,6,CLARIFY,"[129, 256]",False,5,False,HAS_ERROR,3,False
+sv0916-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0916-wrong,0,CORRECT,"[0, 64]",True,5,False,HAS_ERROR,1,True
+sv0917-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0917-wrong,6,CLARIFY,"[129, 256]",False,5,False,HAS_ERROR,3,False
+sv0918-correct,,CLARIFY,"[307, 372]",False,6,False,NOT_SURE,5,False
+sv0918-wrong,1,CORRECT,"[0, 82]",False,6,False,HAS_ERROR,1,True
+sv0927-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0927-wrong,6,CLARIFY,"[129, 256]",False,5,False,HAS_ERROR,3,False
+sv0930-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0930-wrong,2,CLARIFY,"[89, 125]",True,6,False,HAS_ERROR,3,False
+sv0933-correct,,CONFIRM,,False,2,False,NO_ERROR,,False
+sv0933-wrong,1,CLARIFY,"[66, 138]",True,5,False,HAS_ERROR,2,False
+sv0938-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0938-wrong,1,CLARIFY,"[119, 197]",False,5,False,HAS_ERROR,3,False
+sv0942-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0942-wrong,0,CLARIFY,"[0, 73]",True,5,False,HAS_ERROR,1,False
+sv0944-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0944-wrong,1,CORRECT,"[195, 326]",True,3,False,HAS_ERROR,2,True
+sv0954-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0954-wrong,1,CLARIFY,"[0, 108]",False,4,False,HAS_ERROR,1,False
+sv0956-correct,,CLARIFY,"[48, 211]",False,6,False,NOT_SURE,2,False
+sv0956-wrong,3,CLARIFY,"[0, 41]",False,5,False,HAS_ERROR,1,False
+sv0957-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0957-wrong,0,CORRECT,"[157, 230]",False,4,False,HAS_ERROR,2,True
+sv0959-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0959-wrong,1,CLARIFY,"[48, 107]",True,5,False,HAS_ERROR,2,False
+sv0960-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0960-wrong,0,CORRECT,"[0, 125]",True,5,False,HAS_ERROR,1,True
+sv0966-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0966-wrong,2,CLARIFY,"[120, 198]",True,8,False,HAS_ERROR,3,False
+sv0979-wrong,2,CLARIFY,"[269, 280]",True,8,False,HAS_ERROR,4,False
+sv0980-correct,,CONFIRM,,False,4,False,NO_ERROR,,False
+sv0980-wrong,1,CORRECT,"[39, 126]",True,6,False,HAS_ERROR,2,True
+sv0994-correct,,CONFIRM,,False,3,False,NO_ERROR,,False
+sv0994-wrong,2,CLARIFY,"[102, 211]",True,9,False,HAS_ERROR,3,False
+sv0996-wrong,2,CLARIFY,"[142, 173]",False,10,False,HAS_ERROR,4,False

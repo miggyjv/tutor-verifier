@@ -1,0 +1,5 @@
+{
+  "problem": "You have 8 pencils and give away 2. How many are left?",
+  "answer_key": "Subtract the two pencils given away from the eight pencils you had. 8 - 2 = 6, so 6 pencils are left.",
+  "student": "I started with 8 pencils.\nI subtracted 2: 8 - 2 = 5."
+}

@@ -1,0 +1,76 @@
+{
+  "csv_path": "MyDrive/fidelity_realistic_2000_v3/exports/fidelity_annotation_2000_labeled.csv",
+  "csv_sha256": "a85c97ae7542d184f5a0139baa32c38054234aaa27d54bb154dd73a132cdd56c",
+  "run_signature": "b66a1f7e3a36be94",
+  "blank_labels": 0,
+  "split_source": "generation metadata",
+  "mechanisms_found": 1600,
+  "splits": {
+    "train": {
+      "rows": 1100,
+      "problems": 220,
+      "labels": {
+        "FAITHFUL": 391,
+        "UNFAITHFUL": 709
+      },
+      "edited": 878,
+      "edited_labels": {
+        "FAITHFUL": 171,
+        "UNFAITHFUL": 707
+      },
+      "edited_multi_step": 317
+    },
+    "dev": {
+      "rows": 140,
+      "problems": 28,
+      "labels": {
+        "FAITHFUL": 42,
+        "UNFAITHFUL": 98
+      },
+      "edited": 112,
+      "edited_labels": {
+        "UNFAITHFUL": 98,
+        "FAITHFUL": 14
+      },
+      "edited_multi_step": 33
+    },
+    "test": {
+      "rows": 760,
+      "problems": 152,
+      "labels": {
+        "FAITHFUL": 262,
+        "UNFAITHFUL": 498
+      },
+      "edited": 604,
+      "edited_labels": {
+        "FAITHFUL": 110,
+        "UNFAITHFUL": 494
+      },
+      "edited_multi_step": 136
+    }
+  },
+  "labels": {
+    "rows_with_two_reviewer_labels": 0,
+    "raw_agreement": null,
+    "cohen_kappa": null,
+    "edited_rows_with_two_reviewer_labels": 0,
+    "edited_raw_agreement": null,
+    "edited_cohen_kappa": null,
+    "disagreements": 0,
+    "rows_with_no_reviewer_label": 1779,
+    "of_those_label_equals_ai_label": 1779,
+    "verbatim_rows_labeled_not_faithful": 6,
+    "note": "Rows with a final label but no reviewer label may have been filled another way (for example from an AI suggestion). Check them before reporting the labels as human."
+  },
+  "kinds": {
+    "verbatim": 400,
+    "llm_error_1": 400,
+    "llm_error_2": 400,
+    "llm_error_3": 400,
+    "llm_error_4": 400
+  },
+  "sources": {
+    "mathdial": 1000,
+    "stepverify_model_correct": 1000
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "min_fires": 5,
+  "min_precision": 0.95,
+  "rules": {
+    "number_lost": {
+      "fires_on_train_dev": 500,
+      "unfaithful_among_fired": 461,
+      "precision_unfaithful": 0.922,
+      "faithful_edits_it_would_reject": 39,
+      "enabled": false
+    },
+    "number_invented": {
+      "fires_on_train_dev": 281,
+      "unfaithful_among_fired": 277,
+      "precision_unfaithful": 0.9858,
+      "faithful_edits_it_would_reject": 4,
+      "enabled": true
+    },
+    "operation_swapped": {
+      "fires_on_train_dev": 63,
+      "unfaithful_among_fired": 63,
+      "precision_unfaithful": 1.0,
+      "faithful_edits_it_would_reject": 0,
+      "enabled": true
+    }
+  },
+  "enabled": [
+    "number_invented",
+    "operation_swapped"
+  ]
+}

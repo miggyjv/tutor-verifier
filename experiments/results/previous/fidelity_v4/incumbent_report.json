@@ -1,0 +1,6 @@
+{
+  "bundle": "/content/drive/MyDrive/fidelity_realistic_2000_v3/fidelity_verifier/5a1854c854b60159/ranking_ensemble_7f6f923694f5/verifier_bundle",
+  "status": "could not load",
+  "error": "ValueError: Error parsing line b'\\x0e' in /content/drive/MyDrive/fidelity_realistic_2000_v3/fidelity_verifier/5a1854c854b60159/ranking_ensemble_7f6f923694f5/verifier_bundle/incumbent/encoder/spm.model",
+  "note": "The bundle's slow DeBERTa tokenizer (encoder/spm.model) failed to load under Colab's current transformers. Install the bundle's own requirements.txt in a separate environment to score it again."
+}
