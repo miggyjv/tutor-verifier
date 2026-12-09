@@ -5,7 +5,7 @@ PY ?= .venv/bin/python
 # pipefail: a failing command fails the target even when its output goes through tee
 LOG = set -o pipefail && mkdir -p logs && $(PY) -u
 
-.PHONY: setup test demo data data-hard preflight plan experiments hard-plan hard ablation rewrites report pointing train-fidelity serve docker
+.PHONY: setup test demo data data-hard preflight plan experiments hard-plan hard fermat-data fermat-plan fermat-dev fermat-test fermat-report ablation rewrites report pointing train-fidelity serve docker
 
 setup:                       ## virtualenv with everything needed to run, train and test
 	python3 -m venv .venv
@@ -31,6 +31,23 @@ hard-plan:                   ## hard mode: what will run and its cost; spends no
 
 hard:                        ## hard mode: pipeline, 27B and Opus on competition problems; resumable
 	$(LOG) -m experiments.run_hard 2>&1 | tee logs/hard.log
+
+fermat-data:                 ## FERMAT (handwritten): download and audit; free
+	.venv/bin/pip install -q "datasets>=2.19" pillow
+	$(LOG) -m data.fermat download 2>&1 | tee logs/fermat_data.log
+	$(PY) -m data.fermat audit | tee -a logs/fermat_data.log
+
+fermat-plan:                 ## FERMAT: cost of every phase; spends nothing
+	$(PY) -m experiments.fermat plan
+
+fermat-dev:                  ## FERMAT: reading, rewrites, fidelity labels + retraining, every config on dev, choices frozen
+	$(LOG) -m experiments.fermat dev 2>&1 | tee logs/fermat_dev.log
+
+fermat-test:                 ## FERMAT: the frozen plan on the test split, once; then the report
+	$(LOG) -m experiments.fermat test 2>&1 | tee logs/fermat_test.log
+
+fermat-report:               ## FERMAT: rebuild the report from what has run
+	$(PY) -m experiments.fermat score
 
 pointing:                    ## free: how long the pointed spans are and how much lies inside the labelled step
 	$(PY) -m experiments.pointing

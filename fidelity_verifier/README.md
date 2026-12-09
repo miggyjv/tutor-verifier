@@ -59,3 +59,10 @@ Copy the original run's reply cache from Drive (`fidelity_realistic_2000_v3/fide
 (rules decided on train+dev, evidence sets compared by problem-grouped cross-validation, the twelve-variant search,
 one test evaluation, error analysis, the bundle, and a round trip that reloads the bundle and checks it reproduces
 the scores). The NLI stage needs a GPU; drop `--no-nli` only on a machine that has one.
+
+## Retraining with FERMAT
+
+`python -m experiments.fermat dev` writes FERMAT's automatically labeled rewrites next to the grade-school labels
+(`data/fidelity/combined/`), retrains with the same pipeline (reusing every cached judge reply), and installs the result
+as `bundle_fermat/`; the shipped `bundle/` is not touched. Its test metrics are reported by data source, so the
+grade-school test (152 problems) shows whether anything got worse and the FERMAT test whether it got better.

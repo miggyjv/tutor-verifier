@@ -28,6 +28,17 @@ def slug(model: str) -> str:
 REQUIRED_REASONING_TOKENS = 1024     # the minimum thinking budget Anthropic accepts
 
 
+def complete_image(model: str, system: str, text: str, image: bytes, max_tokens: int, temperature=None,
+                   mime: str = "image/png"):
+    """complete() with an image after the text (OpenRouter models only: ids with a slash)."""
+    import base64
+    if not is_openrouter(model):
+        raise ValueError("Image inputs go through OpenRouter: use a model id with a slash.")
+    content = [{"type": "text", "text": text},
+               {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{base64.b64encode(image).decode()}"}}]
+    return complete(model, system, content, max_tokens, temperature=temperature)
+
+
 def complete(model: str, system: str, user: str, max_tokens: int, client=None,
              temperature: float | None = None) -> tuple[str, dict]:
     """Returns (visible text, meta). meta: provider, stop_reason, input_tokens, output_tokens,

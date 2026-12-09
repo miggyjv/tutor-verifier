@@ -1,0 +1,87 @@
+{
+ "records": 2244,
+ "columns": [
+  "_hf_split",
+  "_id",
+  "_image",
+  "annot_id",
+  "domain_code",
+  "grade",
+  "handwriting_style",
+  "has_error",
+  "image_quality",
+  "img_id",
+  "is_table",
+  "new_custom_id",
+  "new_pert_id",
+  "orig_a",
+  "orig_q",
+  "pert_a",
+  "pert_reasoning",
+  "rotation",
+  "subdomain_code"
+ ],
+ "detected_fields": {
+  "question": "orig_q",
+  "key": "orig_a",
+  "written": "pert_a",
+  "reasoning": "pert_reasoning",
+  "category": null,
+  "subcategory": null,
+  "quality": "image_quality",
+  "id": null
+ },
+ "example": {
+  "new_custom_id": "img_486_pert_5.1",
+  "grade": "c07",
+  "domain_code": "alg",
+  "subdomain_code": "leq",
+  "is_table": false,
+  "handwriting_style": false,
+  "image_quality": false,
+  "rotation": "default",
+  "new_pert_id": 5.1,
+  "annot_id": 16,
+  "img_id": 486,
+  "orig_q": "Consider the following situation: Raju's father's age is 5 years more than three times Raju's age. Raju's father is 44 years old. Set up an equation to find Raj",
+  "orig_a": " We do not know Raju's age. Let us take it to be \\( y \\) years. Three times Raju's age is \\( 3y \\) years. Raju's father's age is 5 years more than \\( 3y \\); tha",
+  "pert_a": " We do not know Raju's age. Let us take it to be \\textcolor{red}{x} years. Three times Raju's age is \\textcolor{red}{3x} years. Raju's father's age is 5 years m",
+  "pert_reasoning": " The variable \\( y \\) has been superficially changed to \\( x \\) throughout the solution without explanation. This aligns with the superficial variable changes p",
+  "has_error": false,
+  "_id": "train-0",
+  "_hf_split": "train",
+  "_image": "data/raw/fermat/images/train-0.png"
+ },
+ "categories": {
+  "None": 2244
+ },
+ "subcategories": {
+  "None": 2244
+ },
+ "valid_keywords": [
+  "superficial",
+  "no error",
+  "no_error",
+  "equivalent",
+  "cosmetic",
+  "harmless"
+ ],
+ "kept_and_dropped": {
+  "kept": 2234,
+  "flawed but identical to the original line by line (cannot locate the mistake)": 10
+ },
+ "by_split": {
+  "dev/flawed": 446,
+  "fid_train/flawed": 916,
+  "test/flawed": 872
+ },
+ "used_per_split": {
+  "fid_train": 600,
+  "dev": 200,
+  "test": 400
+ },
+ "problems": [
+  "No valid solutions were found from the category keywords: set valid_keywords in data/fermat/config.json after reading the categories above."
+ ],
+ "mean_lines": 12.8
+}

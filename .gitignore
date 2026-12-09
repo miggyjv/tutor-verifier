@@ -1,6 +1,8 @@
 # Data that comes from elsewhere: download with `python -m data.download`, or copy from Drive (data/fidelity/README.md)
 data/raw/
 data/fidelity/raw/
+data/fidelity/fermat/
+data/fidelity/combined/
 data/eval/
 
 # Local runs and per-turn outputs (they can contain student text)

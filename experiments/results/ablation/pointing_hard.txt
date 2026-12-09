@@ -1,0 +1,8 @@
+config           corrections median span  inside labelled step  valid told wrong
+single_27b               385          98                 62.7%                13
+single_opus              439          74                 77.7%                38
+quotes_math              343         127                 62.9%                42
+v2_quotes_llm            442          74                 74.4%                62
+v2_quotes_math           344          75                 80.7%                40
+v2_full                  345          76                 80.9%                40
+v2_full_ens              324          71                 72.0%                11

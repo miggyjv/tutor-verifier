@@ -423,6 +423,10 @@ def main(work: Path):
         "test_average_precision": average_precision(y_test, s_raw_test),
         "test_auroc": roc_auc(y_test, s_raw_test),
         "incumbent": at(y_test, inc_approve, 0.5) if have_inc else None,
+        # per data source (grade-school annotation set, FERMAT), so a mixed test set can be read separately
+        "by_source": {src: at([r["y"] for r, _ in grp], np.array([sc for _, sc in grp]), approve_t)
+                      for src in sorted({r["source"] or "(none)" for r in test})
+                      for grp in [[(r, sc) for r, sc in zip(test, s_test) if (r["source"] or "(none)") == src]]},
         "note": "The test problems were inspected in earlier rounds of this project; treat as follow-up evidence.",
     }
     atomic_json(run / "test_metrics.json", clean(test_metrics))

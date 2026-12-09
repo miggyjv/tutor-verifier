@@ -58,34 +58,22 @@ Whatever the policy, a correction names the step by the student's exact characte
 
 ## Results so far
 
-All numbers are on held-out test sets: StepVerify test (362 turns), ProcessBench GSM8K held-out (180), MR-GSM8K
-test (400), 942 turns in all. Every system ends in the same controller head. Details and every configuration:
-`experiments/results/ablation/summary.md`.
+Correct actions on held-out turns (details: `experiments/results/ablation/summary.md` and `hard_summary.md`):
 
-| system | correct action | cost / turn |
-|---|---|---|
-| first pipeline: 9B parser rewrites graded as written | 78.7% | $0.0003 |
-| deployed default before v2: math verifier on the student's quoted spans | 81.4% | $0.0004 |
-| **v2: finer steps, corrections narrowed to the wrong words** | **86.1%** | $0.0003 |
-| one 27B call on the raw text | 86.0% | $0.0002 |
-| one Opus call on the raw text (733 of 942 turns) | 86.6% | $0.0058 |
+| system | grade school (942) | competition problems (869) | cost / turn (grade school) |
+|---|---|---|---|
+| the pipeline (all components) | 85.5% | 73.3% | $0.0013 |
+| pipeline without math verifier and ensemble | 86.1% | **79.3%** | $0.0009 |
+| one 27B call on the raw text | 86.0% | 75.9% | $0.0002 |
+| one Opus call on the raw text | 87.0% | **84.0%** | $0.0058 |
 
-- **v2 improves on the project's own pipeline** decisively: against the previous default, 53 turns only v2 got
-  right v 9 only the old one did (exact McNemar p = 1e-8).
-- **v2 ties a single 27B call** on accuracy, confirmed on 593 MR-GSM8K turns nothing had been tuned or scored on
-  (87.2% v 87.4% for v2 + ensemble), and **points at under half as much text** (median 30 v 70 characters) with
-  the same share of the pointer inside the labelled step (about 71%).
-- **Opus is level with the 27B** at about 28 times the cost. On the turns where all three systems are wrong, they
-  mostly point at the same text and disagree with the label: the remaining headroom on these grade-school sets is
-  largely label ambiguity (StepVerify's teachers disagree on the first wrong step 47% of the time). Hard mode
-  (below) tests competition problems, where the models themselves still make mistakes.
-- **Rewrites:** grading the 9B parser's rewrites as written cost 5 to 6 points (they hid students' mistakes); the
-  fidelity verifier blocks them. A 27B rewriter that only spells out calculations is safe but adds nothing, so on
-  these sets grading the student's own words is as good as grading approved rewrites.
-
-**Fidelity verifier** (152 held-out problems, 110 faithful and 494 unfaithful rewrites): the shipped bundle approves
-72 faithful and 7 unfaithful rewrites (precision 91%), against 68 and 95 (42%) for the project's earlier verifier.
-See [`fidelity_verifier/README.md`](fidelity_verifier/README.md).
+- On grade-school problems every competent system is level; two thirds of each system's errors are shared, mostly
+  corrections at which all systems point at the same text and disagree with the label.
+- On competition problems the systems separate: Opus leads by 8 points; without its cautious components the pipeline
+  beats the single 27B call (p = 0.03) but tells valid work it is wrong more often (61 v 13).
+- Precise pointing (corrections narrowed to the wrong words) adds about 3 points and halves the pointed text.
+- The fidelity verifier is a safeguard: it recovers the 4.6 points an aggressive rewriter costs, and approves
+  rewrites at 91% precision on held-out problems.
 
 ## Hard mode
 
@@ -103,6 +91,22 @@ tail -f logs/hard.log
 ```
 
 Report: `experiments/results/ablation/hard_summary.md`.
+
+## Handwritten solutions (FERMAT)
+
+Tutoring on photos of handwritten work: a cheap vision model reads the page, and the question is whether cleaning up
+that reading helps and whether the fidelity verifier keeps the cleanup honest. Uses FERMAT (`ai4bharat/FERMAT`), with
+its LaTeX transcription as the reference for reading quality and the planted mistakes as labels. Everything is chosen
+on a development split, frozen, then run once on the test split.
+
+```bash
+make fermat-data      # free: download + audit (fields, classes, gold steps, splits); check the audit first
+make fermat-plan      # cost of every phase
+nohup make fermat-dev > /dev/null 2>&1 &    # reading, rewrites, fidelity labels + retraining, dev run, choices frozen
+make fermat-test      # the frozen plan on the test split, once
+```
+
+Report: `experiments/results/fermat/summary.md`. Details: `experiments/README.md`.
 
 ## Rerunning everything
 

@@ -26,6 +26,18 @@ If a step needs neither change, copy it unchanged. Return JSON only, one entry p
 {"steps": [{"id": "S1", "text": "..."}, {"id": "S2", "text": "..."}]}"""
 
 
+TIDY_SYSTEM = """You clean up a student's math steps that were transcribed from handwriting by OCR. The transcription
+can contain recognition glitches: misread or doubled symbols, broken LaTeX, merged or split words, stray characters.
+
+Rewrite each step as clean, readable math, fixing a glitch only where the student's intended writing is clear from
+the step itself and its neighbours. The student's mathematics must stay exactly as they wrote it: keep every number,
+operation, result and conclusion, including wrong ones. A student's mistake is not a transcription glitch.
+
+If a step needs no cleanup, copy it unchanged. Return JSON only, one entry per step, same ids, same order:
+{"steps": [{"id": "S1", "text": "..."}, {"id": "S2", "text": "..."}]}"""
+REWRITERS = {"careful": REWRITE_SYSTEM, "tidy": TIDY_SYSTEM}
+
+
 def rewrite_prompt(problem: str, steps) -> str:
     lines = "\n".join(f"{s.id}: {s.source_quote.strip()}" for s in steps)
     return f"PROBLEM\n{problem.strip()}\n\nSTUDENT'S STEPS\n{lines}"
@@ -55,10 +67,11 @@ def parse_rewrite(text: str, steps) -> dict | None:
     return {"steps": out}
 
 
-def explicit_rewrite(model: str, problem: str, steps, usage: dict | None = None) -> dict:
-    """Returns {"steps": [{"id", "source_quote", "text"}]}; on an unusable reply, the quotes themselves."""
+def explicit_rewrite(model: str, problem: str, steps, usage: dict | None = None, style: str = "careful") -> dict:
+    """Returns {"steps": [{"id", "source_quote", "text"}]}; on an unusable reply, the quotes themselves.
+    style: "careful" (spell out stated calculations, resolve references) or "tidy" (clean up OCR glitches)."""
     from math_verifier.llm import complete
-    text, meta = complete(model, REWRITE_SYSTEM, rewrite_prompt(problem, steps),
+    text, meta = complete(model, REWRITERS[style], rewrite_prompt(problem, steps),
                           max_tokens=120 * len(steps) + 400, temperature=0.0)
     if usage is not None:
         usage["cost_usd"] = usage.get("cost_usd", 0.0) + ((meta or {}).get("cost_usd") or 0.0)

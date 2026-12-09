@@ -71,6 +71,24 @@ OpenRouter accounts are rate-limited on it. `make hard-plan` shows the cost firs
 `python -m experiments.pointing` (or `make pointing`) reports, for any splits, the median length of each config's
 pointed span, how much of it lies inside the labelled step, and how often valid work was told it was wrong.
 
+## Handwritten solutions: FERMAT (`fermat.py`)
+
+1. **Reading.** Two cheap vision models (`TV_FERMAT_READERS`, default Gemini Flash-Lite and Qwen2.5-VL-32B; check the
+   ids with `python -m experiments.models vl`) transcribe the development images; the one closer to FERMAT's own LaTeX
+   is chosen. It reads every split; the other reads dev and test again, so the two readings can be compared.
+2. **Rewrites.** Each reading is split into steps and rewritten three ways: an OCR cleanup ("tidy", 27B), the careful
+   27B rewriter, and the 9B parser's edit mode.
+3. **Fidelity.** Rewrites of flawed solutions are labeled automatically from where the planted mistake is (a rewrite
+   that loses it is unfaithful), the verifier is retrained on grade-school plus FERMAT labels
+   (`fidelity_verifier/bundle_fermat/`), and both verifiers are scored on held-out FERMAT rewrites. A sheet of 150
+   automatic labels (`outputs/fermat/handcheck.csv`) lets you measure how often they are right.
+4. **Pipeline.** On dev: FERMAT's transcription (upper bound), the raw reading, the cleanup trusted, gated by the shipped
+   verifier, gated by the retrained one, plus asking when the two readings disagree, plus the math verifier; one 27B
+   call on the reading. "The pipeline" is chosen on dev (most correct actions without telling valid work it is wrong
+   more often than the 27B call), the plan and five hypotheses are frozen (`results/fermat/plan.json`), and the test
+   split runs once, adding Opus on the reading and Opus seeing the image. `fermat test` refuses to run if the code or
+   the test split changed after the freeze.
+
 ## 2. The student's words v rewrites (`rewrites.py`)
 
 The controller with the math verifier, under `guarded` (original words), `graded-edits` (approved rewrites) and

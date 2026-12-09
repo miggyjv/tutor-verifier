@@ -19,11 +19,11 @@ dependencies = [
 
 [project.optional-dependencies]
 deploy = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
-data = ["datasets>=2.19", "openpyxl>=3.1"]
+data = ["datasets>=2.19", "openpyxl>=3.1", "pillow>=10"]
 experiments = ["pandas>=2.0"]
 hard = ["math-verify[antlr4_13_2]>=0.5"]
 train = ["datasets>=2.19", "openpyxl>=3.1", "pandas>=2.0", "transformers>=4.44", "sentencepiece", "protobuf"]
-dev = ["pytest>=8", "fastapi>=0.110", "httpx>=0.28"]
+dev = ["pytest>=8", "fastapi>=0.110", "httpx>=0.28", "pillow>=10"]
 
 [project.scripts]
 tutor = "controller.cli:main"

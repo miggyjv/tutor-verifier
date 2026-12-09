@@ -1,0 +1,6 @@
+{
+  "fields": {},
+  "valid_keywords": ["superficial", "no error", "no_error", "equivalent", "cosmetic", "harmless"],
+  "drop_bad_images": false,
+  "max": {"fid_train": 600, "dev": 200, "test": 400}
+}
