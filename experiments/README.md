@@ -61,6 +61,16 @@ labelled step, because the 9B parser merged steps. Version 2 adds three things:
 Every v2 choice is made on the dev splits; the test sets are scored once with it. The table's last column compares
 each config with the single 27B call on the same turns (exact McNemar).
 
+### Hard mode (`run_hard.py`)
+
+The same harness on competition problems: `hard_math`, `hard_olympiad`, `hard_omni` (300 turns each, from
+`data/hard.py`). It runs the single 27B call, the old default, the v2 configs and Opus, with symbolic answer
+matching and the number check off (`ablation.HARD_ENV`). Opus runs last and with two parallel calls, because new
+OpenRouter accounts are rate-limited on it. `make hard-plan` shows the cost first.
+
+`python -m experiments.pointing` (or `make pointing`) reports, for any splits, the median length of each config's
+pointed span, how much of it lies inside the labelled step, and how often valid work was told it was wrong.
+
 ## 2. The student's words v rewrites (`rewrites.py`)
 
 The controller with the math verifier, under `guarded` (original words), `graded-edits` (approved rewrites) and

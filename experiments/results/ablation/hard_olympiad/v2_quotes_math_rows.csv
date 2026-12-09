@@ -1,0 +1,301 @@
+id,gold_first_error_0based,action,pointed_span,outcome,rewritten,fidelity_label,backing,cost_usd
+olympiadbench:olympiadbench-103,0,CLARIFY,"[498, 639]",clarify_wrong,False,,,0.002246
+olympiadbench:olympiadbench-107,7,CORRECT,"[454, 573]",correct_wrong_step,False,,model only,0.001123
+olympiadbench:olympiadbench-11,2,CLARIFY,"[1233, 1302]",clarify_wrong,False,,,0.002691
+olympiadbench:olympiadbench-112,1,CLARIFY,"[847, 888]",clarify_wrong,False,,,0.006597
+olympiadbench:olympiadbench-117,7,CLARIFY,"[1359, 1370]",clarify_wrong,False,,,0.003699
+olympiadbench:olympiadbench-119,1,CORRECT,"[689, 761]",correct_right_step,False,,model only,0.001436
+olympiadbench:olympiadbench-124,2,CORRECT,"[460, 530]",correct_right_step,False,,model only,0.002033
+olympiadbench:olympiadbench-134,3,CLARIFY,"[869, 971]",clarify_wrong,False,,,0.00301
+olympiadbench:olympiadbench-136,2,CORRECT,"[796, 1010]",correct_wrong_step,False,,model only,0.00156
+olympiadbench:olympiadbench-139,4,CORRECT,"[507, 515]",correct_right_step,False,,model only,0.001734
+olympiadbench:olympiadbench-152,0,CORRECT,"[561, 619]",correct_right_step,False,,same stage,0.001595
+olympiadbench:olympiadbench-154,3,CORRECT,"[1272, 1291]",correct_wrong_step,False,,model only,0.003008
+olympiadbench:olympiadbench-158,0,CORRECT,"[0, 218]",correct_right_step,False,,4 of 5 readings,0.0036
+olympiadbench:olympiadbench-159,13,CORRECT,"[2184, 2244]",correct_right_step,False,,model only,0.003098
+olympiadbench:olympiadbench-167,1,CORRECT,"[319, 325]",correct_right_step,False,,4 of 5 readings,0.002046
+olympiadbench:olympiadbench-169,1,CORRECT,"[441, 578]",correct_right_step,False,,model only,0.001664
+olympiadbench:olympiadbench-178,3,CORRECT,"[744, 809]",correct_right_step,False,,model only,0.001586
+olympiadbench:olympiadbench-186,5,CORRECT,"[733, 963]",correct_wrong_step,False,,model only,0.00118
+olympiadbench:olympiadbench-187,4,CORRECT,"[724, 1049]",correct_right_step,False,,model only,0.001255
+olympiadbench:olympiadbench-19,3,CORRECT,"[713, 896]",correct_right_step,False,,4 of 5 readings,0.002748
+olympiadbench:olympiadbench-193,2,CORRECT,"[230, 282]",correct_right_step,False,,model only,0.001554
+olympiadbench:olympiadbench-197,2,CLARIFY,"[1209, 1291]",clarify_wrong,False,,,0.004426
+olympiadbench:olympiadbench-201,5,CORRECT,"[844, 856]",correct_right_step,False,,model only,0.001266
+olympiadbench:olympiadbench-202,1,CORRECT,"[380, 479]",correct_right_step,False,,model only,0.001534
+olympiadbench:olympiadbench-204,4,CLARIFY,"[416, 488]",clarify_wrong,False,,,0.003423
+olympiadbench:olympiadbench-207,7,CLARIFY,"[536, 827]",clarify_wrong,False,,,0.00271
+olympiadbench:olympiadbench-213,2,CLARIFY,"[806, 930]",clarify_wrong,False,,,0.002725
+olympiadbench:olympiadbench-214,7,CORRECT,"[1114, 1143]",correct_right_step,False,,same stage,0.002276
+olympiadbench:olympiadbench-215,3,CORRECT,"[673, 828]",correct_wrong_step,False,,model only,0.001096
+olympiadbench:olympiadbench-221,6,CORRECT,"[953, 1100]",correct_wrong_step,False,,model only,0.002116
+olympiadbench:olympiadbench-23,1,CORRECT,"[673, 786]",correct_right_step,False,,model only,0.001482
+olympiadbench:olympiadbench-232,4,CORRECT,"[144, 176]",correct_wrong_step,False,,model only,0.001064
+olympiadbench:olympiadbench-239,6,CORRECT,"[739, 742]",correct_right_step,False,,model only,0.001581
+olympiadbench:olympiadbench-250,4,CORRECT,"[1025, 1045]",correct_right_step,False,,model only,0.003238
+olympiadbench:olympiadbench-252,3,CORRECT,"[920, 1086]",correct_right_step,False,,model only,0.001336
+olympiadbench:olympiadbench-254,5,CLARIFY,"[2239, 2327]",clarify_wrong,False,,,0.003404
+olympiadbench:olympiadbench-257,2,CORRECT,"[348, 371]",correct_right_step,False,,model only,0.001793
+olympiadbench:olympiadbench-264,1,CORRECT,"[192, 485]",correct_right_step,False,,model only,0.001211
+olympiadbench:olympiadbench-268,2,CORRECT,"[806, 863]",correct_right_step,False,,model only,0.001144
+olympiadbench:olympiadbench-27,1,CORRECT,"[593, 688]",correct_right_step,False,,model only,0.001657
+olympiadbench:olympiadbench-272,3,CORRECT,"[850, 975]",correct_right_step,False,,model only,0.001994
+olympiadbench:olympiadbench-274,4,CORRECT,"[983, 1126]",correct_right_step,False,,model only,0.001866
+olympiadbench:olympiadbench-286,1,CORRECT,"[465, 513]",correct_right_step,False,,4 of 5 readings,0.003929
+olympiadbench:olympiadbench-29,1,CORRECT,"[604, 773]",correct_right_step,False,,model only,0.00153
+olympiadbench:olympiadbench-290,1,CORRECT,"[735, 911]",correct_wrong_step,False,,model only,0.001666
+olympiadbench:olympiadbench-295,1,CORRECT,"[491, 526]",correct_right_step,False,,model only,0.000748
+olympiadbench:olympiadbench-296,2,CORRECT,"[254, 279]",correct_right_step,False,,model only,0.000874
+olympiadbench:olympiadbench-297,3,CORRECT,"[754, 1013]",correct_wrong_step,False,,model only,0.001682
+olympiadbench:olympiadbench-303,5,CLARIFY,"[975, 1020]",clarify_wrong,False,,,0.002075
+olympiadbench:olympiadbench-315,5,CORRECT,"[2552, 2731]",correct_right_step,False,,4 of 5 readings,0.003419
+olympiadbench:olympiadbench-32,1,CORRECT,"[483, 560]",correct_right_step,False,,model only,0.000813
+olympiadbench:olympiadbench-323,2,CORRECT,"[1291, 1368]",correct_right_step,False,,model only,0.002247
+olympiadbench:olympiadbench-324,1,CORRECT,"[329, 459]",correct_right_step,False,,model only,0.000926
+olympiadbench:olympiadbench-328,4,CLARIFY,"[648, 734]",clarify_wrong,False,,,0.003028
+olympiadbench:olympiadbench-331,3,CLARIFY,"[1464, 1575]",clarify_wrong,False,,,0.002403
+olympiadbench:olympiadbench-332,1,CLARIFY,"[166, 185]",clarify_wrong,False,,,0.001525
+olympiadbench:olympiadbench-334,3,CORRECT,"[518, 601]",correct_right_step,False,,model only,0.001361
+olympiadbench:olympiadbench-335,0,CORRECT,"[356, 487]",correct_right_step,False,,model only,0.001486
+olympiadbench:olympiadbench-342,1,CLARIFY,"[270, 322]",clarify_wrong,False,,,0.004025
+olympiadbench:olympiadbench-347,2,CORRECT,"[727, 779]",correct_wrong_step,False,,model only,0.001119
+olympiadbench:olympiadbench-349,1,CLARIFY,"[362, 515]",clarify_wrong,False,,,0.003122
+olympiadbench:olympiadbench-352,1,CORRECT,"[534, 613]",correct_right_step,False,,model only,0.002017
+olympiadbench:olympiadbench-353,2,CORRECT,"[1644, 1763]",correct_right_step,False,,model only,0.001607
+olympiadbench:olympiadbench-354,3,CLARIFY,"[993, 1078]",clarify_wrong,False,,,0.003975
+olympiadbench:olympiadbench-357,3,CLARIFY,"[1376, 1466]",clarify_wrong,False,,,0.002872
+olympiadbench:olympiadbench-358,1,CORRECT,"[131, 300]",correct_right_step,False,,model only,0.00107
+olympiadbench:olympiadbench-364,1,CLARIFY,"[1031, 1057]",clarify_wrong,False,,,0.001739
+olympiadbench:olympiadbench-365,10,CORRECT,"[1457, 1482]",correct_wrong_step,False,,model only,0.001775
+olympiadbench:olympiadbench-367,9,CLARIFY,"[499, 608]",clarify_wrong,False,,,0.008637
+olympiadbench:olympiadbench-369,2,CORRECT,"[928, 1033]",correct_right_step,False,,model only,0.002361
+olympiadbench:olympiadbench-378,4,CORRECT,"[338, 344]",correct_right_step,False,,4 of 5 readings,0.00136
+olympiadbench:olympiadbench-380,0,CORRECT,"[386, 465]",correct_right_step,False,,model only,0.001841
+olympiadbench:olympiadbench-382,2,CLARIFY,"[1285, 1518]",clarify_wrong,False,,,0.002898
+olympiadbench:olympiadbench-384,2,CORRECT,"[1261, 1310]",correct_right_step,False,,model only,0.001802
+olympiadbench:olympiadbench-391,4,CORRECT,"[1439, 1523]",correct_right_step,False,,model only,0.002101
+olympiadbench:olympiadbench-401,3,CORRECT,"[811, 983]",correct_right_step,False,,same stage,0.001619
+olympiadbench:olympiadbench-410,4,CORRECT,"[700, 803]",correct_right_step,False,,4 of 5 readings,0.006036
+olympiadbench:olympiadbench-42,1,CLARIFY,"[1555, 1623]",clarify_wrong,False,,,0.003248
+olympiadbench:olympiadbench-424,11,CORRECT,"[1885, 2054]",correct_right_step,False,,model only,0.00187
+olympiadbench:olympiadbench-425,3,CORRECT,"[959, 1181]",correct_right_step,False,,model only,0.001513
+olympiadbench:olympiadbench-426,2,CORRECT,"[600, 612]",correct_right_step,False,,model only,0.001538
+olympiadbench:olympiadbench-440,1,CLARIFY,"[645, 683]",clarify_wrong,False,,,0.002451
+olympiadbench:olympiadbench-450,2,CORRECT,"[844, 856]",correct_right_step,False,,model only,0.001315
+olympiadbench:olympiadbench-456,0,CORRECT,"[283, 447]",correct_right_step,False,,4 of 5 readings,0.00359
+olympiadbench:olympiadbench-457,4,CLARIFY,"[1027, 1034]",clarify_wrong,False,,,0.002569
+olympiadbench:olympiadbench-458,9,CORRECT,"[2536, 2727]",correct_wrong_step,False,,4 of 5 readings,0.005397
+olympiadbench:olympiadbench-46,4,CORRECT,"[1611, 1624]",correct_right_step,False,,model only,0.001948
+olympiadbench:olympiadbench-465,4,CORRECT,"[1331, 1343]",correct_right_step,False,,model only,0.001822
+olympiadbench:olympiadbench-468,4,CORRECT,"[396, 514]",correct_wrong_step,False,,model only,0.001446
+olympiadbench:olympiadbench-471,4,CLARIFY,"[2206, 2317]",clarify_wrong,False,,,0.002718
+olympiadbench:olympiadbench-472,2,CORRECT,"[749, 959]",correct_right_step,False,,model only,0.00138
+olympiadbench:olympiadbench-475,4,CORRECT,"[1097, 1198]",correct_right_step,False,,model only,0.002546
+olympiadbench:olympiadbench-481,8,CORRECT,"[726, 964]",correct_wrong_step,False,,4 of 5 readings,0.002219
+olympiadbench:olympiadbench-488,1,CORRECT,"[627, 642]",correct_right_step,False,,model only,0.001626
+olympiadbench:olympiadbench-490,2,CLARIFY,"[535, 555]",clarify_wrong,False,,,0.002269
+olympiadbench:olympiadbench-494,1,CORRECT,"[560, 778]",correct_right_step,False,,model only,0.001531
+olympiadbench:olympiadbench-496,3,CORRECT,"[1073, 1306]",correct_right_step,False,,model only,0.00209
+olympiadbench:olympiadbench-501,,CONFIRM,,confirm_valid,False,,,0.00043
+olympiadbench:olympiadbench-502,3,CORRECT,"[1157, 1186]",correct_right_step,False,,same stage,0.001475
+olympiadbench:olympiadbench-503,,CLARIFY,"[494, 537]",clarify_valid,False,,,0.003631
+olympiadbench:olympiadbench-507,,CONFIRM,,confirm_valid,False,,,0.00027
+olympiadbench:olympiadbench-512,,CONFIRM,,confirm_valid,False,,,0.000369
+olympiadbench:olympiadbench-516,,CONFIRM,,confirm_valid,False,,,0.000525
+olympiadbench:olympiadbench-517,,CLARIFY,"[1383, 1454]",clarify_valid,False,,,0.001906
+olympiadbench:olympiadbench-518,4,CORRECT,"[1002, 1044]",correct_right_step,False,,4 of 5 readings,0.002283
+olympiadbench:olympiadbench-519,,CORRECT,"[1457, 1569]",false_correct_valid,False,,model only,0.001768
+olympiadbench:olympiadbench-520,,CONFIRM,,confirm_valid,False,,,0.00065
+olympiadbench:olympiadbench-522,2,CORRECT,"[467, 538]",correct_right_step,False,,4 of 5 readings,0.002092
+olympiadbench:olympiadbench-524,2,CORRECT,"[722, 888]",correct_right_step,False,,model only,0.001827
+olympiadbench:olympiadbench-532,,CORRECT,"[549, 852]",false_correct_valid,False,,model only,0.002751
+olympiadbench:olympiadbench-533,,CONFIRM,,confirm_valid,False,,,0.001436
+olympiadbench:olympiadbench-534,4,CORRECT,"[1322, 1567]",correct_right_step,False,,4 of 5 readings,0.004304
+olympiadbench:olympiadbench-535,,CONFIRM,,confirm_valid,False,,,0.001118
+olympiadbench:olympiadbench-537,,CONFIRM,,confirm_valid,False,,,0.000542
+olympiadbench:olympiadbench-54,1,CORRECT,"[212, 329]",correct_wrong_step,False,,model only,0.001452
+olympiadbench:olympiadbench-541,,CONFIRM,,confirm_valid,False,,,0.000615
+olympiadbench:olympiadbench-542,,CONFIRM,,confirm_valid,False,,,0.000445
+olympiadbench:olympiadbench-544,,CORRECT,"[1193, 1295]",false_correct_valid,False,,4 of 5 readings,0.003013
+olympiadbench:olympiadbench-548,,CORRECT,"[321, 384]",false_correct_valid,False,,model only,0.001066
+olympiadbench:olympiadbench-549,,CONFIRM,,confirm_valid,False,,,0.000533
+olympiadbench:olympiadbench-552,,CONFIRM,,confirm_valid,False,,,0.002114
+olympiadbench:olympiadbench-557,,CONFIRM,,confirm_valid,False,,,0.00055
+olympiadbench:olympiadbench-558,,CONFIRM,,confirm_valid,False,,,0.000944
+olympiadbench:olympiadbench-560,,CONFIRM,,confirm_valid,False,,,0.00077
+olympiadbench:olympiadbench-565,8,CORRECT,"[1096, 1100]",correct_right_step,False,,4 of 5 readings,0.002098
+olympiadbench:olympiadbench-569,5,CORRECT,"[1613, 1675]",correct_right_step,False,,model only,0.001852
+olympiadbench:olympiadbench-579,,CONFIRM,,confirm_valid,False,,,0.000584
+olympiadbench:olympiadbench-58,3,CORRECT,"[1273, 1456]",correct_right_step,False,,model only,0.002088
+olympiadbench:olympiadbench-580,2,CORRECT,"[503, 597]",correct_wrong_step,False,,4 of 5 readings,0.002461
+olympiadbench:olympiadbench-581,,CORRECT,"[915, 1082]",false_correct_valid,False,,4 of 5 readings,0.002663
+olympiadbench:olympiadbench-582,,CONFIRM,,confirm_valid,False,,,0.000287
+olympiadbench:olympiadbench-585,1,CLARIFY,"[292, 332]",clarify_wrong,False,,,0.002113
+olympiadbench:olympiadbench-590,,CORRECT,"[1698, 1767]",false_correct_valid,False,,4 of 5 readings,0.002117
+olympiadbench:olympiadbench-591,,CONFIRM,,confirm_valid,False,,,0.000622
+olympiadbench:olympiadbench-594,10,CORRECT,"[1793, 1844]",correct_right_step,False,,4 of 5 readings,0.004186
+olympiadbench:olympiadbench-600,1,CLARIFY,"[782, 1059]",clarify_wrong,False,,,0.001922
+olympiadbench:olympiadbench-602,,CONFIRM,,confirm_valid,False,,,0.002184
+olympiadbench:olympiadbench-610,,CLARIFY,"[1284, 1375]",clarify_valid,False,,,0.002738
+olympiadbench:olympiadbench-611,1,CORRECT,"[317, 334]",correct_right_step,False,,model only,0.001122
+olympiadbench:olympiadbench-613,,CONFIRM,,confirm_valid,False,,,0.000548
+olympiadbench:olympiadbench-616,,CONFIRM,,confirm_valid,False,,,0.000379
+olympiadbench:olympiadbench-618,,CONFIRM,,confirm_valid,False,,,0.000576
+olympiadbench:olympiadbench-626,,CONFIRM,,confirm_valid,False,,,0.000872
+olympiadbench:olympiadbench-627,,CONFIRM,,confirm_valid,False,,,0.000405
+olympiadbench:olympiadbench-628,,CONFIRM,,confirm_valid,False,,,0.000742
+olympiadbench:olympiadbench-629,,CONFIRM,,confirm_valid,False,,,0.000614
+olympiadbench:olympiadbench-636,,CONFIRM,,confirm_valid,False,,,0.001269
+olympiadbench:olympiadbench-639,,CONFIRM,,confirm_valid,False,,,0.002148
+olympiadbench:olympiadbench-64,3,CORRECT,"[1224, 1230]",correct_right_step,False,,model only,0.001415
+olympiadbench:olympiadbench-640,,CONFIRM,,confirm_valid,False,,,0.000386
+olympiadbench:olympiadbench-641,,CONFIRM,,confirm_valid,False,,,0.008405
+olympiadbench:olympiadbench-643,3,CORRECT,"[761, 795]",correct_right_step,False,,model only,0.001569
+olympiadbench:olympiadbench-644,,CONFIRM,,confirm_valid,False,,,0.000348
+olympiadbench:olympiadbench-651,,CONFIRM,,confirm_valid,False,,,0.001806
+olympiadbench:olympiadbench-653,,CLARIFY,"[1110, 1189]",clarify_valid,False,,,0.012583
+olympiadbench:olympiadbench-655,5,CLARIFY,"[1229, 1240]",clarify_wrong,False,,,0.00274
+olympiadbench:olympiadbench-657,2,CLARIFY,"[186, 284]",clarify_wrong,False,,,0.002604
+olympiadbench:olympiadbench-659,1,CORRECT,"[452, 509]",correct_wrong_step,False,,model only,0.001843
+olympiadbench:olympiadbench-661,,CONFIRM,,confirm_valid,False,,,0.000474
+olympiadbench:olympiadbench-663,,CLARIFY,"[1040, 1111]",clarify_valid,False,,,0.00237
+olympiadbench:olympiadbench-669,,CONFIRM,,confirm_valid,False,,,0.001469
+olympiadbench:olympiadbench-67,0,CORRECT,"[1258, 1283]",correct_wrong_step,False,,4 of 5 readings,0.001999
+olympiadbench:olympiadbench-671,,CONFIRM,,confirm_valid,False,,,0.000741
+olympiadbench:olympiadbench-672,,CONFIRM,,confirm_valid,False,,,0.000786
+olympiadbench:olympiadbench-675,,CLARIFY,"[1989, 2009]",clarify_valid,False,,,0.003436
+olympiadbench:olympiadbench-680,,CONFIRM,,confirm_valid,False,,,0.000921
+olympiadbench:olympiadbench-684,,CONFIRM,,confirm_valid,False,,,0.000612
+olympiadbench:olympiadbench-685,,CONFIRM,,confirm_valid,False,,,0.001003
+olympiadbench:olympiadbench-686,,CORRECT,"[1007, 1127]",false_correct_valid,False,,model only,0.001617
+olympiadbench:olympiadbench-690,,CORRECT,"[1182, 1370]",false_correct_valid,False,,model only,0.001811
+olympiadbench:olympiadbench-691,6,CORRECT,"[1430, 1441]",correct_wrong_step,False,,model only,0.00174
+olympiadbench:olympiadbench-702,,CONFIRM,,confirm_valid,False,,,0.000676
+olympiadbench:olympiadbench-703,,CONFIRM,,confirm_valid,False,,,0.00474
+olympiadbench:olympiadbench-704,,CORRECT,"[196, 217]",false_correct_valid,False,,model only,0.001243
+olympiadbench:olympiadbench-705,,CORRECT,"[849, 957]",false_correct_valid,False,,model only,0.003898
+olympiadbench:olympiadbench-708,,CONFIRM,,confirm_valid,False,,,0.000746
+olympiadbench:olympiadbench-71,6,CLARIFY,"[199, 225]",clarify_wrong,False,,,0.003042
+olympiadbench:olympiadbench-711,,CONFIRM,,confirm_valid,False,,,0.000469
+olympiadbench:olympiadbench-713,,CONFIRM,,confirm_valid,False,,,0.000538
+olympiadbench:olympiadbench-714,,CONFIRM,,confirm_valid,False,,,0.001187
+olympiadbench:olympiadbench-715,,CONFIRM,,confirm_valid,False,,,0.000341
+olympiadbench:olympiadbench-716,,CONFIRM,,confirm_valid,False,,,0.001432
+olympiadbench:olympiadbench-723,7,CORRECT,"[1901, 2060]",correct_right_step,False,,model only,0.001447
+olympiadbench:olympiadbench-726,2,CORRECT,"[618, 817]",correct_right_step,False,,model only,0.00151
+olympiadbench:olympiadbench-727,,CONFIRM,,confirm_valid,False,,,0.000997
+olympiadbench:olympiadbench-729,,CONFIRM,,confirm_valid,False,,,0.000348
+olympiadbench:olympiadbench-732,,CONFIRM,,confirm_valid,False,,,0.000513
+olympiadbench:olympiadbench-734,4,CORRECT,"[993, 1031]",correct_right_step,False,,model only,0.001887
+olympiadbench:olympiadbench-735,,CONFIRM,,confirm_valid,False,,,0.000438
+olympiadbench:olympiadbench-738,,CONFIRM,,confirm_valid,False,,,0.000273
+olympiadbench:olympiadbench-740,,CLARIFY,"[677, 797]",clarify_valid,False,,,0.007473
+olympiadbench:olympiadbench-742,,CONFIRM,,confirm_valid,False,,,0.000743
+olympiadbench:olympiadbench-746,,CONFIRM,,confirm_valid,False,,,0.002177
+olympiadbench:olympiadbench-75,1,CORRECT,"[781, 896]",correct_right_step,False,,4 of 5 readings,0.001831
+olympiadbench:olympiadbench-750,,CONFIRM,,confirm_valid,False,,,0.000701
+olympiadbench:olympiadbench-751,,CLARIFY,"[2123, 2155]",clarify_valid,False,,,0.007436
+olympiadbench:olympiadbench-753,,CORRECT,"[2884, 2932]",false_correct_valid,False,,model only,0.007195
+olympiadbench:olympiadbench-757,,CONFIRM,,confirm_valid,False,,,0.000688
+olympiadbench:olympiadbench-76,7,CLARIFY,"[2282, 2329]",clarify_wrong,False,,,0.004154
+olympiadbench:olympiadbench-760,,CORRECT,"[693, 710]",false_correct_valid,False,,model only,0.003334
+olympiadbench:olympiadbench-761,,CONFIRM,,confirm_valid,False,,,0.000507
+olympiadbench:olympiadbench-762,1,CORRECT,"[1105, 1112]",correct_right_step,False,,model only,0.002359
+olympiadbench:olympiadbench-764,,CONFIRM,,confirm_valid,False,,,0.000637
+olympiadbench:olympiadbench-77,4,CORRECT,"[1592, 1643]",correct_right_step,False,,model only,0.003063
+olympiadbench:olympiadbench-778,,CONFIRM,,confirm_valid,False,,,0.000398
+olympiadbench:olympiadbench-784,,CORRECT,"[1069, 1082]",false_correct_valid,False,,4 of 5 readings,0.002179
+olympiadbench:olympiadbench-786,,CONFIRM,,confirm_valid,False,,,0.000813
+olympiadbench:olympiadbench-788,,CLARIFY,"[1415, 1504]",clarify_valid,False,,,0.002109
+olympiadbench:olympiadbench-790,,CLARIFY,"[1337, 1470]",clarify_valid,False,,,0.00286
+olympiadbench:olympiadbench-795,,CONFIRM,,confirm_valid,False,,,0.001166
+olympiadbench:olympiadbench-797,,CONFIRM,,confirm_valid,False,,,0.001633
+olympiadbench:olympiadbench-798,,CONFIRM,,confirm_valid,False,,,0.00117
+olympiadbench:olympiadbench-801,9,CORRECT,"[2209, 2297]",correct_right_step,False,,model only,0.002225
+olympiadbench:olympiadbench-802,,CONFIRM,,confirm_valid,False,,,0.004156
+olympiadbench:olympiadbench-807,,CORRECT,"[696, 759]",false_correct_valid,False,,model only,0.00156
+olympiadbench:olympiadbench-809,,CONFIRM,,confirm_valid,False,,,0.000497
+olympiadbench:olympiadbench-81,3,CORRECT,"[944, 1117]",correct_right_step,False,,same stage,0.001602
+olympiadbench:olympiadbench-812,,CONFIRM,,confirm_valid,False,,,0.000477
+olympiadbench:olympiadbench-813,,CORRECT,"[450, 505]",false_correct_valid,False,,model only,0.001171
+olympiadbench:olympiadbench-814,3,CLARIFY,"[223, 241]",clarify_wrong,False,,,0.00239
+olympiadbench:olympiadbench-816,,CONFIRM,,confirm_valid,False,,,0.000511
+olympiadbench:olympiadbench-82,8,CORRECT,"[1829, 1879]",correct_wrong_step,False,,model only,0.002136
+olympiadbench:olympiadbench-822,,CONFIRM,,confirm_valid,False,,,0.000381
+olympiadbench:olympiadbench-824,,CONFIRM,,confirm_valid,False,,,0.000432
+olympiadbench:olympiadbench-831,,CONFIRM,,confirm_valid,False,,,0.000905
+olympiadbench:olympiadbench-832,0,CORRECT,"[235, 462]",correct_right_step,False,,model only,0.001143
+olympiadbench:olympiadbench-833,,CONFIRM,,confirm_valid,False,,,0.00082
+olympiadbench:olympiadbench-838,,CONFIRM,,confirm_valid,False,,,0.000963
+olympiadbench:olympiadbench-84,17,CORRECT,"[1858, 1874]",correct_right_step,False,,model only,0.003208
+olympiadbench:olympiadbench-840,,CONFIRM,,confirm_valid,False,,,0.000188
+olympiadbench:olympiadbench-842,3,CORRECT,"[975, 1127]",correct_right_step,False,,model only,0.002261
+olympiadbench:olympiadbench-844,,CONFIRM,,confirm_valid,False,,,0.000796
+olympiadbench:olympiadbench-845,0,CLARIFY,"[236, 349]",clarify_wrong,False,,,0.003301
+olympiadbench:olympiadbench-846,,CONFIRM,,confirm_valid,False,,,0.000507
+olympiadbench:olympiadbench-848,,CLARIFY,"[365, 405]",clarify_valid,False,,,0.006309
+olympiadbench:olympiadbench-849,,CONFIRM,,confirm_valid,False,,,0.001054
+olympiadbench:olympiadbench-852,,CONFIRM,,confirm_valid,False,,,0.000733
+olympiadbench:olympiadbench-853,,CONFIRM,,confirm_valid,False,,,0.000487
+olympiadbench:olympiadbench-854,4,CORRECT,"[1105, 1209]",correct_right_step,False,,model only,0.001317
+olympiadbench:olympiadbench-855,,CONFIRM,,confirm_valid,False,,,0.003631
+olympiadbench:olympiadbench-858,0,CORRECT,"[294, 316]",correct_right_step,False,,model only,0.000811
+olympiadbench:olympiadbench-861,,CLARIFY,"[698, 937]",clarify_valid,False,,,0.002517
+olympiadbench:olympiadbench-862,,CONFIRM,,confirm_valid,False,,,0.00057
+olympiadbench:olympiadbench-864,,CONFIRM,,confirm_valid,False,,,0.000489
+olympiadbench:olympiadbench-865,,CONFIRM,,confirm_valid,False,,,0.000808
+olympiadbench:olympiadbench-87,3,CORRECT,"[1037, 1154]",correct_right_step,False,,model only,0.001782
+olympiadbench:olympiadbench-870,,CONFIRM,,confirm_valid,False,,,0.000476
+olympiadbench:olympiadbench-872,,CLARIFY,"[1315, 1443]",clarify_valid,False,,,0.002621
+olympiadbench:olympiadbench-873,,CONFIRM,,confirm_valid,False,,,0.000578
+olympiadbench:olympiadbench-879,,CONFIRM,,confirm_valid,False,,,0.002336
+olympiadbench:olympiadbench-88,6,CORRECT,"[1089, 1224]",correct_right_step,False,,same stage,0.003319
+olympiadbench:olympiadbench-882,,CORRECT,"[375, 415]",false_correct_valid,False,,model only,0.002473
+olympiadbench:olympiadbench-883,,CONFIRM,,confirm_valid,False,,,0.000269
+olympiadbench:olympiadbench-884,,CORRECT,"[863, 950]",false_correct_valid,False,,model only,0.001966
+olympiadbench:olympiadbench-886,,CONFIRM,,confirm_valid,False,,,0.00052
+olympiadbench:olympiadbench-89,4,CLARIFY,"[1621, 1673]",clarify_wrong,False,,,0.00223
+olympiadbench:olympiadbench-897,,CONFIRM,,confirm_valid,False,,,0.00038
+olympiadbench:olympiadbench-903,2,CLARIFY,"[1315, 1414]",clarify_wrong,False,,,0.00185
+olympiadbench:olympiadbench-904,,CLARIFY,"[574, 721]",clarify_valid,False,,,0.00202
+olympiadbench:olympiadbench-913,,CONFIRM,,confirm_valid,False,,,0.000871
+olympiadbench:olympiadbench-917,,CONFIRM,,confirm_valid,False,,,0.000672
+olympiadbench:olympiadbench-918,,CLARIFY,"[2157, 2159]",clarify_valid,False,,,0.01029
+olympiadbench:olympiadbench-919,,CONFIRM,,confirm_valid,False,,,0.000518
+olympiadbench:olympiadbench-922,3,CORRECT,"[1041, 1114]",correct_right_step,False,,model only,0.00124
+olympiadbench:olympiadbench-923,,CONFIRM,,confirm_valid,False,,,0.000386
+olympiadbench:olympiadbench-928,,CONFIRM,,confirm_valid,False,,,0.000419
+olympiadbench:olympiadbench-929,,CONFIRM,,confirm_valid,False,,,0.000409
+olympiadbench:olympiadbench-930,,CONFIRM,,confirm_valid,False,,,0.000789
+olympiadbench:olympiadbench-931,,CONFIRM,,confirm_valid,False,,,0.000456
+olympiadbench:olympiadbench-934,,CONFIRM,,confirm_valid,False,,,0.000809
+olympiadbench:olympiadbench-937,,CONFIRM,,confirm_valid,False,,,0.002741
+olympiadbench:olympiadbench-938,5,CLARIFY,"[627, 716]",clarify_wrong,False,,,0.002475
+olympiadbench:olympiadbench-942,,CONFIRM,,confirm_valid,False,,,0.00123
+olympiadbench:olympiadbench-944,,CORRECT,"[2961, 3090]",false_correct_valid,False,,4 of 5 readings,0.004382
+olympiadbench:olympiadbench-949,2,CORRECT,"[1005, 1018]",correct_right_step,False,,model only,0.002002
+olympiadbench:olympiadbench-95,2,CORRECT,"[887, 980]",correct_right_step,False,,same stage,0.001736
+olympiadbench:olympiadbench-951,,CONFIRM,,confirm_valid,False,,,0.000642
+olympiadbench:olympiadbench-952,,CONFIRM,,confirm_valid,False,,,0.000531
+olympiadbench:olympiadbench-954,,CONFIRM,,confirm_valid,False,,,0.001106
+olympiadbench:olympiadbench-957,,CONFIRM,,confirm_valid,False,,,0.002285
+olympiadbench:olympiadbench-959,,CONFIRM,,confirm_valid,False,,,0.001014
+olympiadbench:olympiadbench-963,2,CORRECT,"[1116, 1151]",correct_right_step,False,,model only,0.001561
+olympiadbench:olympiadbench-966,,CONFIRM,,confirm_valid,False,,,0.000353
+olympiadbench:olympiadbench-97,6,CORRECT,"[576, 627]",correct_wrong_step,False,,model only,0.001127
+olympiadbench:olympiadbench-970,3,CORRECT,"[1970, 2191]",correct_right_step,False,,same stage,0.002513
+olympiadbench:olympiadbench-971,,CORRECT,"[3463, 3680]",false_correct_valid,False,,4 of 5 readings,0.006283
+olympiadbench:olympiadbench-972,,CONFIRM,,confirm_valid,False,,,0.000564
+olympiadbench:olympiadbench-974,,CONFIRM,,confirm_valid,False,,,0.001483
+olympiadbench:olympiadbench-979,,CONFIRM,,confirm_valid,False,,,0.000301
+olympiadbench:olympiadbench-980,,CONFIRM,,confirm_valid,False,,,0.000646
+olympiadbench:olympiadbench-983,,CONFIRM,,confirm_valid,False,,,0.000887
+olympiadbench:olympiadbench-984,2,CORRECT,"[827, 890]",correct_right_step,False,,model only,0.002642
+olympiadbench:olympiadbench-985,,CONFIRM,,confirm_valid,False,,,0.000441
+olympiadbench:olympiadbench-986,,CONFIRM,,confirm_valid,False,,,0.000711
+olympiadbench:olympiadbench-987,,CONFIRM,,confirm_valid,False,,,0.000536
+olympiadbench:olympiadbench-989,,CONFIRM,,confirm_valid,False,,,0.000734
+olympiadbench:olympiadbench-99,1,CORRECT,"[649, 710]",correct_right_step,False,,model only,0.001295
+olympiadbench:olympiadbench-992,,CONFIRM,,confirm_valid,False,,,0.000681
+olympiadbench:olympiadbench-994,7,CORRECT,"[1131, 1149]",correct_wrong_step,False,,model only,0.001756
+olympiadbench:olympiadbench-996,,CORRECT,"[877, 947]",false_correct_valid,False,,model only,0.001517

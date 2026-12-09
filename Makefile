@@ -5,7 +5,7 @@ PY ?= .venv/bin/python
 # pipefail: a failing command fails the target even when its output goes through tee
 LOG = set -o pipefail && mkdir -p logs && $(PY) -u
 
-.PHONY: setup test demo data preflight plan experiments ablation rewrites report train-fidelity serve docker
+.PHONY: setup test demo data data-hard preflight plan experiments hard-plan hard ablation rewrites report pointing train-fidelity serve docker
 
 setup:                       ## virtualenv with everything needed to run, train and test
 	python3 -m venv .venv
@@ -20,6 +20,20 @@ demo:                        ## one offline tutor turn
 
 data:                        ## public datasets into data/raw/
 	$(LOG) -m data.download 2>&1 | tee logs/data.log
+
+data-hard:                   ## hard mode: ProcessBench MATH / OlympiadBench / Omni-MATH and their answer keys
+	.venv/bin/pip install -q "math-verify[antlr4_13_2]"
+	$(LOG) -m data.download hard 2>&1 | tee logs/data_hard.log
+	$(PY) -m data.hard
+
+hard-plan:                   ## hard mode: what will run and its cost; spends nothing
+	$(PY) -m experiments.run_hard --plan
+
+hard:                        ## hard mode: pipeline, 27B and Opus on competition problems; resumable
+	$(LOG) -m experiments.run_hard 2>&1 | tee logs/hard.log
+
+pointing:                    ## free: how long the pointed spans are and how much lies inside the labelled step
+	$(PY) -m experiments.pointing
 
 preflight:                   ## ~$0.05: data sizes, model ids, the key, the bundle, two real turns
 	$(LOG) -m experiments.preflight 2>&1 | tee logs/preflight.log

@@ -2,6 +2,7 @@
 
     python -m data.download              # all of them
     python -m data.download stepverify processbench
+    python -m data.download hard         # hard mode: ProcessBench MATH / OlympiadBench / Omni-MATH and their keys
 
   stepverify.json          eth-nlped/stepverify (StepVerify, Daheim et al. 2024)
   processbench_gsm8k.json  Qwen/ProcessBench, gsm8k split (Zheng et al. 2024)
@@ -89,11 +90,35 @@ def mathdial():
     return {"file": "mathdial_test.jsonl", "rows": len(ds), "revision": rev}
 
 
-JOBS = {"stepverify": stepverify, "processbench": processbench, "mr_gsm8k": mr_gsm8k, "mathdial": mathdial}
+def hard():
+    """Hard mode: ProcessBench's competition subsets and the datasets their problems come from, for answer keys."""
+    out = {}
+    for sub in ("math", "olympiadbench", "omnimath"):
+        ds, rev = load("Qwen/ProcessBench", split=sub)
+        (RAW / f"processbench_{sub}.json").write_text(json.dumps(rows(ds), ensure_ascii=False))
+        out[f"processbench_{sub}"] = {"rows": len(ds), "revision": rev}
+    from datasets import get_dataset_config_names, load_dataset
+    math_rows = []
+    for cfg in get_dataset_config_names("EleutherAI/hendrycks_math"):
+        math_rows += [dict(r) for r in load_dataset("EleutherAI/hendrycks_math", cfg, split="test")]
+    (RAW / "math_test.json").write_text(json.dumps(math_rows, ensure_ascii=False))
+    out["math_test"] = {"rows": len(math_rows), "source": "EleutherAI/hendrycks_math (MIT)"}
+    olymp = rows(load_dataset("Hothan/OlympiadBench", "OE_TO_maths_en_COMP", split="train"))
+    (RAW / "olympiadbench_en.json").write_text(json.dumps(olymp, ensure_ascii=False, default=str))
+    out["olympiadbench_en"] = {"rows": len(olymp), "source": "Hothan/OlympiadBench OE_TO_maths_en_COMP"}
+    omni = rows(load_dataset("KbsdJames/Omni-MATH"))
+    (RAW / "omnimath.json").write_text(json.dumps(omni, ensure_ascii=False, default=str))
+    out["omnimath"] = {"rows": len(omni), "source": "KbsdJames/Omni-MATH"}
+    return out
+
+
+JOBS = {"stepverify": stepverify, "processbench": processbench, "mr_gsm8k": mr_gsm8k, "mathdial": mathdial,
+        "hard": hard}
+DEFAULT = ("stepverify", "processbench", "mr_gsm8k", "mathdial")       # `hard` only when asked for
 
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)
-    want = sys.argv[1:] or list(JOBS)
+    want = sys.argv[1:] or list(DEFAULT)
     src = json.loads((RAW / "SOURCES.json").read_text()) if (RAW / "SOURCES.json").exists() else {}
     for name in want:
         print("downloading", name, flush=True)

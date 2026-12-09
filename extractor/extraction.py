@@ -3,7 +3,13 @@ from dataclasses import dataclass
 import json
 import re
 
+import os as _os
 MAX_STEPS = 40
+
+
+def max_steps() -> int:
+    """40, or TV_MAX_STEPS (hard mode raises it: competition solutions are longer)."""
+    return int(_os.environ.get("TV_MAX_STEPS", MAX_STEPS))
 
 class ExtractionError(ValueError):
     pass
@@ -27,8 +33,8 @@ def validate(candidate, student):
     if not isinstance(candidate, dict):
         raise ExtractionError("Expected an object containing steps.")
     items = candidate.get("steps")
-    if not isinstance(items, list) or not 1 <= len(items) <= MAX_STEPS:
-        raise ExtractionError(f"Expected between 1 and {MAX_STEPS} steps.")
+    if not isinstance(items, list) or not 1 <= len(items) <= max_steps():
+        raise ExtractionError(f"Expected between 1 and {max_steps()} steps.")
     cursor = 0
     steps = []
     for n, item in enumerate(items, 1):
@@ -64,9 +70,9 @@ def verbatim(student):
     """Reuse newline-based fallback, including a single full line if no boundaries exist."""
     matches = list(re.finditer(r"[^\r\n]+", student))
     chunks = [(m.start(), m.end()) for m in matches if m.group().strip()]
-    if len(chunks)>MAX_STEPS:
+    if len(chunks)>max_steps():
         # Keep the answer intact when the source exceeds the allowed number of steps.
-        chunks = chunks[:MAX_STEPS-1]+[(chunks[MAX_STEPS-1][0],chunks[-1][1])]
+        chunks = chunks[:max_steps()-1]+[(chunks[max_steps()-1][0],chunks[-1][1])]
     return [Step(f"S{i}",student[a:b],student[a:b],a,b) for i,(a,b) in enumerate(chunks,1)]
 
 BOUNDARY = re.compile(r"(?<=[.!?:])[ \t]*[\r\n]+\s*|[\r\n]+\s*|(?<=[.!?])\s+(?=[A-Z$\d\\(\[])")
@@ -81,7 +87,7 @@ def sentence_split(student):
         c = m.end()
     if student[c:].strip():
         quotes.append(student[c:].strip())
-    while len(quotes) > MAX_STEPS:      # merge the shortest neighbouring pair until the cap is met
+    while len(quotes) > max_steps():      # merge the shortest neighbouring pair until the cap is met
         i = min(range(len(quotes) - 1), key=lambda k: len(quotes[k]) + len(quotes[k + 1]))
         at = 0
         for q in quotes[:i]:
@@ -114,7 +120,7 @@ def hosted_extract(model, problem, student, *, allow_edits=False, fine=False, us
     from math_verifier.llm import complete
     text, meta = complete(model, FINE_SYSTEM if fine else EDIT_SYSTEM if allow_edits else SPAN_SYSTEM,
                           json.dumps({"problem":problem,"student_response":student},ensure_ascii=False),
-                          max_tokens=2400, temperature=0.)
+                          max_tokens=int(_os.environ.get("TV_PARSER_MAX_TOKENS", 2400)), temperature=0.)
     if usage is not None:
         usage["cost_usd"] = usage.get("cost_usd", 0.) + ((meta or {}).get("cost_usd") or 0.)
     text = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$","",text,flags=re.I).strip()

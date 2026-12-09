@@ -1,0 +1,270 @@
+id,gold_first_error_0based,action,pointed_span,outcome,rewritten,fidelity_label,backing,cost_usd
+omnimath:omnimath-104,4,CLARIFY,"[577, 738]",clarify_wrong,False,,,0.002747
+omnimath:omnimath-111,9,CLARIFY,"[1517, 1635]",clarify_wrong,False,,,0.00324
+omnimath:omnimath-112,1,CORRECT,"[576, 756]",correct_right_step,False,,model only,0.001004
+omnimath:omnimath-122,5,CORRECT,"[2004, 2541]",correct_wrong_step,False,,model only,0.002135
+omnimath:omnimath-123,1,CORRECT,"[503, 546]",correct_right_step,False,,model only,0.001303
+omnimath:omnimath-126,1,CORRECT,"[659, 723]",correct_right_step,False,,model only,0.001655
+omnimath:omnimath-127,3,CORRECT,"[984, 1147]",correct_wrong_step,False,,same stage,0.005347
+omnimath:omnimath-128,1,CORRECT,"[401, 569]",correct_right_step,False,,model only,0.001621
+omnimath:omnimath-136,9,CORRECT,"[1736, 1883]",correct_right_step,False,,model only,0.00218
+omnimath:omnimath-159,1,CORRECT,"[187, 524]",correct_wrong_step,False,,model only,0.001199
+omnimath:omnimath-160,10,CORRECT,"[1855, 2053]",correct_wrong_step,False,,same stage,0.002675
+omnimath:omnimath-161,2,CORRECT,"[1242, 1301]",correct_right_step,False,,model only,0.001769
+omnimath:omnimath-166,7,CLARIFY,"[537, 627]",clarify_wrong,False,,,0.003424
+omnimath:omnimath-169,0,CLARIFY,"[468, 568]",clarify_wrong,False,,,0.00774
+omnimath:omnimath-173,3,CORRECT,"[270, 399]",correct_wrong_step,False,,model only,0.001234
+omnimath:omnimath-175,2,CLARIFY,"[527, 550]",clarify_wrong,False,,,0.008326
+omnimath:omnimath-182,1,CORRECT,"[608, 716]",correct_right_step,False,,model only,0.001305
+omnimath:omnimath-191,5,CORRECT,"[992, 1178]",correct_right_step,False,,model only,0.002107
+omnimath:omnimath-196,3,CORRECT,"[86, 560]",correct_wrong_step,False,,model only,0.000598
+omnimath:omnimath-200,3,CORRECT,"[1649, 1911]",correct_right_step,False,,same stage,0.000958
+omnimath:omnimath-202,2,CORRECT,"[727, 941]",correct_right_step,False,,same stage,0.001527
+omnimath:omnimath-204,1,CORRECT,"[1176, 1247]",correct_right_step,False,,same stage,0.00101
+omnimath:omnimath-205,3,CORRECT,"[691, 849]",correct_right_step,False,,model only,0.001033
+omnimath:omnimath-206,1,CORRECT,"[180, 683]",correct_right_step,False,,model only,0.001136
+omnimath:omnimath-228,7,CLARIFY,"[196, 355]",clarify_wrong,True,,,0.001497
+omnimath:omnimath-23,1,CORRECT,"[436, 509]",correct_wrong_step,False,,model only,0.001514
+omnimath:omnimath-253,6,CORRECT,"[808, 1005]",correct_wrong_step,False,,4 of 5 readings,0.00388
+omnimath:omnimath-259,6,CLARIFY,"[391, 498]",clarify_wrong,False,,,0.00565
+omnimath:omnimath-265,5,CLARIFY,"[745, 775]",clarify_wrong,False,,,0.00312
+omnimath:omnimath-267,1,CORRECT,"[801, 873]",correct_right_step,False,,4 of 5 readings,0.001651
+omnimath:omnimath-269,0,CORRECT,"[129, 292]",correct_right_step,False,,4 of 5 readings,0.001692
+omnimath:omnimath-282,0,CORRECT,"[264, 391]",correct_right_step,False,,model only,0.001193
+omnimath:omnimath-288,3,CORRECT,"[584, 829]",correct_right_step,False,,same stage,0.001559
+omnimath:omnimath-292,2,CORRECT,"[1421, 1612]",correct_wrong_step,False,,4 of 5 readings,0.001925
+omnimath:omnimath-295,2,CORRECT,"[331, 446]",correct_wrong_step,False,,model only,0.001026
+omnimath:omnimath-301,10,CORRECT,"[1822, 1919]",correct_right_step,False,,model only,0.003239
+omnimath:omnimath-312,3,CORRECT,"[859, 1040]",correct_right_step,False,,model only,0.000977
+omnimath:omnimath-318,5,CORRECT,"[1945, 1976]",correct_wrong_step,False,,same stage,0.003341
+omnimath:omnimath-325,7,CLARIFY,"[1197, 1335]",clarify_wrong,False,,,0.002672
+omnimath:omnimath-326,0,CLARIFY,"[0, 274]",clarify_wrong,True,,,0.001537
+omnimath:omnimath-327,0,CLARIFY,"[647, 747]",clarify_wrong,False,,,0.002027
+omnimath:omnimath-329,8,CLARIFY,"[1480, 1507]",clarify_wrong,False,,,0.003857
+omnimath:omnimath-33,4,CORRECT,"[222, 511]",correct_wrong_step,False,,model only,0.004995
+omnimath:omnimath-332,1,CLARIFY,"[284, 397]",clarify_wrong,False,,,0.001337
+omnimath:omnimath-337,1,CORRECT,"[150, 288]",correct_wrong_step,False,,model only,0.001844
+omnimath:omnimath-340,2,CLARIFY,"[457, 568]",clarify_wrong,False,,,0.004416
+omnimath:omnimath-343,3,CLARIFY,"[805, 1086]",clarify_wrong,False,,,0.002271
+omnimath:omnimath-345,1,CORRECT,"[512, 623]",correct_right_step,False,,model only,0.001378
+omnimath:omnimath-347,0,CLARIFY,"[411, 521]",clarify_wrong,False,,,0.002226
+omnimath:omnimath-350,3,CORRECT,"[511, 638]",correct_right_step,False,,model only,0.000979
+omnimath:omnimath-353,1,CORRECT,"[935, 1014]",correct_right_step,False,,model only,0.001671
+omnimath:omnimath-358,2,CORRECT,"[908, 1031]",correct_right_step,False,,model only,0.001805
+omnimath:omnimath-36,4,CLARIFY,"[1515, 1609]",clarify_wrong,False,,,0.002207
+omnimath:omnimath-37,1,CORRECT,"[648, 796]",correct_right_step,False,,model only,0.000605
+omnimath:omnimath-371,6,CORRECT,"[365, 413]",correct_wrong_step,False,,model only,0.001575
+omnimath:omnimath-375,5,CLARIFY,"[1173, 1229]",clarify_wrong,False,,,0.002221
+omnimath:omnimath-376,1,CLARIFY,"[1066, 1196]",clarify_wrong,False,,,0.003618
+omnimath:omnimath-380,1,CLARIFY,"[789, 915]",clarify_wrong,False,,,0.002039
+omnimath:omnimath-383,2,CLARIFY,"[764, 859]",clarify_wrong,False,,,0.001599
+omnimath:omnimath-385,4,CORRECT,"[1221, 1367]",correct_right_step,False,,4 of 5 readings,0.002599
+omnimath:omnimath-4,1,CORRECT,"[803, 932]",correct_right_step,False,,4 of 5 readings,0.001766
+omnimath:omnimath-401,4,CORRECT,"[717, 776]",correct_right_step,False,,model only,0.000923
+omnimath:omnimath-402,5,CLARIFY,"[1331, 1382]",clarify_wrong,False,,,0.003812
+omnimath:omnimath-408,1,CLARIFY,"[244, 525]",clarify_wrong,False,,,0.001648
+omnimath:omnimath-409,7,CORRECT,"[61, 2239]",correct_wrong_step,False,,model only,0.001536
+omnimath:omnimath-411,2,CLARIFY,"[1447, 1592]",clarify_wrong,False,,,0.002307
+omnimath:omnimath-413,6,CORRECT,"[2077, 2129]",correct_right_step,False,,model only,0.001769
+omnimath:omnimath-421,3,CORRECT,"[1018, 1120]",correct_wrong_step,False,,same stage,0.001501
+omnimath:omnimath-425,7,CORRECT,"[1749, 1861]",correct_right_step,False,,model only,0.001943
+omnimath:omnimath-437,5,CORRECT,"[1351, 1476]",correct_right_step,False,,model only,0.002886
+omnimath:omnimath-440,10,CORRECT,"[3574, 3650]",correct_right_step,False,,model only,0.002454
+omnimath:omnimath-441,1,CLARIFY,"[625, 721]",clarify_wrong,False,,,0.002068
+omnimath:omnimath-443,5,CORRECT,"[1240, 1494]",correct_right_step,False,,same stage,0.001857
+omnimath:omnimath-452,1,CORRECT,"[367, 506]",correct_right_step,False,,model only,0.000899
+omnimath:omnimath-459,8,CORRECT,"[2121, 2308]",correct_right_step,False,,same stage,0.002986
+omnimath:omnimath-46,4,CLARIFY,"[1999, 2256]",clarify_wrong,False,,,0.005581
+omnimath:omnimath-464,1,CORRECT,"[1046, 1130]",correct_wrong_step,False,,4 of 5 readings,0.002128
+omnimath:omnimath-467,5,CORRECT,"[1543, 1997]",correct_wrong_step,False,,same stage,0.001893
+omnimath:omnimath-473,1,CORRECT,"[488, 649]",correct_right_step,False,,model only,0.000984
+omnimath:omnimath-482,1,CORRECT,"[275, 354]",correct_right_step,False,,model only,0.001235
+omnimath:omnimath-485,2,CLARIFY,"[846, 931]",clarify_wrong,False,,,0.001797
+omnimath:omnimath-486,1,CORRECT,"[323, 592]",correct_right_step,False,,model only,0.001082
+omnimath:omnimath-49,3,CLARIFY,"[961, 1154]",clarify_wrong,False,,,0.002036
+omnimath:omnimath-493,8,CORRECT,"[1174, 1271]",correct_right_step,False,,model only,0.000942
+omnimath:omnimath-494,11,CORRECT,"[4664, 4697]",correct_right_step,False,,model only,0.002792
+omnimath:omnimath-496,3,CLARIFY,"[689, 999]",clarify_wrong,False,,,0.002662
+omnimath:omnimath-500,,CONFIRM,,confirm_valid,False,,,0.000516
+omnimath:omnimath-501,,CONFIRM,,confirm_valid,False,,,0.000701
+omnimath:omnimath-502,2,CORRECT,"[211, 358]",correct_wrong_step,False,,model only,0.000857
+omnimath:omnimath-509,,CONFIRM,,confirm_valid,False,,,0.001859
+omnimath:omnimath-516,,CONFIRM,,confirm_valid,False,,,0.000706
+omnimath:omnimath-518,1,CORRECT,"[313, 531]",correct_right_step,False,,model only,0.000897
+omnimath:omnimath-52,1,CORRECT,"[1059, 1148]",correct_right_step,False,,model only,0.0023
+omnimath:omnimath-520,,CONFIRM,,confirm_valid,False,,,0.001387
+omnimath:omnimath-521,1,CORRECT,"[421, 531]",correct_wrong_step,False,,model only,0.001218
+omnimath:omnimath-527,,CLARIFY,"[1109, 1153]",clarify_valid,False,,,0.006278
+omnimath:omnimath-528,,CONFIRM,,confirm_valid,False,,,0.001807
+omnimath:omnimath-531,,CORRECT,"[532, 621]",false_correct_valid,False,,model only,0.001182
+omnimath:omnimath-533,1,CORRECT,"[668, 778]",correct_right_step,False,,model only,0.001731
+omnimath:omnimath-535,2,CORRECT,"[478, 575]",correct_right_step,False,,same stage,0.000905
+omnimath:omnimath-537,,CONFIRM,,confirm_valid,False,,,0.001282
+omnimath:omnimath-538,,CONFIRM,,confirm_valid,False,,,0.000867
+omnimath:omnimath-542,,CONFIRM,,confirm_valid,False,,,0.000505
+omnimath:omnimath-545,,CONFIRM,,confirm_valid,False,,,0.002149
+omnimath:omnimath-546,4,CLARIFY,"[1425, 1586]",clarify_wrong,False,,,0.002869
+omnimath:omnimath-55,3,CORRECT,"[683, 809]",correct_wrong_step,False,,same stage,0.001799
+omnimath:omnimath-550,,CONFIRM,,confirm_valid,False,,,0.000297
+omnimath:omnimath-552,,CONFIRM,,confirm_valid,False,,,0.000301
+omnimath:omnimath-553,,CONFIRM,,confirm_valid,False,,,0.000269
+omnimath:omnimath-555,2,CORRECT,"[273, 339]",correct_wrong_step,False,,model only,0.000916
+omnimath:omnimath-562,,CORRECT,"[390, 537]",false_correct_valid,False,,model only,0.001289
+omnimath:omnimath-566,,CORRECT,"[656, 715]",false_correct_valid,False,,model only,0.001311
+omnimath:omnimath-569,,CONFIRM,,confirm_valid,False,,,0.003252
+omnimath:omnimath-570,,CONFIRM,,confirm_valid,False,,,0.000365
+omnimath:omnimath-572,,CONFIRM,,confirm_valid,False,,,0.001056
+omnimath:omnimath-576,,CORRECT,"[1270, 1425]",false_correct_valid,False,,model only,0.001123
+omnimath:omnimath-580,,CONFIRM,,confirm_valid,False,,,0.001964
+omnimath:omnimath-581,,CONFIRM,,confirm_valid,False,,,0.000501
+omnimath:omnimath-586,,CONFIRM,,confirm_valid,False,,,0.001904
+omnimath:omnimath-589,,CONFIRM,,confirm_valid,False,,,0.000228
+omnimath:omnimath-590,,CONFIRM,,confirm_valid,False,,,0.000248
+omnimath:omnimath-592,,CONFIRM,,confirm_valid,False,,,0.000331
+omnimath:omnimath-595,2,CORRECT,"[451, 567]",correct_right_step,False,,model only,0.000689
+omnimath:omnimath-598,5,CORRECT,"[1254, 1322]",correct_right_step,False,,model only,0.001505
+omnimath:omnimath-601,,CONFIRM,,confirm_valid,False,,,0.000472
+omnimath:omnimath-606,1,CORRECT,"[225, 300]",correct_wrong_step,False,,4 of 5 readings,0.002165
+omnimath:omnimath-614,,CORRECT,"[0, 247]",false_correct_valid,False,,model only,0.000611
+omnimath:omnimath-618,1,CONFIRM,,false_confirm_wrong,False,,,0.000244
+omnimath:omnimath-619,5,CORRECT,"[1630, 1834]",correct_right_step,False,,model only,0.001256
+omnimath:omnimath-621,4,CORRECT,"[1315, 1470]",correct_wrong_step,False,,same stage,0.001717
+omnimath:omnimath-623,2,CLARIFY,"[387, 517]",clarify_wrong,False,,,0.005431
+omnimath:omnimath-625,,CLARIFY,"[3082, 3543]",clarify_valid,False,,,0.00371
+omnimath:omnimath-628,,CONFIRM,,confirm_valid,False,,,0.000836
+omnimath:omnimath-635,,CONFIRM,,confirm_valid,False,,,0.000814
+omnimath:omnimath-637,,CORRECT,"[1446, 1537]",false_correct_valid,False,,model only,0.001524
+omnimath:omnimath-640,,CORRECT,"[673, 816]",false_correct_valid,False,,model only,0.001398
+omnimath:omnimath-647,1,CORRECT,"[824, 897]",correct_right_step,False,,model only,0.000973
+omnimath:omnimath-650,4,CORRECT,"[901, 1092]",correct_right_step,False,,model only,0.001152
+omnimath:omnimath-651,,CONFIRM,,confirm_valid,False,,,0.0005
+omnimath:omnimath-654,3,CORRECT,"[1232, 1257]",correct_wrong_step,False,,same stage,0.001592
+omnimath:omnimath-655,5,CONFIRM,,false_confirm_wrong,False,,,0.001519
+omnimath:omnimath-659,,CONFIRM,,confirm_valid,False,,,0.000362
+omnimath:omnimath-662,,CONFIRM,,confirm_valid,False,,,0.002486
+omnimath:omnimath-664,2,CORRECT,"[756, 908]",correct_right_step,False,,model only,0.001083
+omnimath:omnimath-666,,CONFIRM,,confirm_valid,False,,,0.00021
+omnimath:omnimath-67,3,CORRECT,"[427, 548]",correct_right_step,False,,model only,0.001651
+omnimath:omnimath-670,,CONFIRM,,confirm_valid,False,,,0.000187
+omnimath:omnimath-671,,CONFIRM,,confirm_valid,False,,,0.000258
+omnimath:omnimath-672,6,CORRECT,"[1731, 1946]",correct_right_step,False,,same stage,0.00413
+omnimath:omnimath-674,,CONFIRM,,confirm_valid,False,,,0.000731
+omnimath:omnimath-675,0,CORRECT,"[507, 608]",correct_right_step,False,,model only,0.001269
+omnimath:omnimath-678,,CONFIRM,,confirm_valid,False,,,0.000645
+omnimath:omnimath-680,,CONFIRM,,confirm_valid,False,,,0.000698
+omnimath:omnimath-681,,CORRECT,"[1280, 1518]",false_correct_valid,True,,4 of 5 readings,0.007563
+omnimath:omnimath-683,,CORRECT,"[2388, 2513]",false_correct_valid,False,,model only,0.002606
+omnimath:omnimath-686,,CONFIRM,,confirm_valid,False,,,0.000864
+omnimath:omnimath-692,,CONFIRM,,confirm_valid,False,,,0.000279
+omnimath:omnimath-693,6,CORRECT,"[1678, 1895]",correct_right_step,False,,same stage,0.002707
+omnimath:omnimath-695,,CONFIRM,,confirm_valid,False,,,0.000234
+omnimath:omnimath-697,,CORRECT,"[0, 211]",false_correct_valid,True,,model only,0.001253
+omnimath:omnimath-699,,CLARIFY,"[979, 1050]",clarify_valid,False,,,0.001435
+omnimath:omnimath-702,3,CORRECT,"[369, 429]",correct_right_step,False,,same stage,0.000991
+omnimath:omnimath-709,1,CORRECT,"[759, 941]",correct_right_step,False,,4 of 5 readings,0.001597
+omnimath:omnimath-711,,CONFIRM,,confirm_valid,False,,,0.000801
+omnimath:omnimath-716,,CONFIRM,,confirm_valid,False,,,0.000339
+omnimath:omnimath-717,,CONFIRM,,confirm_valid,False,,,0.002955
+omnimath:omnimath-720,,CONFIRM,,confirm_valid,False,,,0.00028
+omnimath:omnimath-728,3,CORRECT,"[1449, 1716]",correct_wrong_step,False,,model only,0.001902
+omnimath:omnimath-73,2,CORRECT,"[1292, 1426]",correct_wrong_step,False,,same stage,0.001756
+omnimath:omnimath-731,,CONFIRM,,confirm_valid,False,,,0.000348
+omnimath:omnimath-734,6,CLARIFY,"[1201, 1294]",clarify_wrong,False,,,0.007259
+omnimath:omnimath-735,,CONFIRM,,confirm_valid,False,,,0.000418
+omnimath:omnimath-736,0,CLARIFY,"[307, 496]",clarify_wrong,False,,,0.002282
+omnimath:omnimath-739,3,CORRECT,"[1138, 1230]",correct_right_step,False,,model only,0.002574
+omnimath:omnimath-742,,CONFIRM,,confirm_valid,False,,,0.000488
+omnimath:omnimath-746,,CONFIRM,,confirm_valid,False,,,0.00027
+omnimath:omnimath-748,,CONFIRM,,confirm_valid,False,,,0.000547
+omnimath:omnimath-749,,CONFIRM,,confirm_valid,False,,,0.000739
+omnimath:omnimath-75,2,CORRECT,"[614, 630]",correct_right_step,False,,model only,0.000935
+omnimath:omnimath-765,2,CORRECT,"[504, 547]",correct_right_step,False,,same stage,0.001647
+omnimath:omnimath-768,,CONFIRM,,confirm_valid,False,,,0.000693
+omnimath:omnimath-776,,CLARIFY,"[855, 1017]",clarify_valid,False,,,0.001627
+omnimath:omnimath-778,,CONFIRM,,confirm_valid,False,,,0.003165
+omnimath:omnimath-779,,CONFIRM,,confirm_valid,False,,,0.00037
+omnimath:omnimath-784,,CONFIRM,,confirm_valid,False,,,0.000276
+omnimath:omnimath-785,,CLARIFY,"[1080, 1148]",clarify_valid,False,,,0.002904
+omnimath:omnimath-788,,CONFIRM,,confirm_valid,False,,,0.000916
+omnimath:omnimath-789,,CONFIRM,,confirm_valid,True,,,0.000279
+omnimath:omnimath-791,,CONFIRM,,confirm_valid,False,,,0.000581
+omnimath:omnimath-793,,CORRECT,"[363, 483]",false_correct_valid,False,,model only,0.001092
+omnimath:omnimath-795,,CONFIRM,,confirm_valid,False,,,0.000491
+omnimath:omnimath-796,,CONFIRM,,confirm_valid,False,,,0.001305
+omnimath:omnimath-800,,CONFIRM,,confirm_valid,False,,,0.000957
+omnimath:omnimath-801,0,CORRECT,"[249, 460]",correct_right_step,False,,model only,0.000904
+omnimath:omnimath-806,,CONFIRM,,confirm_valid,False,,,0.000615
+omnimath:omnimath-809,,CONFIRM,,confirm_valid,False,,,0.000452
+omnimath:omnimath-810,,CONFIRM,,confirm_valid,False,,,0.000735
+omnimath:omnimath-811,,CONFIRM,,confirm_valid,False,,,0.000225
+omnimath:omnimath-813,,CONFIRM,,confirm_valid,False,,,0.000197
+omnimath:omnimath-814,3,CORRECT,"[673, 737]",correct_wrong_step,False,,same stage,0.00108
+omnimath:omnimath-816,1,CORRECT,"[219, 363]",correct_right_step,False,,model only,0.001136
+omnimath:omnimath-817,4,CLARIFY,"[2124, 2195]",clarify_wrong,False,,,0.00667
+omnimath:omnimath-819,1,CLARIFY,"[548, 637]",clarify_wrong,False,,,0.001396
+omnimath:omnimath-824,,CONFIRM,,confirm_valid,True,,,0.00072
+omnimath:omnimath-829,,CONFIRM,,confirm_valid,False,,,0.000693
+omnimath:omnimath-837,6,CORRECT,"[2424, 2639]",correct_right_step,False,,same stage,0.002021
+omnimath:omnimath-838,0,CORRECT,"[184, 237]",correct_right_step,False,,model only,0.000607
+omnimath:omnimath-841,,CONFIRM,,confirm_valid,False,,,0.000579
+omnimath:omnimath-843,5,CLARIFY,"[956, 1066]",clarify_wrong,False,,,0.003538
+omnimath:omnimath-844,1,CORRECT,"[181, 207]",correct_wrong_step,False,,model only,0.001285
+omnimath:omnimath-850,,CONFIRM,,confirm_valid,False,,,0.000388
+omnimath:omnimath-856,,CONFIRM,,confirm_valid,False,,,0.000474
+omnimath:omnimath-857,,CONFIRM,,confirm_valid,False,,,0.000245
+omnimath:omnimath-858,,CONFIRM,,confirm_valid,False,,,0.000585
+omnimath:omnimath-859,,CONFIRM,,confirm_valid,True,,,0.000704
+omnimath:omnimath-86,1,CORRECT,"[450, 515]",correct_right_step,False,,model only,0.00057
+omnimath:omnimath-866,,CONFIRM,,confirm_valid,False,,,0.000255
+omnimath:omnimath-868,3,CORRECT,"[500, 554]",correct_right_step,False,,model only,0.001582
+omnimath:omnimath-870,,CONFIRM,,confirm_valid,False,,,0.000521
+omnimath:omnimath-873,,CONFIRM,,confirm_valid,True,,,0.000577
+omnimath:omnimath-874,4,CLARIFY,"[1109, 1313]",clarify_wrong,False,,,0.002748
+omnimath:omnimath-876,6,CONFIRM,,false_confirm_wrong,False,,,0.003147
+omnimath:omnimath-877,,CONFIRM,,confirm_valid,False,,,0.001057
+omnimath:omnimath-886,2,CORRECT,"[875, 1060]",correct_right_step,False,,same stage,0.001975
+omnimath:omnimath-889,,CONFIRM,,confirm_valid,False,,,0.000316
+omnimath:omnimath-89,5,CORRECT,"[995, 1149]",correct_right_step,False,,model only,0.00112
+omnimath:omnimath-890,,CLARIFY,"[493, 613]",clarify_valid,False,,,0.001926
+omnimath:omnimath-892,,CORRECT,"[1951, 2077]",false_correct_valid,False,,4 of 5 readings,0.002244
+omnimath:omnimath-893,2,CORRECT,"[739, 866]",correct_right_step,False,,model only,0.001238
+omnimath:omnimath-897,,CONFIRM,,confirm_valid,False,,,0.000781
+omnimath:omnimath-899,,CONFIRM,,confirm_valid,False,,,0.000767
+omnimath:omnimath-9,1,CORRECT,"[0, 961]",correct_wrong_step,True,,model only,0.001467
+omnimath:omnimath-90,7,CORRECT,"[1150, 1242]",correct_right_step,False,,model only,0.002508
+omnimath:omnimath-900,,CONFIRM,,confirm_valid,False,,,0.000595
+omnimath:omnimath-907,,CORRECT,"[894, 1026]",false_correct_valid,False,,model only,0.001812
+omnimath:omnimath-909,,CONFIRM,,confirm_valid,False,,,0.000574
+omnimath:omnimath-912,,CLARIFY,"[716, 788]",clarify_valid,False,,,0.002978
+omnimath:omnimath-915,,CONFIRM,,confirm_valid,False,,,0.000395
+omnimath:omnimath-916,,CONFIRM,,confirm_valid,False,,,0.000426
+omnimath:omnimath-917,1,CLARIFY,"[196, 258]",clarify_wrong,False,,,0.00529
+omnimath:omnimath-919,,CONFIRM,,confirm_valid,False,,,0.00039
+omnimath:omnimath-920,1,CONFIRM,,false_confirm_wrong,False,,,0.000584
+omnimath:omnimath-929,,CONFIRM,,confirm_valid,False,,,0.000899
+omnimath:omnimath-933,,CONFIRM,,confirm_valid,False,,,0.000404
+omnimath:omnimath-935,,CONFIRM,,confirm_valid,False,,,0.000804
+omnimath:omnimath-938,5,CORRECT,"[247, 355]",correct_wrong_step,False,,model only,0.00102
+omnimath:omnimath-942,,CONFIRM,,confirm_valid,False,,,0.000586
+omnimath:omnimath-944,2,CORRECT,"[659, 955]",correct_right_step,False,,same stage,0.001536
+omnimath:omnimath-945,,CONFIRM,,confirm_valid,False,,,0.000699
+omnimath:omnimath-948,,CONFIRM,,confirm_valid,False,,,0.001417
+omnimath:omnimath-95,3,CORRECT,"[1281, 1430]",correct_right_step,False,,model only,0.001866
+omnimath:omnimath-951,,CONFIRM,,confirm_valid,False,,,0.001001
+omnimath:omnimath-959,,CONFIRM,,confirm_valid,False,,,0.000143
+omnimath:omnimath-961,2,CLARIFY,"[583, 717]",clarify_wrong,False,,,0.002258
+omnimath:omnimath-962,,CONFIRM,,confirm_valid,False,,,0.001281
+omnimath:omnimath-963,1,CORRECT,"[130, 165]",correct_right_step,False,,model only,0.001458
+omnimath:omnimath-965,,CONFIRM,,confirm_valid,False,,,0.000407
+omnimath:omnimath-966,,CONFIRM,,confirm_valid,False,,,0.002745
+omnimath:omnimath-970,,CONFIRM,,confirm_valid,False,,,0.000604
+omnimath:omnimath-975,3,CORRECT,"[507, 620]",correct_right_step,False,,same stage,0.002419
+omnimath:omnimath-976,0,CORRECT,"[74, 236]",correct_right_step,False,,model only,0.001051
+omnimath:omnimath-978,,CORRECT,"[417, 541]",false_correct_valid,False,,4 of 5 readings,0.00125
+omnimath:omnimath-979,,CORRECT,"[1236, 1319]",false_correct_valid,False,,4 of 5 readings,0.002413
+omnimath:omnimath-98,1,CORRECT,"[519, 622]",correct_right_step,False,,model only,0.001714
+omnimath:omnimath-980,2,CORRECT,"[74, 358]",correct_wrong_step,True,,model only,0.001638
+omnimath:omnimath-984,,CORRECT,"[1071, 1166]",false_correct_valid,False,,4 of 5 readings,0.00133
+omnimath:omnimath-990,0,CORRECT,"[239, 476]",correct_right_step,False,,model only,0.001098
+omnimath:omnimath-991,,CONFIRM,,confirm_valid,False,,,0.000462
+omnimath:omnimath-997,,CONFIRM,,confirm_valid,False,,,0.000511

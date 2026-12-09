@@ -58,21 +58,51 @@ Whatever the policy, a correction names the step by the student's exact characte
 
 ## Results so far
 
-From the runs behind this repository (`experiments/results/previous/`); the experiment suite in `experiments/`
-re-measures them alongside the ablations.
+All numbers are on held-out test sets: StepVerify test (362 turns), ProcessBench GSM8K held-out (180), MR-GSM8K
+test (400), 942 turns in all. Every system ends in the same controller head. Details and every configuration:
+`experiments/results/ablation/summary.md`.
 
-**End to end** (the parser splits one-paragraph solutions; `guarded`, v4 rule):
+| system | correct action | cost / turn |
+|---|---|---|
+| first pipeline: 9B parser rewrites graded as written | 78.7% | $0.0003 |
+| deployed default before v2: math verifier on the student's quoted spans | 81.4% | $0.0004 |
+| **v2: finer steps, corrections narrowed to the wrong words** | **86.1%** | $0.0003 |
+| one 27B call on the raw text | 86.0% | $0.0002 |
+| one Opus call on the raw text (733 of 942 turns) | 86.6% | $0.0058 |
 
-| test set | correct action | wrong corrections | clarify | cost per turn |
-|---|---|---|---|---|
-| StepVerify test (362) | 77.9% | 17.7% | 4.4% | $0.00046 |
-| ProcessBench GSM8K held-out (180) | 85.6% | 7.8% | 3.9% | $0.00064 |
-| MR-GSM8K (400) | 89.0% | 8.0% | 2.5% | $0.00041 |
+- **v2 improves on the project's own pipeline** decisively: against the previous default, 53 turns only v2 got
+  right v 9 only the old one did (exact McNemar p = 1e-8).
+- **v2 ties a single 27B call** on accuracy, confirmed on 593 MR-GSM8K turns nothing had been tuned or scored on
+  (87.2% v 87.4% for v2 + ensemble), and **points at under half as much text** (median 30 v 70 characters) with
+  the same share of the pointer inside the labelled step (about 71%).
+- **Opus is level with the 27B** at about 28 times the cost. On the turns where all three systems are wrong, they
+  mostly point at the same text and disagree with the label: the remaining headroom on these grade-school sets is
+  largely label ambiguity (StepVerify's teachers disagree on the first wrong step 47% of the time). Hard mode
+  (below) tests competition problems, where the models themselves still make mistakes.
+- **Rewrites:** grading the 9B parser's rewrites as written cost 5 to 6 points (they hid students' mistakes); the
+  fidelity verifier blocks them. A 27B rewriter that only spells out calculations is safe but adds nothing, so on
+  these sets grading the student's own words is as good as grading approved rewrites.
 
 **Fidelity verifier** (152 held-out problems, 110 faithful and 494 unfaithful rewrites): the shipped bundle approves
 72 faithful and 7 unfaithful rewrites (precision 91%), against 68 and 95 (42%) for the project's earlier verifier.
-It was chosen on train+dev among twelve combiner / threshold / veto variants; see
-[`fidelity_verifier/README.md`](fidelity_verifier/README.md) for how, and for the caveats.
+See [`fidelity_verifier/README.md`](fidelity_verifier/README.md).
+
+## Hard mode
+
+ProcessBench's competition subsets (MATH, OlympiadBench, Omni-MATH) with each problem's official worked solution
+from its source dataset as the answer key (matched by problem text; unmatched problems are dropped). 300 turns per
+subset, balanced, from the test half of the problems. Final answers are compared symbolically (SymPy, via
+`math-verify`), the grade-school number check is off, and longer solutions are allowed. Nothing is tuned on these
+problems: every rule and the v2 segmentation come from the grade-school dev splits.
+
+```bash
+make data-hard        # downloads, then prints how many problems found a key
+make hard-plan        # what will run and its cost
+nohup make hard > /dev/null 2>&1 &
+tail -f logs/hard.log
+```
+
+Report: `experiments/results/ablation/hard_summary.md`.
 
 ## Rerunning everything
 

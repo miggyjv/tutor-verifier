@@ -34,6 +34,9 @@ GOOD, BAD_CORRECTION = ("confirm_valid", "correct_right_step"), ("correct_wrong_
 def load_split(split: str) -> list[dict]:
     """StepVerify tune/calibrate/test; ProcessBench GSM8K halved by problem (pb_dev, pb_held); MR-GSM8K problems
     in neither (mr_test, about 400 turns, and mr_reserve)."""
+    if split.startswith("hard_"):
+        from data import hard
+        return hard.load(split)
     if split in ("mr_test", "mr_reserve"):
         items = S.load_items("mr_gsm8k")
         keys = sorted({it["problem_key"] for it in items})

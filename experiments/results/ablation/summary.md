@@ -23,6 +23,7 @@ Every row ends in the same controller head. Brackets: 95% bootstrap intervals ov
 | Math verifier, quoted spans only (deployed default) | pb_held (180) | 81.7% [76, 87] | 11.7% | 4.4% | 2.2% | $0.00057 | 4 v 17 (0.0072) |
 | Math verifier, quoted spans only (deployed default) | test (362) | 76.5% [72, 81] | 20.4% | 3.0% | 0.0% | $0.00043 | 9 v 23 (0.0201) |
 | One 27B call, raw text | calibrate (409) | 79.7% [74, 85] | 18.8% | 1.0% | 0.5% | $0.00020 |  |
+| One 27B call, raw text | mr_reserve (593) | 87.4% [85, 90] | 11.0% | 0.2% | 1.5% | $0.00015 |  |
 | One 27B call, raw text | mr_test (400) | 89.8% [87, 93] | 9.0% | 0.0% | 1.2% | $0.00018 |  |
 | One 27B call, raw text | pb_dev (191) | 88.5% [83, 93] | 11.0% | 0.0% | 0.5% | $0.00021 |  |
 | One 27B call, raw text | pb_held (180) | 88.9% [84, 93] | 6.7% | 0.6% | 3.9% | $0.00021 |  |
@@ -46,6 +47,7 @@ Every row ends in the same controller head. Brackets: 95% bootstrap intervals ov
 | v2 LLM, quoted spans only | pb_held (180) | 90.0% [85, 94] | 7.8% | 0.0% | 2.2% | $0.00041 | 7 v 5 (0.774) |
 | v2 LLM, quoted spans only | test (362) | 79.3% [75, 84] | 20.7% | 0.0% | 0.0% | $0.00027 | 12 v 16 (0.572) |
 | v2 math verifier, quoted spans only | calibrate (409) | 79.5% [74, 84] | 18.1% | 2.2% | 0.2% | $0.00049 | 9 v 10 (1) |
+| v2 math verifier, quoted spans only | mr_reserve (593) | 85.8% [83, 89] | 10.5% | 3.4% | 0.3% | $0.00039 | 15 v 24 (0.2) |
 | v2 math verifier, quoted spans only | mr_test (400) | 88.2% [85, 92] | 8.2% | 3.0% | 0.5% | $0.00040 | 7 v 13 (0.263) |
 | v2 math verifier, quoted spans only | pb_dev (191) | 91.6% [88, 95] | 4.2% | 4.2% | 0.0% | $0.00065 | 11 v 5 (0.21) |
 | v2 math verifier, quoted spans only | pb_held (180) | 88.3% [83, 93] | 6.7% | 2.2% | 2.8% | $0.00066 | 5 v 6 (1) |
@@ -66,6 +68,7 @@ Every row ends in the same controller head. Brackets: 95% bootstrap intervals ov
 | v2 LLM + math verifier | pb_held (180) | 86.7% [82, 91] | 7.8% | 2.8% | 2.8% | $0.00160 | 5 v 9 (0.424) |
 | v2 LLM + math verifier | test (362) | 77.6% [73, 82] | 16.6% | 5.8% | 0.0% | $0.00087 | 9 v 19 (0.0872) |
 | v2 full pipeline | calibrate (409) | 79.7% [75, 85] | 17.8% | 2.2% | 0.2% | $0.00098 | 10 v 10 (1) |
+| v2 full pipeline | mr_reserve (593) | 85.8% [83, 89] | 10.5% | 3.4% | 0.3% | $0.00083 | 15 v 24 (0.2) |
 | v2 full pipeline | mr_test (400) | 88.2% [85, 92] | 8.2% | 3.0% | 0.5% | $0.00088 | 7 v 13 (0.263) |
 | v2 full pipeline | pb_dev (191) | 91.6% [88, 95] | 4.2% | 4.2% | 0.0% | $0.00175 | 11 v 5 (0.21) |
 | v2 full pipeline | pb_held (180) | 87.8% [83, 93] | 7.2% | 2.2% | 2.8% | $0.00166 | 5 v 7 (0.774) |
@@ -81,6 +84,7 @@ Every row ends in the same controller head. Brackets: 95% bootstrap intervals ov
 | v2 LLM + fidelity verifier + ensemble | pb_held (180) | 88.9% [84, 93] | 6.7% | 1.1% | 3.3% | $0.00163 | 2 v 2 (1) |
 | v2 LLM + fidelity verifier + ensemble | test (362) | 79.8% [75, 84] | 18.8% | 1.4% | 0.0% | $0.00100 | 3 v 5 (0.727) |
 | v2 full pipeline + ensemble | calibrate (409) | 80.0% [74, 85] | 18.1% | 1.7% | 0.2% | $0.00121 | 4 v 3 (1) |
+| v2 full pipeline + ensemble | mr_reserve (593) | 87.2% [85, 90] | 10.8% | 1.2% | 0.8% | $0.00100 | 7 v 8 (1) |
 | v2 full pipeline + ensemble | mr_test (400) | 89.8% [87, 93] | 8.8% | 0.8% | 0.8% | $0.00108 | 2 v 2 (1) |
 | v2 full pipeline + ensemble | pb_dev (191) | 89.0% [84, 93] | 8.4% | 2.6% | 0.0% | $0.00200 | 2 v 1 (1) |
 | v2 full pipeline + ensemble | pb_held (180) | 87.2% [82, 92] | 6.1% | 3.3% | 3.3% | $0.00189 | 1 v 4 (0.375) |
@@ -88,4 +92,4 @@ Every row ends in the same controller head. Brackets: 95% bootstrap intervals ov
 
 v2 segmentation chosen on the dev splits: **fine** (correct action fine 84.2%, sentences 83.2%).
 
-**Not run or no rows:** LLM only (calibrate), LLM + fidelity verifier (calibrate), LLM + math verifier (calibrate), Full pipeline (calibrate), LLM, quoted spans only (calibrate), Math verifier, quoted spans only (deployed default) (calibrate), One Opus call, raw text (calibrate), LLM only (pb_dev), LLM + fidelity verifier (pb_dev), LLM + math verifier (pb_dev), Full pipeline (pb_dev), LLM, quoted spans only (pb_dev), Math verifier, quoted spans only (deployed default) (pb_dev), One Opus call, raw text (pb_dev)
+**Not run or no rows:** LLM only (calibrate), LLM + fidelity verifier (calibrate), LLM + math verifier (calibrate), Full pipeline (calibrate), LLM, quoted spans only (calibrate), Math verifier, quoted spans only (deployed default) (calibrate), One Opus call, raw text (calibrate), LLM only (mr_reserve), LLM + fidelity verifier (mr_reserve), LLM + math verifier (mr_reserve), Full pipeline (mr_reserve), LLM, quoted spans only (mr_reserve), Math verifier, quoted spans only (deployed default) (mr_reserve), One Opus call, raw text (mr_reserve), v2 segmentation: fine 9B steps (LLM, quotes) (mr_reserve), v2 segmentation: sentences (LLM, quotes) (mr_reserve), v2 LLM, quoted spans only (mr_reserve), v2 LLM only (27B rewrites trusted) (mr_reserve), v2 LLM + fidelity verifier (mr_reserve), v2 LLM + math verifier (mr_reserve), v2 LLM, quoted spans + ensemble (mr_reserve), v2 LLM + fidelity verifier + ensemble (mr_reserve), LLM only (pb_dev), LLM + fidelity verifier (pb_dev), LLM + math verifier (pb_dev), Full pipeline (pb_dev), LLM, quoted spans only (pb_dev), Math verifier, quoted spans only (deployed default) (pb_dev), One Opus call, raw text (pb_dev)

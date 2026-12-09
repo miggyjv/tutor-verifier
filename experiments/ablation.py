@@ -87,6 +87,20 @@ CONFIGS = {
     "v2_llm_fidelity_ens": dict(label="v2 LLM + fidelity verifier + ensemble", ensemble_of="v2_llm_fidelity"),
     "v2_full_ens": dict(label="v2 full pipeline + ensemble", ensemble_of="v2_full"),
 }
+HARD_SPLITS = ("hard_math", "hard_olympiad", "hard_omni")
+HARD_ENV = {"TV_ANSWER_MATCH": "symbolic", "TV_NUMBER_CHECK": "off", "TV_MAX_STEPS": "80",
+            "TV_PARSER_MAX_TOKENS": "8000"}
+HARD_FACTOR = 4          # competition solutions are about four times longer: per-turn cost estimate x4
+HARD_CONFIGS = ["single_27b", "single_opus", "quotes_math", "v2_quotes_llm", "v2_quotes_math", "v2_llm_fidelity",
+                "v2_full", "v2_quotes_llm_ens", "v2_full_ens"]
+
+
+def apply_hard(split: str):
+    """Hard splits: symbolic final-answer matching, no number check, longer solutions allowed."""
+    if split.startswith("hard_"):
+        os.environ.update(HARD_ENV)
+
+
 V1 = [n for n, c in CONFIGS.items() if not c.get("v2") and "ensemble_of" not in c and "single" not in c]
 V2 = [n for n, c in CONFIGS.items() if c.get("v2")]
 ENS = [n for n, c in CONFIGS.items() if "ensemble_of" in c]
@@ -211,6 +225,9 @@ def extract_all(turns, args, budget: Budget):
 def resolve_seg(seg: str) -> str:
     if seg != "auto":
         return seg
+    committed = RESULTS / "ablation" / "selection.json"         # the choice made on the dev splits, in git
+    if not SELECTION.exists() and committed.exists():
+        return json.loads(committed.read_text())["segmentation"]
     if not SELECTION.exists():
         raise SystemExit("v2 configs need the segmentation chosen on the dev splits first: run them there and "
                          "`python -m experiments.ablation select` (make experiments does this in order).")
@@ -357,7 +374,8 @@ def run_config(name, turns, ext, fid, maths, args, budget: Budget):
                            "cost_usd": cost,
                            "latency_s": round(lat, 2)})
 
-    with ThreadPoolExecutor(args.workers) as pool:
+    workers = getattr(args, "opus_workers", 2) if cfg.get("single") == "opus" else args.workers
+    with ThreadPoolExecutor(workers) as pool:
         futs = [pool.submit(work, t) for t in turns if not budget.exhausted()]
         for k, f in enumerate(as_completed(futs), 1):
             f.result()
@@ -444,6 +462,15 @@ def select(args):
 
 
 def estimate(n, names, args) -> float:
+    hard = str(getattr(args, "split", "")).startswith("hard_")
+    base = _estimate(n, [c for c in names if c != "single_opus"], args) * (HARD_FACTOR if hard else 1)
+    if "single_opus" in names:
+        from math_verifier.llm import REQUIRED_REASONING_TOKENS
+        base += n * call_cost(args.opus_model, 4400 if hard else 1100, 250 + REQUIRED_REASONING_TOKENS)
+    return base
+
+
+def _estimate(n, names, args) -> float:
     pipe = [c for c in names if c in V1]
     total = 0.0
     v2 = [c for c in names if c in V2]
@@ -463,17 +490,17 @@ def estimate(n, names, args) -> float:
         if CONFIGS[c].get("single") == "judge":
             total += n * call_cost(args.judge_model, 1100, 200)
         elif CONFIGS[c].get("single") == "opus":
-            # Opus endpoints cannot switch reasoning off: count the full thinking budget (an upper bound)
-            from math_verifier.llm import REQUIRED_REASONING_TOKENS
-            total += n * call_cost(args.opus_model, 1100, 250 + REQUIRED_REASONING_TOKENS)
+            pass                                                  # estimated in estimate()
     return total
 
 
 def run(args):
     if not os.getenv("OPENROUTER_API_KEY"):
         sys.exit("Set OPENROUTER_API_KEY (in .env or the environment).")
+    apply_hard(args.split)
     names = {"all": list(CONFIGS), "v1": V1 + ["single_27b", "single_opus"], "v2": V2 + ENS + ["single_27b"],
-             "v2dev": ["v2seg_fine", "v2seg_sentences", "single_27b"]}.get(args.configs) or args.configs.split(",")
+             "v2dev": ["v2seg_fine", "v2seg_sentences", "single_27b"],
+             "hard": HARD_CONFIGS}.get(args.configs) or args.configs.split(",")
     if any(c in ENS for c in names) and "single_27b" not in names:
         names.append("single_27b")                                 # the ensembles need its rows
     for c in [CONFIGS[c].get("ensemble_of") for c in names if c in ENS]:
@@ -587,9 +614,17 @@ def table(by_split: dict) -> str:
 
 
 def report(args):
-    by = {}
+    by, hard = {}, {}
     for p in sorted((RESULTS / "ablation").glob("*/metrics.json")):
-        by[p.parent.name] = json.loads(p.read_text())["configs"]
+        (hard if p.parent.name.startswith("hard_") else by)[p.parent.name] = json.loads(p.read_text())["configs"]
+    if hard:
+        md = ("# Hard mode: competition problems (ProcessBench MATH, OlympiadBench, Omni-MATH)\n\n"
+              "Answer keys are each problem's official worked solution from its source dataset. Final answers are "
+              "compared symbolically, the number check is off, and the fidelity verifier (trained on grade-school "
+              "rewrites) is outside its training distribution. 'vs one 27B call': exact McNemar on paired turns."
+              "\n\n" + table(hard) + "\n")
+        (RESULTS / "ablation" / "hard_summary.md").write_text(md)
+        print(md)
     absent = [f"{CONFIGS[n]['label']} ({s})" for s, res in by.items() for n in CONFIGS if not res.get(n, {}).get("n")]
     md = ("# Ablations\n\nEvery row ends in the same controller head. Brackets: 95% bootstrap intervals over "
           "problems. 'vs one 27B call': turns only this config got right v turns only the single raw-text 27B "
@@ -607,7 +642,8 @@ def report(args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=("run", "score", "report", "select"))
-    ap.add_argument("--split", default="test", choices=("test", "pb_held", "mr_test", "mr_reserve", "calibrate", "pb_dev"))
+    ap.add_argument("--split", default="test", choices=("test", "pb_held", "mr_test", "mr_reserve", "calibrate", "pb_dev")
+                    + HARD_SPLITS + tuple(f"{h}_dev" for h in HARD_SPLITS))
     ap.add_argument("--configs", default="all", help="comma-separated names, or all / v1 / v2 / v2dev: "
                     + ", ".join(CONFIGS))
     ap.add_argument("--parser-model", default=DEFAULTS["parser"])
@@ -615,6 +651,7 @@ def main(argv=None):
     ap.add_argument("--opus-model", default=os.environ.get("TV_OPUS_MODEL", DEFAULTS["opus"]))
     ap.add_argument("--fidelity-bundle", type=Path, default=BUNDLE)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--opus-workers", type=int, default=2, help="parallel Opus calls (new OpenRouter accounts are rate-limited)")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--force", action="store_true", help="run even if the estimate exceeds the budget")
     a = ap.parse_args(argv)

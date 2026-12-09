@@ -71,6 +71,9 @@ def answer_matches(steps: list[str], answer_key: str) -> bool:
     no doubt which number is the answer (see final_answer) and it is the same number as the key's last number:
     same sign, same fraction, equal after rounding to the coarser written precision. When in doubt this is False,
     which costs two more readings rather than risking a wrong Confirm."""
+    from . import symbolic
+    if symbolic.enabled():                          # hard mode: LaTeX answers, compared with SymPy
+        return symbolic.answer_matches(steps, answer_key)
     student, key = final_answer(steps), last_written(answer_key)
     return student is not None and key is not None and same_answer(student, key)
 

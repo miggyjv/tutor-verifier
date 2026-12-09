@@ -8,7 +8,8 @@
 | `splits/fidelity_sheet_problems.json` | the 400 problems in the fidelity annotation set, kept out of every StepVerify split | yes |
 | `fidelity/labels.csv` | the 2,000 fidelity labels: pair ID, problem ID, split, label, kind, source, whether edited | yes |
 | `fidelity/generate_parser_errors.py` | one Colab cell that regenerates the annotation pool (Qwen2.5-3B proposals, critic screen) | yes |
-| `raw/` | downloaded datasets | no |
+| `hard.py` | hard mode: ProcessBench MATH / OlympiadBench / Omni-MATH with answer keys from the source datasets | yes |
+| `raw/` | downloaded datasets (`python -m data.download hard` adds the hard-mode files) | no |
 | `fidelity/raw/` | the labeled extractions with text, from Drive | no |
 
 Splits used by the experiments (all by problem, so no problem crosses a split):
@@ -19,6 +20,7 @@ Splits used by the experiments (all by problem, so no problem crosses a split):
 | `pb_held` | ProcessBench GSM8K, held-out half (seed 224) | 180 |
 | `mr_test` | MR-GSM8K problems in neither set above, about 400 turns (seed 224) | 400 |
 | `calibrate`, `pb_dev` | where the decision rules were tuned | |
-| `mr_reserve` | MR-GSM8K turns never scored | 593 |
+| `mr_reserve` | MR-GSM8K turns kept back; used once to confirm the v2 comparison | 593 |
+| `hard_math`, `hard_olympiad`, `hard_omni` | ProcessBench competition subsets, test half, 150 flawed + 150 correct each | 300 each |
 
 Every StepVerify "student" text was written by GPT-3.5, and only the first wrong step is labeled.

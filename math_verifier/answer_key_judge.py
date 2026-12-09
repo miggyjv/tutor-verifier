@@ -144,7 +144,12 @@ RULES = {"min_no_error_votes": 0.8, "min_error_votes": 0.8, "min_step_votes": 1.
 
 
 def number_check_step(problem: str, answer_key: str, steps: list[str]):
-    """First step (1-based) whose result appears nowhere in the answer key or the problem, else None."""
+    """First step (1-based) whose result appears nowhere in the answer key or the problem, else None.
+    TV_NUMBER_CHECK=off (hard mode) disables it: on competition problems valid intermediate results rarely appear
+    in the key, so it would flag almost everything."""
+    import os
+    if os.environ.get("TV_NUMBER_CHECK", "on") == "off":
+        return None
     flags = reference_flags({"problem": problem, "reference": answer_key, "steps": steps})
     return next((n for n, f in enumerate(flags, 1) if f), None)
 
