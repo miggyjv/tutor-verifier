@@ -17,6 +17,14 @@ def test_lines_and_first_changed_line():
     assert D.lines("\\begin{align} a &= 1 \\\\ b &= 2 \\end{align}") == ["a &= 1", "b &= 2"]
 
 
+def test_highlighting_is_stripped_and_locates_the_mistake():
+    t = "2x = 10 \\\\ so x = \\textcolor{red}{\\frac{12}{2}} = \\textcolor{red}{6}"
+    assert D.strip_marks(t) == "2x = 10 \\\\ so x = \\frac{12}{2} = 6"
+    assert {int(x) for x in D.marked_numbers(t)} == {12, 2, 6}
+    cfg = D.config()
+    assert D.is_valid({"has_error": False}, cfg) and not D.is_valid({"has_error": True}, cfg)
+
+
 def test_auto_labels_follow_the_planted_mistake():
     it = {"first_error": 1, "reference": "2x = 10 \\\\ x = 5", "written": "2x = 10 \\\\ x = 6", "problem": "2x = 10"}
     assert FM.auto_label(it, "2x = 10\nx = 6", "2x = 10. So x = 6.") == "FAITHFUL"
@@ -36,11 +44,11 @@ def fake_fermat(tmp_path, monkeypatch):
         img = raw / "images" / f"{i}.png"
         Image.new("RGB", (8, 8), (i, i, i)).save(img)
         valid = i % 3 == 0
-        recs.append({"id": f"f{i}", "orig_q": f"Find x if 2x = {2 * a}. (problem {i})",
+        recs.append({"new_custom_id": f"f{i}", "orig_q": f"Find x if 2x = {2 * a}. (problem {i})",
                      "orig_a": f"2x = {2 * a} \\\\ x = {a}",
-                     "pert_a": f"2x = {2 * a} \\\\ x = {a}.0" if valid else f"2x = {2 * a} \\\\ x = {a + 1}",
-                     "pert_type": "superficial variation" if valid else "computational", "image_quality": True,
-                     "_id": f"f{i}", "_image": str(img)})
+                     "pert_a": (f"2x = {2 * a} \\\\ x = \\textcolor{{red}}{{{a}.0}}" if valid
+                                else f"2x = {2 * a} \\\\ x = \\textcolor{{red}}{{{a + 1}}}"),
+                     "has_error": not valid, "image_quality": True, "_id": f"f{i}", "_image": str(img)})
     (raw / "records.jsonl").write_text("\n".join(json.dumps(r) for r in recs))
     monkeypatch.setattr(D, "RAW", raw)
     monkeypatch.setattr(D, "CONFIG", tmp_path / "config.json")
@@ -53,6 +61,8 @@ def test_audit_detects_fields_and_classes(fake_fermat, capsys):
     D.audit()
     a = json.loads(D.AUDIT.read_text())
     assert a["detected_fields"]["key"] == "orig_a" and a["detected_fields"]["written"] == "pert_a"
+    assert a["detected_fields"]["has_error"] == "has_error"
+    assert any(k.endswith("/valid") for k in a["by_split"])
     assert a["problems"] == [] and a["kept_and_dropped"]["kept"] == 60
     assert sum(v for k, v in a["by_split"].items()) == 60
 

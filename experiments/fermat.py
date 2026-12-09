@@ -249,6 +249,10 @@ def auto_label(it, ocr: str, rewrite: str) -> str | None:
             pert |= numbers(" ".join(wr_l[j1:j2]))
             break
     err, right = pert - orig, orig - pert
+    if it.get("error_numbers"):                                   # FERMAT highlighted exactly what changed
+        from fractions import Fraction
+        marked = {Fraction(x) for x in it["error_numbers"]}
+        err, right = (marked - orig) or err, right
     if not err and not right:
         return None
     n_ocr, n_rw = numbers(ocr), numbers(rewrite)

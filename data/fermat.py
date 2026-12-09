@@ -29,8 +29,10 @@ CANDIDATES = {
     "category": ["pert_type", "perturbation_type", "category", "pert_category", "error_type", "error_category", "axis"],
     "subcategory": ["pert_subtype", "subcategory", "sub_category", "perturbation", "pert_name"],
     "quality": ["image_quality", "quality"],
-    "id": ["id", "uid", "qid", "idx"],
+    "has_error": ["has_error", "is_error", "error_present"],
+    "id": ["new_custom_id", "id", "uid", "qid", "idx"],
 }
+MARK = re.compile(r"\\textcolor\{[^{}]*\}\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}")
 # keywords in the category fields that mark a change that does not make the solution wrong; never a bare "correct",
 # which would also match "incorrect ..."
 DEFAULT = {"fields": {}, "valid_keywords": ["superficial", "no error", "no_error", "equivalent", "cosmetic", "harmless"],
@@ -90,6 +92,23 @@ def field_name(recs: list[dict], name: str, cfg: dict):
     return next((c for c in CANDIDATES[name] if any(c in r and r[c] not in (None, "") for r in recs)), None)
 
 
+def strip_marks(text: str) -> str:
+    """FERMAT highlights every changed part as \\textcolor{red}{...}; the handwriting has no highlighting."""
+    prev = None
+    while prev != text:
+        prev, text = text, MARK.sub(lambda m: m.group(1), text)
+    return text
+
+
+def marked_numbers(text: str) -> set:
+    """Numbers inside FERMAT's highlighted (changed) parts."""
+    from fidelity_verifier.verifier import numbers
+    out = set()
+    for m in MARK.finditer(text or ""):
+        out |= numbers(m.group(1))
+    return out
+
+
 def lines(latex: str) -> list[str]:
     """A written solution as its lines: LaTeX line breaks and newlines, environment markers dropped."""
     text = str(latex or "").replace("\r\n", "\n")
@@ -112,7 +131,11 @@ def first_changed_line(key: str, written: str) -> int | None:
 
 
 def is_valid(rec: dict, cfg: dict) -> bool:
-    """A solution whose planted change does not make it wrong (FERMAT's superficial variations)."""
+    """A solution whose planted change does not make it wrong (FERMAT's superficial variations): has_error is
+    false when the dataset has that column, else a keyword in the category fields."""
+    flag = field(rec, "has_error", cfg)
+    if flag is not None:
+        return str(flag).strip().lower() in ("false", "0", "no")
     text = " ".join(str(field(rec, n, cfg) or "") for n in ("category", "subcategory")).lower()
     return any(k in text for k in cfg["valid_keywords"])
 
@@ -134,13 +157,20 @@ def items(cfg: dict | None = None) -> tuple[list[dict], dict]:
             why["poor image quality (dropped by config)"] += 1
             continue
         valid = is_valid(r, cfg)
-        step = None if valid else first_changed_line(key, written)
+        raw_lines = lines(written)                                # with FERMAT's highlighting
+        wl = [strip_marks(x) for x in raw_lines]
+        step = None
+        if not valid:                                             # the first highlighted line, else the first change
+            step = next((i for i, x in enumerate(raw_lines) if "\\textcolor" in x), None)
+            if step is None:
+                step = first_changed_line(key, strip_marks(written))
         if not valid and step is None:
             why["flawed but identical to the original line by line (cannot locate the mistake)"] += 1
             continue
-        wl = lines(written)
+        written_marked, written = written, strip_marks(written)
         out.append({"id": r["_id"], "problem_key": problem_key(q), "problem": str(q).strip(), "reference": str(key).strip(),
                     "written": str(written).strip(), "written_lines": wl, "first_error": step,
+                    "error_numbers": sorted(str(x) for x in marked_numbers(written_marked)) if not valid else [],
                     "image": r["_image"], "category": field(r, "category", cfg), "reasoning": field(r, "reasoning", cfg),
                     "quality": field(r, "quality", cfg)})
         why["kept"] += 1
@@ -174,6 +204,8 @@ def audit():
     fields = {n: field_name(recs, n, cfg) for n in CANDIDATES}
     its, why = items(cfg)
     by_split = Counter((it["split"], "valid" if it["first_error"] is None else "flawed") for it in its)
+    located = Counter("highlighted" if it["error_numbers"] or it["first_error"] is not None else "none" for it in its
+                      if it["first_error"] is not None)
     used = {s: len(load(s, cfg)) for s in ("fid_train", "dev", "test")}
     cats = Counter(str(field(r, "category", cfg)) for r in recs)
     subs = Counter(str(field(r, "subcategory", cfg)) for r in recs)
@@ -183,7 +215,8 @@ def audit():
            "valid_keywords": cfg["valid_keywords"], "kept_and_dropped": why,
            "by_split": {f"{a}/{b}": c for (a, b), c in sorted(by_split.items())}, "used_per_split": used,
            "problems": len({it["problem_key"] for it in its}),
-           "mean_lines": round(sum(len(it["written_lines"]) for it in its) / max(len(its), 1), 1)}
+           "mean_lines": round(sum(len(it["written_lines"]) for it in its) / max(len(its), 1), 1),
+           "flawed_with_numbers_in_the_highlighted_change": sum(bool(it["error_numbers"]) for it in its)}
     problems = []
     if not fields["key"] or fields["key"] == fields["written"]:
         problems.append("No original (correct) solution field was found: there is no answer key. Set fields.key in "
